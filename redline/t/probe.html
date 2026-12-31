@@ -1,0 +1,6 @@
+<!DOCTYPE html><canvas id=gl></canvas><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}</style>
+<script>window.RR_A='/a/'</script><script src="/three.min.js"></script><script src="/redline/sky.js"></script><script src="/redline/world.js"></script><script src="/redline/props.js"></script><script src="/redline/city.js"></script>
+<script>(async()=>{const q=new URLSearchParams(location.search),m=q.get('m');W.q=+(q.get('q')??1);const R=new THREE.WebGLRenderer({canvas:gl,antialias:false}),s=new THREE.Scene(),c=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.3,30000);
+let t=performance.now(),L=x=>{console.log(x,(performance.now()-t|0));};
+await W.hol(W.set(m));L('hol');await W.need(m,1);L('need');R.shadowMap.enabled=true;W.build(s);R.setPixelRatio(1);R.setSize(innerWidth,innerHeight,false);W.resize(innerWidth,innerHeight,2);W.load(m,R,s);L('load');W.cv.visible=false;
+window.shot=(p,l)=>{c.position.set(...p);c.lookAt(...l);c.updateMatrixWorld();W.dome.position.copy(c.position);W.cur.update(c.position);W.focus(c.position);W.render(R,s,c);W.render(R,s,c);L('shot')};window.R=R;window.S=s;window.C=c;window.ready=1;})().catch(e=>console.log('ERR',e.stack))</script>

@@ -22,6 +22,7 @@ Crates, barrels, barriers, air conditioners, generators, tools, plants, rocks an
 | `a/jets.png`, `a/j2*` | F-35B | [GPL v3](licenses/GPL-3.0-only.txt) |
 | `a/man.png`, `a/man_*` | Unvanquished | [CC BY-SA 2.5](licenses/CC-BY-SA-2.5.txt) |
 | `a/guns.png`, `a/guns.json`, `a/w*` | authors listed above | [CC BY 4.0](licenses/CC-BY-4.0.txt), TMC parts [CC0](licenses/CC0-1.0.txt) |
+| `redline/m/car.bin` | Car Concept, © Darmstadt Graphics Group GmbH, Eric Chadwick (KhronosGroup/glTF-Sample-Assets), based on a public domain model by Unity Fan | [CC BY 4.0](licenses/CC-BY-4.0.txt), changed: logos removed, simplified, packed; reshaped and repainted at run time |
 | `a/nyc.png` | OpenStreetMap, Overture Maps | [ODbL 1.0](licenses/ODbL-1.0.txt) |
 | `a/o_c.jpg`, `a/g_c.webp`, `a/tree*` | basemap.at, Copernicus, Poly Haven | [CC BY 4.0](licenses/CC-BY-4.0.txt), [CC0](licenses/CC0-1.0.txt) |
 | `a/q_*`, `a/p_*`, `a/c*`, `a/t*`, `a/sky_*`, `a/props.*` | Poly Haven, ambientCG, EZ-Tree | [CC0](licenses/CC0-1.0.txt), asphalt [MIT](licenses/MIT-ez-tree.txt) |

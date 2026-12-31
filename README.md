@@ -25,3 +25,16 @@ Lokal starten: `python3 -m http.server` in diesem Ordner, dann `http://localhost
 ## Quellen
 
 Modelle, Bilder und Schriften anderer stehen mit Lizenz in [CREDITS.md](CREDITS.md). Datenschutz: [privacy.html](privacy.html).
+
+## Redline Riot
+
+`redline/` is a second, stand-alone game on the same engine: an arcade car racer through New York and the Alps. Open `redline/index.html` through a web server.
+
+| File | Content |
+| --- | --- |
+| `sky.js`, `world.js`, `city.js` | generated from the files in the root by `python3 redline/t/patch.py`; change the patch, not the result |
+| `courses.js`, `track.js` | six courses, road surface, barriers, ramps, pickups |
+| `cars.js`, `m/car.bin` | six cars from one base model, paint shader |
+| `fxr.js`, `audio.js` | smoke, sparks, skid marks, flames; engine sound and music |
+| `race.js`, `game.js` | driving, rivals, traffic, cameras; menus, career, garage, input |
+| `t/` | tests: `sim.js` drives whole races without drawing, `g1.js` takes pictures, `flow.js` clicks through the menus, `dist.sh` builds the stand-alone folder |

@@ -1,0 +1,39 @@
+// Rennstrecken. New York: echte Straßen (OpenStreetMap), Ecken gerundet. Alpen: die Landstraße aus world.js.
+{
+const { V, clamp, mix } = W;
+// Eckpunkte [x, z, Kurvenradius]
+const NY = {
+  times: [[-712, -667, 25], [-712, 1345, 25], [-127, 1345, 25], [-127, -667, 25]],
+  west: [[-2094, -1705, 26], [-2094, -1000, 300], [-2106, -600, 200], [-2036, -290, 200], [-2016, 300, 300], [-2020, 520, 200], [-2092, 780, 200], [-2093, 1343, 26], [-127, 1345, 25], [-127, -667, 25], [-950, -668, 30], [-1518, -1640, 50], [-1580, -1705, 26]]
+};
+const poly = (P, step) => { const n = P.length, o = [], C = P.map(([x, z, r], i) => { const a = P[(i + n - 1) % n], b = P[(i + 1) % n], la = Math.hypot(a[0] - x, a[1] - z), lb = Math.hypot(b[0] - x, b[1] - z), ux = (a[0] - x) / la, uz = (a[1] - z) / la, wx = (b[0] - x) / lb, wz = (b[1] - z) / lb, al = Math.acos(clamp(ux * wx + uz * wz, -1, 1)), t = Math.min(r / Math.tan(al / 2), la * .48, lb * .48); return { x, z, ux, uz, wx, wz, t, al }; });
+  const raw = []; for (const c of C) { const A = [c.x + c.ux * c.t, c.z + c.uz * c.t], B = [c.x + c.wx * c.t, c.z + c.wz * c.t], r = c.t * Math.tan(c.al / 2), bx = c.ux + c.wx, bz = c.uz + c.wz, bl = Math.hypot(bx, bz) || 1, h = r / Math.sin(c.al / 2), mx = c.x + bx / bl * h, mz = c.z + bz / bl * h; let a0 = Math.atan2(A[1] - mz, A[0] - mx), a1 = Math.atan2(B[1] - mz, B[0] - mx), da = Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)); const k = Math.max(2, Math.ceil(Math.abs(da) * r)); if (r > 5000 || !isFinite(r)) { raw.push([c.x, c.z]); continue; } for (let i = 0; i <= k; i++) { const a = a0 + da * i / k; raw.push([mx + Math.cos(a) * r, mz + Math.sin(a) * r]); } }
+  return raw; };
+// gleichmäßig neu abtasten
+const even = (raw, closed, step) => { const P = closed ? [...raw, raw[0]] : raw, L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const T = L[L.length - 1], n = Math.round(T / step), o = []; for (let i = 0, k = 0; i < (closed ? n : n + 1); i++) { const s = i * T / n; while (k < L.length - 2 && L[k + 1] < s) k++; const f = (s - L[k]) / (L[k + 1] - L[k] || 1); o.push(P[k].map((v, m) => mix(v, P[k + 1][m], f))); } return o; };
+W.COURSES = [
+  { id: 'times', map: 'city', n: 'Times Square Loop', d: 'Seventh Avenue, 34th Street, Fifth Avenue, Central Park South', pts: NY.times, closed: 1, start: 260 },
+  { id: 'west', map: 'city', n: 'West Side Blitz', d: 'Flat out down the Hudson, then right through Midtown', pts: NY.west, closed: 1, start: 120 },
+  { id: 'fifth', map: 'city', n: 'Midtown Reverse', d: 'Times Square Loop the other way round', pts: [...NY.times].reverse(), closed: 1, start: 300 },
+  { id: 'cliff', map: 'land', n: 'Cliff Run', d: 'Sprint along the rock faces and the lake', a: 640, b: 1640, closed: 0, start: 80 },
+  { id: 'valley', map: 'land', n: 'Valley Sprint', d: 'Meadows, pine woods, a village and very long straights', a: 1660, b: 2640, closed: 0, start: 80 },
+  { id: 'tour', map: 'land', n: 'Grand Alpine Tour', d: 'Thirteen kilometres, once around the whole valley', a: 60, b: 2140, closed: 1, start: 60 }
+];
+W.cityPts = [...even(poly(NY.times), 1, 14), ...even(poly(NY.west), 1, 14)];
+W.course = id => { const c = W.COURSES.find(c => c.id == id), city = c.map == 'city', ST = 2; let P;
+  if (city) P = even(poly(c.pts), 1, ST).map(([x, z]) => [x, 3.26, z]);
+  else { const R = W.road, raw = []; for (let u = c.a; u < c.b; u++) { const p = R.pos(u); raw.push([p.x, p.z, p.y]); } P = even(raw, c.closed, ST).map(([x, z, y]) => [x, y + .1, z]); for (let q = 0; q < 6; q++) P = P.map((p, i) => { const n = P.length, a = P[c.closed ? (i + n - 3) % n : Math.max(0, i - 3)], b = P[c.closed ? (i + 3) % n : Math.min(n - 1, i + 3)]; return i < 3 && !c.closed || i > n - 4 && !c.closed ? p : [p[0] * .5 + (a[0] + b[0]) * .25, p[1] * .5 + (a[1] + b[1]) * .25, p[2] * .5 + (a[2] + b[2]) * .25]; }); }
+  const n = P.length, cl = c.closed, w = i => cl ? (i % n + n) % n : clamp(i, 0, n - 1), K = new Float32Array(n), T = [], S = new Float32Array(n + 1); let L = 0;
+  for (let i = 0; i < n; i++) { const a = P[w(i - 1)], b = P[w(i + 1)], l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, g = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); T.push([(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l]); }
+  for (let i = 0; i < n; i++) { S[i] = L; const b = P[w(i + 1)]; L += Math.hypot(b[0] - P[i][0], b[2] - P[i][2]); } S[n] = L; const step = L / (cl ? n : n - 1);
+  // Krümmung: positiv = Rechtskurve (d wächst nach rechts)
+  for (let i = 0; i < n; i++) { const a = T[w(i - 2)], b = T[w(i + 2)]; K[i] = (a[0] * b[2] - a[2] * b[0]) / (4 * step); } const K1 = K.slice(); for (let i = 0; i < n; i++) { let s = 0; for (let k = -3; k <= 3; k++) s += K1[w(i + k)]; K[i] = s / 7; }
+  const o = { ...c, city, P, T, K, L, n, step, hw: city ? 8.8 : 7.6 };
+  const ix = s => { let f = s / step; if (cl) f = (f % n + n) % n; else f = clamp(f, 0, n - 1.001); const i = f | 0; return [i, w(i + 1), f - i]; };
+  o.k = s => { const [i, j, f] = ix(s); return K[i] + (K[j] - K[i]) * f; };
+  o.at = (s, d = 0, y = 0, out = V(0, 0, 0)) => { const [i, j, f] = ix(s), a = P[i], b = P[j], t = T[i], u = T[j], tx = t[0] + (u[0] - t[0]) * f, tz = t[2] + (u[2] - t[2]) * f, l = Math.hypot(tx, tz) || 1; return out.set(a[0] + (b[0] - a[0]) * f - tz / l * d, a[1] + (b[1] - a[1]) * f + y, a[2] + (b[2] - a[2]) * f + tx / l * d); };
+  o.dir = (s, out = V(0, 0, 0)) => { const [i, j, f] = ix(s), t = T[i], u = T[j]; return out.set(t[0] + (u[0] - t[0]) * f, t[1] + (u[1] - t[1]) * f, t[2] + (u[2] - t[2]) * f); };
+  o.ang = s => { const [i, j, f] = ix(s), t = T[i], u = T[j]; return Math.atan2(t[0] + (u[0] - t[0]) * f, t[2] + (u[2] - t[2]) * f); }; // Drehung um y, 0 = +z
+  o.kmax = (s, l) => { let m = 0; for (let q = 0; q < l; q += 4) { const [i] = ix(s + q); m = Math.max(m, Math.abs(K[i])); } return m; };
+  return o; };
+}
