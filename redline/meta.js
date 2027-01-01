@@ -21,8 +21,8 @@ W.meta = (S, save, cars) => {
     ['Night shift', 'Finish 10 races at night', () => T.night, 10, 8000], ['Rain dance', 'Win in the rain at night', () => T.wet, 1, 8000],
     ['400 club', 'Reach 400 km/h', () => T.top, 400, 15000], ['Road trip', 'Drive 200 km', () => T.km, 200, 12000], ['Sun up', 'Drive 1,000 km', () => T.km, 1000, 50000],
     ['Collector', 'Own 4 cars', () => S.own.length, 4, 10000], ['Full garage', 'Own every car', () => S.own.length, cars, 50000],
-    ['Stardust', 'Collect 45 stars', () => star(), 45, 20000], ['Perfectionist', 'Collect all 90 stars', () => star(), 90, 100000],
-    ['Giant killer', 'Beat all five bosses', () => [0, 1, 2, 3, 4].filter(boss).length, 5, 60000], ['Clean launch', 'Hit 10 perfect starts', () => T.perfect, 10, 6000], ['Creature of habit', 'Collect the daily bonus 7 days in a row', () => S.day.run || 0, 7, 20000]];
+    ['Stardust', 'Collect 45 stars', () => star(), 45, 20000], ['Perfectionist', 'Collect all 108 stars', () => star(), 108, 100000],
+    ['Giant killer', 'Beat all six bosses', () => [0, 1, 2, 3, 4, 5].filter(boss).length, 6, 60000], ['Clean launch', 'Hit 10 perfect starts', () => T.perfect, 10, 6000], ['Creature of habit', 'Collect the daily bonus 7 days in a row', () => S.day.run || 0, 7, 20000]];
   const scan = () => { const a = []; ACH.forEach(([n, , f, m, c]) => { if (!S.ach[n] && f() >= m - 1e-6) { S.ach[n] = 1; S.cash += c; a.push([n, c]); } }); return a; };
   return { FIN, JOB, GIFT, JR, ALLB, ACH, T, level, roll, gift, open, scan, LV,
     // Ein Rennen auswerten: c = Zähler aus race.js
