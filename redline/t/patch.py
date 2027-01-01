@@ -61,6 +61,7 @@ P('world.js',[
  ("for (let v = 0; v < M; v += 7) for (const e of [-1, 1]) if (!pads","for (let v = 0; v < 0; v += 7) for (const e of [-1, 1]) if (!pads"),
  ("for (let i = 0; i < 18; i++) { const c = K.car(i % 4)","for (let i = 0; i < 0; i++) { const c = K.car(i % 4)"),
  ("sm(9.5, 6, rq) * 2","sm(16, 11.5, rq) * 2"),("rd[k] < 12 ||","rd[k] < 15 ||"),("rd[k] < 13 ||","rd[k] < 15 ||"),
+ ("return { ...tr, hf, grp, sun, I: 24","return { ...tr, hf, gras: (x, z) => sp[cell(x, z) * 4 + 1] / 255, grp, sun, I: 24"),
  ("const M = QU.M, hM","W.tsT = tsT; const M = QU.M, hM"),
  ("irrAt(n)*2.2*ao+bo;vec3 o=col*L;","irrAt(n)*2.2*ao+bo+headL(w,n);vec3 o=col*L;"),("irrAt(n)*1.25*ed),v,D),a);}`","irrAt(n)*1.25*ed+headL(w,n)*.7),v,D),a);}`"),("+irrAt(n)*1.6*ed;gl_FragColor=vec4(air(al*L,v,D),a);}`","+irrAt(n)*1.6*ed+headL(w,n)*.7;gl_FragColor=vec4(air(al*L,v,D),a);}`"),
 ])
