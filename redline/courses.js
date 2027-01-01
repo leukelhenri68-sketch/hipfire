@@ -20,7 +20,7 @@ W.COURSES = [
   { id: 'tour', map: 'land', n: 'Grand Alpine Tour', d: 'Thirteen kilometres, once around the whole valley', a: 60, b: 2140, closed: 1, start: 60 }
 ];
 W.cityPts = [...even(poly(NY.times), 1, 14), ...even(poly(NY.west), 1, 14)];
-W.citySegs = [...even(poly(NY.times), 1, 4), ...even(poly(NY.west), 1, 4)];
+W.cityLoops = [even(poly(NY.times), 1, 4), even(poly(NY.west), 1, 4)]; W.citySegs = W.cityLoops.flat();
 { const G = new Map(); for (const p of W.citySegs) { const k = Math.floor(p[0] / 40) * 4096 + Math.floor(p[1] / 40); (G.get(k) || G.set(k, []).get(k)).push(p); } W.onTrack = (x, z, m) => { const a = Math.floor(x / 40), b = Math.floor(z / 40); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const p of G.get((a + i) * 4096 + b + j) || []) if ((p[0] - x) ** 2 + (p[1] - z) ** 2 < m * m) return true; return false; }; }
 W.course = id => { const c = W.COURSES.find(c => c.id == id), city = c.map == 'city', ST = 2; let P;
   if (city) P = even(poly(c.pts), 1, ST).map(([x, z]) => [x, 3.26, z]);

@@ -85,7 +85,7 @@ W.city = GL => {
   // ---- Texturen: Fassadenfotos, Masken für Wasser und Parks, Werbetafeln ----
   const [cC, cN] = W.stack('c', SM || low ? 512 : 1024, 7);
   const mask = (n, half, list) => { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), k = n / half / 2; g.fillStyle = '#000'; g.fillRect(0, 0, n, n); for (const [R, col] of list) { g.fillStyle = col; g.beginPath(); for (const r of R) { for (let i = 0; i < r.length; i += 2) g[i ? 'lineTo' : 'moveTo']((r[i] + half) * k, (r[i + 1] + half) * k); g.closePath(); } g.fill('evenodd'); } const t = new T3.CanvasTexture(c); t.flipY = false; t.anisotropy = 4; return t; };
-  const mT = mask(SM || low ? 2048 : 4096, 4200, [[PR, '#0f0'], [WR, '#f00']]), mO = mask(2048, 8400, [[WR, '#f00']]);
+  const mT = mask(SM || low ? 2048 : 4096, 4200, [[PR, '#0f0'], [WR, '#f00']]), mO = mask(2048, 8400, [[WR, '#f00']]); { const c = mT.image, g = c.getContext('2d'), k = c.width / 8400; g.globalCompositeOperation = 'lighter'; g.strokeStyle = '#00f'; g.lineWidth = 18.4 * k; g.lineJoin = 'round'; for (const L of W.cityLoops) { g.beginPath(); L.forEach(([x, z], i) => g[i ? 'lineTo' : 'moveTo']((x + 4200) * k, (z + 4200) * k)); g.closePath(); g.stroke(); } }
   // Werbung und Ladenschilder: 8 Tafeln (oben) und 32 Schilder (unten) auf einer Leinwand
   const adT = (() => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle'; const F = (s, w = 800) => `${w} ${s}px "Arial Narrow",Arial,sans-serif`;
     [['NOVA', 'the new light', '#1b2a6b', '#e0457b', 0], ['AURORA', 'Zero Sugar Cola', '#8a0f1c', '#ff5a36', 1], ['SKYLINE', 'Rooftop Bar', '#0c1a26', '#d9a441', 2], ['MAMMOTH', 'The Musical', '#2a0a3a', '#ff3f8e', 3], ['VOLT', 'drive electric', '#04363c', '#2fe0c0', 4], ['ORBIT', 'Mobile 5G', '#0a2f7a', '#39b6ff', 5], ['MODA', 'Fall / Winter', '#d8cfc4', '#a87f63', 6], ['ESPRESSO', 'fresh roasted', '#3a1c0c', '#e08a3a', 7]].forEach(([a, b, p, q, i]) => { const x = i % 4 * 256, y = (i >> 2) * 256; g.save(); g.beginPath(); g.rect(x, y, 256, 256); g.clip(); const G1 = g.createLinearGradient(x, y, x + 256, y + 256); G1.addColorStop(0, p); G1.addColorStop(.55, p); G1.addColorStop(1, q); g.fillStyle = G1; g.fillRect(x, y, 256, 256);
@@ -162,7 +162,7 @@ W.city = GL => {
       if(fl<1.&&dim.x>90.){float t=fract(x/15.)*15.;vec2 b=abs(vec2(t-7.,(y-14.4)))-vec2(4.6,.85);float m=smoothstep(.35+px,.35,length(max(b,0.)));a=mix(vec3(.10,.11,.12),y>14.4?vec3(.62,.20,.03):vec3(.70),m);e2=0.;}}
      float ao2=mix(.55,1.,smoothstep(-2.,14.,y));gl_FragColor=vec4(air(a*(sunC*max(dot(n,sun),0.)*S+irrAt(n)*1.25*ao2)+vec3(1.,.72,.42)*e2,v,D),1.);return;}
     #endif
-    float ao=mix(.34,1.,smoothstep(-55.,30.,w.y-hq(w.xz+n.xz*34.).g));vec3 L=sunC*max(dot(n,sun),0.)*S+irrAt(n)*1.35*ao,up=vec3(1.,.66,.40)*.10*exp(-(w.y-3.)/11.); // Licht aus der Straße
+    float ao=mix(.34,1.,smoothstep(-55.,30.,w.y-hq(w.xz+n.xz*34.).g));vec3 L=sunC*max(dot(n,sun),0.)*S+irrAt(n)*1.35*ao,up=mix(vec3(1.,.66,.40)*.10,(vec3(1.,.66,.40)+.22*cos(6.28*(vn(w.xz/34.)*2.+vec3(0.,.33,.67))))*.26,ni)*exp(-(w.y-3.)/mix(11.,16.,ni)); // Licht aus der Straße
     
     #ifdef WALL
     float fl=-1.;vec2 p=pp;
@@ -170,7 +170,7 @@ W.city = GL => {
     float fl=n.z-n.x;vec2 p=vec2(dot(l,T)+(fx?dim.z:dim.x)*.5,l.y);
     #endif
     float px=max(fwidth(p.x),fwidth(p.y));
-    if(id.x>5.5&&id.x<6.5){float th=fx?dim.x:dim.z;vec2 u=p/vec2(fx?dim.z:dim.x,dim.y);if(fl<0.)u.x=1.-u.x;float i=floor(s*7.999);u=(u*.985+.0075+vec2(mod(i,4.),3.-floor(i/4.)))*.25;vec3 a=textureGrad(adT,u,dFdx(p)/dim.y*.25,dFdy(p)/dim.y*.25).rgb;col=th<1.&&abs(n.y)<.5?a*a*1.9+.02:vec3(.05)*L;}
+    if(id.x>5.5&&id.x<6.5){float th=fx?dim.x:dim.z;vec2 u=p/vec2(fx?dim.z:dim.x,dim.y);if(fl<0.)u.x=1.-u.x;float i=floor(s*7.999);u=(u*.985+.0075+vec2(mod(i,4.),3.-floor(i/4.)))*.25;vec3 a=textureGrad(adT,u,dFdx(p)/dim.y*.25,dFdy(p)/dim.y*.25).rgb;col=th<1.&&abs(n.y)<.5?a*a*mix(1.9,2.7,ni)+.02:vec3(.05)*L;}
     else if(id.x>1.5&&id.x<2.5)col=vec3(7.,.3,.15)*(.25+.75*smoothstep(-.2,.6,sin(time*2.6+s*40.)));
     else if(id.x>3.5&&id.x<4.5)col=mix(vec3(.4,.06,.04),vec3(.5),step(.5,fract(l.y/14.)))*L;
     else if(id.x>4.5&&id.x<5.5){vec3 q=normalize(n*dim.y+vec3(0,dim.x*.5*(1.-id.z),0));L=sunC*max(dot(q,sun),0.)*S+irrAt(q)*1.2;col=C.rgb*(.75+.35*step(.12,fract(p.x/1.1)))*L+skyAt(reflect(v,q))*.06;}
@@ -322,10 +322,10 @@ W.city = GL => {
      float ao=mix(.55,1.,1./(1.+max(hq(p).g-3.,0.)/55.));ao=mix(ao,1.,ou);vec3 L=sunC*sun.y*lit(w+vec3(0.,1.,0.))+irrAt(vec3(0.,1.,0.))*1.1*ao;gl_FragColor=vec4(air(al*L,v,D),1.);}` })); gm.rotation.x = -Math.PI / 2; gm.position.y = GY; grp.add(gm);
   // Straßenbänder: u = quer, längs, Länge, Klasse
   { const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(sp, 3)); g.setAttribute('su', new T3.Float32BufferAttribute(su, 4)); g.setIndex(si);
-    const m = new T3.Mesh(g, new T3.ShaderMaterial({ side: T3.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: W.uni(CT), vertexShader: 'attribute vec4 su;varying vec4 u;varying vec3 w;void main(){u=su;w=position;vec3 q=w;float D=distance(w,cameraPosition);q.y+=(su.w>4.5?.03:su.w<1.5?.09:.06)+min(3.,D*.0014)*(su.w>4.5?.6:su.w<1.5?1.:.8);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}',
-      fragmentShader: W.glsl + LIB + `varying vec4 u;varying vec3 w;
+    const m = new T3.Mesh(g, new T3.ShaderMaterial({ side: T3.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: W.uni({ ...CT, mT: { value: mT } }), vertexShader: 'attribute vec4 su;varying vec4 u;varying vec3 w;void main(){u=su;w=position;vec3 q=w;float D=distance(w,cameraPosition);q.y+=(su.w>4.5?.03:su.w<1.5?.09:.06)+min(3.,D*.0014)*(su.w>4.5?.6:su.w<1.5?1.:.8);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}',
+      fragmentShader: W.glsl + LIB + `uniform sampler2D mT;varying vec4 u;varying vec3 w;
       #define LN(y,b) (smoothstep(b+a2,b,abs(y))*min(1.,b/a2+.12))
-      void main(){vec3 v=w-cameraPosition;float D=length(v);v/=D;vec2 p=w.xz;float k=floor(u.w+.5),ax=fwidth(u.y)+.01,a2=fwidth(u.x)+.02,ay=abs(u.x),gr=vn(p*.5)*.5+vn(p*.08)*.5,e=min(u.y,u.z-u.y),hw=k<.5?9.:k<1.5?10.2:k<2.5?7.:k<3.5?5.2:k<4.5?3.2:k<5.5?1.9:4.;vec3 al;
+      void main(){if(max(abs(w.x),abs(w.z))<4190.&&textureLod(mT,w.xz/8400.+.5,0.).b>.5)discard;vec3 v=w-cameraPosition;float D=length(v);v/=D;vec2 p=w.xz;float k=floor(u.w+.5),ax=fwidth(u.y)+.01,a2=fwidth(u.x)+.02,ay=abs(u.x),gr=vn(p*.5)*.5+vn(p*.08)*.5,e=min(u.y,u.z-u.y),hw=k<.5?9.:k<1.5?10.2:k<2.5?7.:k<3.5?5.2:k<4.5?3.2:k<5.5?1.9:4.;vec3 al;
        if(k>4.5)al=k<5.5?mix(vec3(.13,.125,.115),vec3(.20,.18,.15),gr)*(.8+.4*vn(p*2.)):cr(p/3.6,5.)*vec3(.20,.19,.175);
        else{al=cr(p/8.,3.)*mix(vec3(.040,.040,.042),vec3(.072,.071,.070),gr);float li=k<1.5?3.3:3.2,lc=mod(ay+(k<1.5?0.:li*.5),li)-li*.5;al*=1.+.18*vn(vec2(u.x*1.3,u.y*.04))-.09;al*=vn(floor(p/vec2(9.,13.))*3.7)>.86?.68:1.;
         float in0=smoothstep(11.,13.,e),mk=0.,wr=.55+.45*vn(p*1.7),fd=exp(-D/1500.),z=1.8+a2;
