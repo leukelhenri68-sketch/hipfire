@@ -57,14 +57,16 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
     #ifdef CITY
     // Was sich in der nassen Straße spiegelt: Häuserschlucht mit echten Höhen, Bande, nachts Schaufenster, Schilder und Fenster. Alles weich, der Belag ist rau
     vec3 street(float d,float s,vec3 R,vec3 B){float rl=dot(R,B),rs=dot(R,tg),ry=max(R.y,.004),sd=rl<0.?-1.:1.,al=max(abs(rl),.004);float t=min((17.-d*sd)/al,640.),y=ry*t,q=s+rs*t,far=smoothstep(140.,560.,t);vec2 P=w.xz+R.xz*t+B.xz*sd*9.;
-     vec3 sk=skyAt(vec3(R.x,ry+.02,R.z));float Hb=hq(P).r-w.y,b=smoothstep(-.06*t-2.,.06*t+2.,Hb-y)*(1.-far*.5),h=h1(vec2(floor(q/24.),sd*7.+3.));
-     vec3 fc=mix(vec3(.40,.33,.27),vec3(.30,.33,.37),step(.6,fract(h*7.)))*(.55+.6*fract(h*13.)),o=fc*(irrAt(vec3(-sd*B.x,.25,-sd*B.z))*1.05+sunC*.10);
-     float sh=smoothstep(.4,1.6,y)*smoothstep(5.4,3.2,y),i=q/7.,ii=floor(i),h2=h1(vec2(ii,sd+11.)),ed=.35+.65*sin(3.1416*fract(i));
-     vec3 lc=mix(vec3(1.,.70,.40),vec3(.80,.92,1.),step(.78,h2))*step(.18,h2);o+=lc*sh*mix(.35,1.5,ni)*ed;
+     vec3 sk=skyAt(vec3(R.x,ry+.02,R.z));vec2 Pw=tg.xz*(2.5+.05*t);float Hb=(hq(P-Pw).r+hq(P).r+hq(P+Pw).r)/3.-w.y,b=smoothstep(-.06*t-2.,.06*t+2.,Hb-y)*(1.-far*.5),h=vn(vec2(q/21.,sd*7.+3.));
+     vec3 fc=mix(vec3(.42,.33,.26),vec3(.30,.34,.39),smoothstep(.35,.65,vn(vec2(q/33.,sd*5.+40.))))*(.5+.7*h),o=fc*(irrAt(vec3(-sd*B.x,.25,-sd*B.z))*1.05+sunC*.10);
+     float sh=smoothstep(.4,1.6,y)*smoothstep(5.4,3.2,y),i=q/8.,h2=vn(vec2(i,sd*3.+11.)),ed=.35+.9*smoothstep(.2,.75,vn(vec2(i*1.3,sd*9.+21.)));
+     vec3 lc=mix(vec3(1.,.70,.40),vec3(.80,.92,1.),smoothstep(.55,.75,h2));o+=lc*sh*mix(.35,1.5,ni)*ed;
      float sq=(.10*t+.6)*.5;vec4 g1=texture2D(sgT,vec2((q-sq)/len,sd<0.?.25:.75)),g2=texture2D(sgT,vec2((q+sq)/len,sd<0.?.25:.75)),gs=(g1+g2)*.5;float yc=gs.a*40.,yh=4.2+.05*t;o+=gs.rgb*(.35+2.3*ni)*smoothstep(yh*1.5,yh*.35,abs(y-yc));
-     if(ni>.01){vec3 k=.5+.5*cos(6.28*(h1(vec2(ii,sd+31.))+vec3(0.,.33,.67)));o+=mix(vec3(.5),k,.7)*.55*ed*smoothstep(3.,4.3,y)*smoothstep(7.,5.,y);o+=vec3(1.,.70,.42)*.26*smoothstep(8.,14.,y)*(.5+.5*vn(vec2(q/11.,y/8.)));}
+     if(ni>.01){vec3 k=.5+.5*cos(6.28*(vn(vec2(i*.8,sd*4.+31.))*2.+vec3(0.,.33,.67)));o+=mix(vec3(.5),k,.6)*.32*ed*smoothstep(3.,4.3,y)*smoothstep(7.,5.,y);o+=vec3(1.,.70,.42)*.26*smoothstep(8.,14.,y)*(.5+.5*vn(vec2(q/11.,y/8.)));}
      vec3 c=mix(sk,o,b);float yb=ry*max(hw+.3-d*sd,0.)/al;return mix(c,vec3(.30)*(irrAt(vec3(0.,1.,0.))+ni*vec3(.30,.24,.17)),smoothstep(1.25,.85,yb));}
     #endif
+    // Regentropfen schlagen Ringe in den Wasserfilm
+    vec2 rip(vec2 p){vec2 o=vec2(0.);for(int k=0;k<2;k++){vec2 q=p*(k==0?2.1:3.7)+float(k)*7.3,i=floor(q);float h=h1(i+float(k)*31.),T=time*1.9+h*7.,t=fract(T),n=floor(T);vec2 f=fract(q)-.5-(vec2(h1(i+n*1.3),h1(i+n*2.7+9.))-.5)*.5;float r=length(f),e=r-t*.42;o+=f/max(r,.02)*sin(e*44.)*exp(-e*e*170.)*(1.-t);}return o;}
     // Nachts: Scheinwerfer und Rücklichter aller Autos auf dem Belag, dazu Laternen. di = Licht auf der Fläche, sp = Spiegelstreifen
     void nacht(float d,float s,vec3 R,float wet,inout vec3 di,inout vec3 sp){float rh=max(length(R.xz),.02),re=R.y/rh;vec2 ra=R.xz/rh;
      for(int i=0;i<10;i++){if(cs[i].w<.02)continue;vec2 q=w.xz-cs[i].xy;float dq=dot(q,q);if(dq>8100.)continue;vec2 f=vec2(sin(cs[i].z),cos(cs[i].z));float l=q.x*f.y-q.y*f.x,g=dot(q,f),fw=g-2.1,bw=-g-2.1,on=min(cs[i].w*1.1,1.)*(i==0?1.:.6);
@@ -100,9 +102,9 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      vec3 N=vec3(0.,1.,0.),B=vec3(-tg.z,0.,tg.x);vec2 nt=(texture2D(aN,u/2.3).xy*2.-1.)*exp(-D/45.);float wet=0.;
      #ifdef CITY
      // Nach dem Regen: Pfützen in den Senken, feuchter Film dazwischen
-     float pd=vn(vec2(d*.21,s*.055))*.6+vn(vec2(d*.62,s*.17)+5.)*.3+.16*smoothstep(hw-4.,hw-.6,a)+(g2-.5)*.25;wet=mix(.30,1.,smoothstep(.50,.60,pd));wet*=1.-.5*kb;c*=mix(1.,.50,wet);nt*=1.-.96*smoothstep(.45,.9,wet);
+     float pd=vn(vec2(d*.21,s*.055))*.6+vn(vec2(d*.62,s*.17)+5.)*.3+.16*smoothstep(hw-4.,hw-.6,a)+(g2-.5)*.25;wet=mix(mix(.30,1.,smoothstep(.50,.60,pd)),mix(.62,1.,smoothstep(.40,.54,pd)),rain);wet*=1.-.5*kb;c*=mix(1.,.50,wet);nt*=1.-.96*smoothstep(.45,.9,wet);
      #else
-     vec3 kg=texture2D(kT,u/2.4).rgb;kg*=kg;vec3 km=textureLod(kT,vec2(.5),10.).rgb;km*=km;float kl=dot(kg,vec3(1.))/dot(km,vec3(1.)),e=a+(vn(u*vec2(1.,.6))-.5)*.5+(kl-1.)*.12,gv=smoothstep(hw-.35,hw+.05,e);c=mix(c,vec3(.175,.163,.142)*mix(1.,kl,.9),gv);
+     vec3 kg=texture2D(kT,u/2.4).rgb;kg*=kg;vec3 km=textureLod(kT,vec2(.5),10.).rgb;km*=km;float kl=dot(kg,vec3(1.))/dot(km,vec3(1.)),e=a+(vn(u*vec2(1.,.6))-.5)*.5+(kl-1.)*.12,gv=smoothstep(hw-.35,hw+.05,e);c=mix(c,vec3(.175,.163,.142)*mix(1.,kl,.9),gv);if(rain>.01){float pd=vn(vec2(d*.21,s*.055))*.6+vn(vec2(d*.62,s*.17)+5.)*.3+.14*smoothstep(hw-4.,hw-.6,a)+(g2-.5)*.25;wet=mix(.58,1.,smoothstep(.42,.56,pd))*(1.-.5*kb)*(1.-gv)*rain;c*=mix(1.,.50,max(wet,gv*.7));nt*=1.-.96*smoothstep(.45,.9,wet);}
      #endif
      N=normalize(vec3(0.,1.,0.)+(B*nt.x+tg*nt.y)*.55);
      float S=lit(w+vec3(0.,.8,0.))*shd(w,vec3(0.,1.,0.)),ao=1.;
@@ -115,11 +117,11 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      ao*=mix(.6,1.,1./(1.+max(hq(w.xz).g-3.,0.)/55.));
      #endif
      float nl=max(dot(N,sun),0.);vec3 o=c*(sunC*nl*S*mix(.35,1.,ao)+irrAt(vec3(0.,1.,0.))*1.15*ao);
-     vec3 R=reflect(v,normalize(mix(N,vec3(0.,1.,0.),wet)));R.y=abs(R.y)+.004;float F=.03+.97*pow(1.-max(-v.y,0.),5.),gl=mix(.10,1.,wet);vec3 h=normalize(sun-v);
+     vec3 R=reflect(v,normalize(mix(N,vec3(0.,1.,0.),wet)));R.y=abs(R.y)+.004;float F=.03+.97*pow(1.-max(-v.y,0.),5.),gl=mix(.10,1.,wet);vec3 h=normalize(sun-v);vec2 rp=rain>.01&&D<34.?rip(u)*exp(-D/11.)*rain*wet:vec2(0.);
      #ifdef CITY
-     R=normalize(R+(B*nt.x+tg*nt.y)*.10*(1.-wet));R.y=abs(R.y)+.003;vec3 rf=street(d,s,normalize(R),B);
+     R=normalize(R+(B*nt.x+tg*nt.y)*.10*(1.-wet));R.y=abs(R.y)+.003;R=normalize(R+(B*rp.x+tg*rp.y)*.30);R.y=abs(R.y)+.003;vec3 rf=street(d,s,R,B);
      #else
-     vec3 rf=skyAt(R)*.5;gl*=1.-smoothstep(hw-.6,hw,a);
+     R=normalize(R+(B*rp.x+tg*rp.y)*.30);R.y=abs(R.y)+.003;vec3 rf=skyAt(R)*.5;if(rain>.01){float az=dot(R.xz,vec2(tg.x,tg.z)),q=(s+az*60.)/9.;rf=mix(vec3(.045,.060,.032)*(irrAt(vec3(0.,1.,0.))+ni*.2),skyAt(R)*.9,smoothstep(-.05,.07,R.y-.10-.16*vn(vec2(q,d*.02))-.05*vn(vec2(q*3.7,2.))));}gl*=1.-smoothstep(hw-.6,hw,a);
      #endif
      if(ni>.01){vec3 di=vec3(0.),sp=vec3(0.);nacht(d,s,normalize(R),wet,di,sp);o+=(c*di+sp*max(F,.05)*mix(.06,1.,wet)*.55)*mix(.25,1.,ao)*ni;}o+=rf*F*gl*mix(.5,1.,ao);o+=sunC*S*nl*(pow(max(dot(N,h),0.),mix(28.,700.,wet))*mix(.10,5.,wet))*(.3+F);
      gl_FragColor=vec4(air(o,v,D),1.-.5*wet*step(a,hw+.2));}` }); };
