@@ -114,3 +114,51 @@ P('props.js',[
  ("key: k == 'sig' || k == 'car',","key: k == 'sig' || k == 'car' || k == 'rv',"),
  ("W.props = () => ({ station,",open('t/verkehr_neu.js').read()+"W.props = () => ({ bus, laster, wagen, station,"),
 ])
+
+# ---- Zweiter Durchgang: Abendrot (W.abend) und Winter (W.snow) ----
+def Q(f,rs):
+    s=open(f).read()
+    for a,b in rs:
+        assert s.count(a)==1,(f,s.count(a),a[:90]); s=s.replace(a,b)
+    open(f,'w').write(s)
+Q('sky.js',[
+ ("rn: { value: 0 }, hl: { value: new T3.Vector4() }","rn: { value: 0 }, sno: { value: 0 }, ab: { value: 0 }, hl: { value: new T3.Vector4() }"),
+ ("W.night = W.rain = 0;","W.night = W.rain = W.abend = W.snow = 0;"),
+ ("W.glsl = `uniform float ni,rain;","W.glsl = `uniform float ni,rain,sno;"),
+ ("rain: G.rn, hl: G.hl, hd: G.hd }, o);","rain: G.rn, sno: G.sno, hl: G.hl, hd: G.hd }, o);"),
+ ("\nvec3 headL(vec3 w,vec3 n){","\n// Schnee bleibt auf allem liegen, was nach oben zeigt\nvec3 schnee(vec3 a,float up,vec3 p){if(sno<.01)return a;return mix(a,vec3(.58,.62,.68)*(.86+.24*vn(p.xz*3.1+p.y)),sno*smoothstep(.42,.72,up+(vn(p.xz*.9+p.y*.5)-.5)*.34));}\nvec3 headL(vec3 w,vec3 n){"),
+ ("uniform float nt,rr;uniform sampler2D ph,at;","uniform float nt,rr,ab,wi;uniform vec3 sd0;uniform sampler2D ph,at;"),
+ ("t*=pk.y;if(rr>.5&&nt<.5){","""t*=pk.y;if(ab>.5){ // Abendrot: Verlauf um die Sonne herum, Wolken von unten angestrahlt
+ float e=abs(d.y),c0=dot(normalize(sd0.xz),normalize(d.xz+1e-5))*.5+.5,a2=c0*c0,cl=clamp(1.25-1.6*(t.b-t.r)/(t.b+.02),0.,1.)*clamp(dot(t,vec3(.5)),.10,1.05);
+ vec3 b=mix(vec3(.070,.125,.32),vec3(.15,.19,.38),a2);b=mix(b,mix(vec3(.36,.26,.42),vec3(.92,.40,.27),a2),exp(-e*4.4));b+=mix(vec3(.16,.09,.09),vec3(1.75,.66,.13),a2*c0)*exp(-e*12.);b+=vec3(1.7,.66,.17)*pow(max(dot(vec3(d.x,abs(d.y),d.z),sd0),0.),12.)*.7;
+ vec3 cc=mix(vec3(.34,.19,.30),vec3(1.95,.70,.24),a2*exp(-e*1.5));return mix(b,cc*(.30+.95*cl),cl*.88);}
+ if(wi>.5&&nt<.5){float e=abs(d.y),g=dot(t,vec3(.33)),z=pvn(d.xz/(e+.22)*2.1)*.6+pvn(d.xz/(e+.22)*5.3)*.4;if(wi>1.5){return mix(vec3(.72,.74,.77),vec3(.46,.50,.57),smoothstep(0.,.6,e))*(.62+.55*z);}t*=1.45;t=mix(t,vec3(g*1.45)*vec3(.95,1.,1.07),.12);t=mix(t,vec3(.72,.78,.88),exp(-e*9.)*.75);}
+ if(rr>.5&&nt<.5){"""),
+ ("if(rr>.5)cl=.55+.7*pvn(","if(rr>.5||wi>.5)cl=.55+.7*pvn("),
+ ("const PU = { nt: { value: 0 }, rr: G.rn,","const PU = { nt: { value: 0 }, rr: G.rn, ab: G.ab, wi: { value: 0 }, sd0: G.sun,"),
+ ("if(d.y<0.)c*=mix(1.,.35,min(1.,-d.y*3.));","if(d.y<0.)c*=mix(1.,wi>.5?.80:.35,min(1.,-d.y*3.));"),
+ ("W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0))","W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0) + (W.abend ? 4 : 0) + (W.snow ? 8 : 0))"),
+ ("W.exposure.value = W.night ? ci ? 1.15 : 1.9 : W.rain ? ci ? 1.25 : 1.05 : c.ex; W.ray = W.night || W.rain ? 0 : c.ray; }","W.exposure.value = W.night ? (ci ? 1.15 : 1.9) * (W.snow ? .82 : 1) : W.rain ? ci ? 1.25 : 1.05 : W.abend ? ci ? 1.15 : .72 : W.snow ? ci ? 1.12 : .34 : c.ex; W.ray = W.night || W.rain || W.snow && ci ? 0 : W.abend ? c.ray * 1.6 : c.ray; { const a = W.abend && c.abend ? c.abend() : null; G.shT.value = a ? a[0] : c.sh; G.shO.value = a ? a[1] : c.shO || W.none; } }"),
+ ("const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2; G.ni.value = nt; G.rn.value = rr;","const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, ab = W.abend ? 1 : 0, sn = W.snow ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : '') + (ab ? '_a' : '') + (sn ? '_s' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2 + ab * 4 + sn * 8; if (ab) dir = V(dir.x, key == 'city' ? .115 : .185, dir.z); G.ni.value = nt || (ab ? key == 'city' ? .42 : .12 : 0); G.rn.value = rr; G.ab.value = ab; G.sno.value = sn; PU.wi.value = sn ? key == 'city' ? 2 : 1 : 0;"),
+ ("rr ? [.99, 1, 1.02] : key == 'city'","rr ? [.99, 1, 1.02] : ab ? [1.05, .99, .97] : sn ? [.98, 1, 1.035] : key == 'city'"),
+ ("G.haze.value = haze * (nt ? .5 : .30); }","G.haze.value = haze * (nt ? .5 : .30); } if (ab) { G.sunC.value.set(.92, .40, .155).multiplyScalar(I * .34); G.haze.value = haze * .62; } if (sn && !nt) { G.sunC.value.multiplyScalar(key == 'city' ? .16 : .92); G.haze.value = haze * (key == 'city' ? .22 : .42); } if (sn && nt) G.haze.value = haze * .36;"),
+ ("const q = (nt ? .03 : 1) * (rr ? .16 : 1);","if (ab) W.sunL.color.setRGB(1, .46, .17); const q = (nt ? .03 : 1) * (rr ? .16 : 1) * (sn && !nt && key == 'city' ? .25 : 1);"),
+])
+Q('world.js',[
+ # Winterdecke: liegt auf flachem Boden, Fels und steile Hänge schauen heraus, ferner Wald wird weiß gepudert
+ ("   float wet=smoothstep(4.,.3,w.y)*(1.-ou);","   if(sno>.01){float cw=cn,sw=sno*smoothstep(.44,.66,n.y+(z1.w-.5)*.22+(z3.x-.5)*.14)*mix(1.,.62,max(cw,smoothstep(.2,.7,wd)*(1.-far)*.5));vec4 c=G(q1*.8,6.,x1*.8,y1*.8);float sh0=(z3.y-.5)*.10+(z1.x-.5)*.08;col=mix(col,vec3(.60,.64,.71)*(.88+.22*c.g+sh0),sw);n=normalize(mix(n,normalize(vec3(n0.x*1.05,n0.y+.25,n0.z*1.05)+vec3(c.r-.5,0.,c.g-.5)*.10),sw*.72));hs=mix(hs,.75,sw);}\n   float wet=smoothstep(4.,.3,w.y)*(1.-ou);"),
+ # Bäume: Schnee auf den Zweigen
+ (r"""fract(rn*5.7)*fract(rn*3.3))*(.55+.45*fract(rn*13.1));float S=lit(w+vec3(0.,2.,0.))""",r"""fract(rn*5.7)*fract(rn*3.3))*(.55+.45*fract(rn*13.1));if(sno>.01)al=mix(al*.85,vec3(.58,.62,.69),sno*smoothstep(.12,.72,m.y+(hy-.5)*.34+(c.g-.35)*1.1+(fract(rn*7.7)-.5)*.40)*.80);float S=lit(w+vec3(0.,2.,0.))"""),
+ (r"""*(.6+.5*fract(rn*13.1));float S=lit(w+vec3(0.,1.,0.))""",r"""*(.6+.5*fract(rn*13.1));if(sno>.01)al=mix(al*.85,vec3(.58,.62,.69),sno*smoothstep(.10,.70,m.y+(c.g-.35)*1.1+(hy-.5)*.35)*.80);float S=lit(w+vec3(0.,1.,0.))"""),
+ # Schattenkarte für die tiefe Abendsonne, erst bei Bedarf gerechnet
+ ("return { ...tr, hf, gras:","let abK = null; const abend = () => { if (!GL || !cg) return null; const s = V(sun.x, .245, sun.z).normalize(); return abK ||= [shadeG(GL, ht, nn, S, s, QU.sh, 3000), shadeG(GL, hO2, mO, SO, s, 1024, 6000)]; }; return { ...tr, abend, hf, gras:"),
+])
+Q('city.js',[
+ ("     vec3 L=sunC*max(dot(m,sun),0.)*lit(w+vec3(0.,1.2,0.)+m*2.)+irrAt(m)*1.2*ao;vec3 o=a*L;","     a=schnee(a,m.y-.08,w);ref*=1.-sno;vec3 L=sunC*max(dot(m,sun),0.)*lit(w+vec3(0.,1.2,0.)+m*2.)+irrAt(m)*1.2*ao;vec3 o=a*L;"),
+ ("L=sunC*max(dot(m,sun),0.)*S+irrAt(m)*1.35,a=c.rgb*1.5;","L=sunC*max(dot(m,sun),0.)*S+irrAt(m)*1.35,a=schnee(c.rgb*1.5,m.y-.1,w);"),
+ ("vec3 al=c.rgb*c.rgb*tc.rgb;float S=","vec3 al=c.rgb*c.rgb*tc.rgb;if(sno>.01)al=mix(al*vec3(1.1,.75,.55)*.7,vec3(.58,.62,.69),sno*smoothstep(0.,.65,m.y+(c.g-.35)*.9+(hy-.5)*.4)*.8);float S="),
+ ("al*=mix(vec3(1.),mix(pv,gs,gn),nr*.85);","al*=mix(vec3(1.),mix(pv,gs,gn),nr*.85);if(sno>.01)al=mix(al,vec3(.56,.60,.66)*(.82+.28*vn(p*1.9)),sno*smoothstep(.20,.52,vn(p*.31)*.6+vn(p*1.3)*.25+gn*.35+.12));"),
+ ("smoothstep(hw-.35-a2,hw-.3,ay)*in0*fd);}","smoothstep(hw-.35-a2,hw-.3,ay)*in0*fd);}if(sno>.01&&k<4.5){float sw=smoothstep(.34,.66,vn(vec2(u.x*1.1,u.y*.05))*.5+vn(p*.7)*.25+.42*smoothstep(hw-3.2,hw-.5,ay));al=mix(al*.8,mix(vec3(.50,.53,.58),vec3(.34,.46,.70),ni)*(.8+.3*gr),sw*sno*.9);}"),
+ ("if(gl)c=vec3(.012,.015,.018);float S=","c=schnee(c,m.y-.12,w);if(gl)c=vec3(.012,.015,.018);float S="),
+ ("    if(any(isnan(col))||any(isinf(col)))col=C.rgb*.2;","    if(sno>.01&&n.y>.5)col=mix(col,vec3(.56,.60,.67)*(.86+.24*vn(w.xz*1.7))*(sunC*max(sun.y,0.)*S+irrAt(vec3(0.,1.,0.))*1.15),sno*.95);\n    if(any(isnan(col))||any(isinf(col)))col=C.rgb*.2;"),
+])

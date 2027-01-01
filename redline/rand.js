@@ -18,8 +18,8 @@ const atlas = () => { const S = W.small ? 256 : 512, cv = document.createElement
   const t = new T3.CanvasTexture(cv); t.premultiplyAlpha = true; t.minFilter = T3.LinearMipmapLinearFilter; t.anisotropy = 4; t.keep = 1; return t; };
 let TX = null, MT = null;
 const WK = { value: Array.from({ length: 6 }, () => V(1e7, 0, 0)) }, FD = { value: V(0, 0, 1) }, FR = { value: 130 }, LL = { value: 1e9 };
-const mat = () => MT ||= new T3.ShaderMaterial({ side: T3.DoubleSide, uniforms: W.uni({ tx: { value: TX ||= atlas() }, wk: WK, fd: FD, fr: FR, ll: LL }), vertexShader: `attribute vec4 ia,ib;attribute float ty;attribute float cx;uniform float time,fr,ll;uniform vec3 wk[6],fd;varying vec2 u;varying vec3 w,k;
-  void main(){float r=ib.x,h=ib.y,y=position.y;vec3 c=ia.xyz;float D=distance(c,cameraPosition);h*=smoothstep(fr,fr*.72,D+r*fr*.12);
+const mat = () => MT ||= new T3.ShaderMaterial({ side: T3.DoubleSide, uniforms: W.uni({ tx: { value: TX ||= atlas() }, wk: WK, fd: FD, fr: FR, ll: LL }), vertexShader: `attribute vec4 ia,ib;attribute float ty;attribute float cx;uniform float time,fr,ll,sno;uniform vec3 wk[6],fd;varying vec2 u;varying vec3 w,k;
+  void main(){float r=ib.x,h=ib.y,y=position.y;vec3 c=ia.xyz;float D=distance(c,cameraPosition);h*=smoothstep(fr,fr*.72,D+r*fr*.12)*(1.-.15*sno)*(1.-sno*step(fract(r*17.3),.45));
    if(h<.02){gl_Position=vec4(2.,2.,2.,1.);u=vec2(0.);w=c;k=vec3(0.);return;}
    float cs=cos(ia.w),sn=sin(ia.w),b=(1.0+.6*fract(r*7.3))*(.75+h*.7);vec3 p=vec3(position.x*cs+position.z*sn,0.,-position.x*sn+position.z*cs)*b*(1.+y*.25);p.y=y*h;
    float g=sin(time*1.7+c.x*.11+c.z*.07)*.5+.5;vec2 o=vec2(.8,.5)*(g*g*.16+.035*sin(time*5.3+r*40.+c.x))*h;
@@ -27,7 +27,7 @@ const mat = () => MT ||= new T3.ShaderMaterial({ side: T3.DoubleSide, uniforms: 
    float l=length(o),m=min(l,h*.8);o*=m/max(l,.001);p.xz+=o*y*y;p.y-=m*m/max(h,.1)*.5*y*y;w=c+p;
    u=vec2((ty+.5+cx*.98*(fract(r*5.)<.5?-1.:1.))/4.,y);k=vec3(r,y,D);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
   fragmentShader: W.glsl + `uniform sampler2D tx;varying vec2 u;varying vec3 w,k;void main(){vec4 c=texture2D(tx,u);if(c.a<mix(.45,.16,smoothstep(12.,70.,k.z)))discard;vec3 al=c.rgb/c.a;al*=al;
-   vec3 v=w-cameraPosition;float D=length(v);v/=D;float r=k.x,S=lit(w+vec3(0.,.4,0.)),ao=mix(.38,1.,smoothstep(0.,.75,k.y));al=mix(vec3(dot(al,vec3(.33,.45,.22))),al,.80)*mix(vec3(.27,.31,.25),vec3(.42,.38,.27),fract(r*11.));
+   vec3 v=w-cameraPosition;float D=length(v);v/=D;float r=k.x,S=lit(w+vec3(0.,.4,0.)),ao=mix(.38,1.,smoothstep(0.,.75,k.y));al=mix(vec3(dot(al,vec3(.33,.45,.22))),al,.80)*mix(vec3(.27,.31,.25),vec3(.42,.38,.27),fract(r*11.));if(sno>.01)al=mix(al*vec3(1.1,.85,.7)*.8,vec3(.58,.62,.68),sno*smoothstep(-.15,.42,k.y+(c.g/max(c.a,.1)-.45)*.9)*.92);
    vec3 n=normalize(vec3(sin(r*40.)*.35,1.,cos(r*40.)*.35));float tr=pow(max(dot(v,sun),0.),3.)*.9;
    vec3 L=sunC*S*(max(dot(n,sun),0.)*.85+.15+tr)*ao+irrAt(n)*2.0*ao+headL(w,normalize(vec3(-v.x,.35,-v.z)))*.8;gl_FragColor=vec4(air(al*L,v,D),1.);}` });
 // Drei gekreuzte Karten
