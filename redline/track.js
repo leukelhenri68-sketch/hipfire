@@ -43,7 +43,7 @@ const Kit = W.Kit = () => { const P = [], N = [], U = [], C = [], M = [], I = []
 
 // ---- Fahrbahn ----
 const LSP = 34; // Abstand der Laternen
-const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: '', CT: {} }, un = uni({ ...X.CT, aT: { value: W.tex('c3_c', { rep: 1 }) }, aN: { value: W.tex('p_asph_n', { rep: 1 }) }, hw: { value: t.hw }, ln: { value: new T3.Vector2(t.start, t.fin) }, len: { value: t.L }, cs: W.CS, lsp: { value: t.L / Math.round(t.L / LSP) } }); if (city) un.sgT = { value: sg }; else { un.kT = { value: W.tex('t0_c', { rep: 1 }) }; un.tsT = { value: W.tsT }; }
+const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: '', CT: {} }, un = uni({ ...X.CT, aT: { value: W.tex('c3_c', { rep: 1 }) }, aN: { value: W.tex('p_asph_n', { rep: 1 }) }, hw: { value: t.hw }, ln: { value: new T3.Vector2(t.start, t.fin) }, len: { value: t.L }, cs: W.CS, cg: W.CG, lsp: { value: t.L / Math.round(t.L / LSP) } }); if (city) un.sgT = { value: sg }; else { un.kT = { value: W.tex('t0_c', { rep: 1 }) }; un.tsT = { value: W.tsT }; }
   return new T3.ShaderMaterial({ side: T3.DoubleSide, extensions: { derivatives: true }, uniforms: un, vertexShader: `attribute vec3 rk;varying vec3 r;varying vec2 u;varying vec3 w,tg;attribute vec2 td;${W.liftG}void main(){u=uv;r=rk;w=position;tg=vec3(td.x,0.,td.y);vec3 q=w;q.y+=lift(w);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
     fragmentShader: (city ? '#define CITY\n' : '') + W.glsl + W.shG + X.LIB + `uniform sampler2D aT,aN;
     #ifdef CITY
@@ -52,7 +52,7 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
     #ifndef CITY
     uniform sampler2D kT,tsT;
     #endif
-    uniform float hw,len,lsp;uniform vec2 ln;uniform vec4 cs[10];varying vec3 r;varying vec2 u;varying vec3 w,tg;
+    uniform float hw,len,lsp;uniform vec2 ln;uniform vec4 cs[10];uniform vec3 cg[10];varying vec3 r;varying vec2 u;varying vec3 w,tg;
     float ln1(float x,float b,float p){return smoothstep(b+p,b,abs(x))*min(1.,b*2./p+.2);}
     #ifdef CITY
     // Was sich in der nassen Straße spiegelt: Häuserschlucht mit echten Höhen, Bande, nachts Schaufenster, Schilder und Fenster. Alles weich, der Belag ist rau
@@ -111,8 +111,9 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      #ifndef CITY
      S*=1.-.80*texture2D(tsT,w.xz/8400.+.5).r;
      #endif
+     vec3 ug=vec3(0.);
      // Kontaktschatten unter den Autos
-     for(int i=0;i<10;i++){vec2 q=w.xz-cs[i].xy;if(dot(q,q)<30.){vec2 f=vec2(sin(cs[i].z),cos(cs[i].z));vec2 l=vec2(abs(q.x*f.y-q.y*f.x),abs(dot(q,f)))-vec2(.90,2.12);float b=length(max(l,0.))+min(max(l.x,l.y),0.);ao*=1.-cs[i].w*.93*(1.-smoothstep(-.35,.70,b));}}
+     for(int i=0;i<10;i++){vec2 q=w.xz-cs[i].xy;if(dot(q,q)<30.){vec2 f=vec2(sin(cs[i].z),cos(cs[i].z));vec2 l=vec2(abs(q.x*f.y-q.y*f.x),abs(dot(q,f)))-vec2(.90,2.12);float b=length(max(l,0.))+min(max(l.x,l.y),0.);ao*=1.-cs[i].w*.93*(1.-smoothstep(-.35,.70,b));ug+=cg[i]*min(cs[i].w,1.)*(.10+.90*smoothstep(-.55,-.02,b))*exp(-max(b,0.)*1.55);/* Neon unter dem Auto */}}
      #ifdef CITY
      ao*=mix(.6,1.,1./(1.+max(hq(w.xz).g-3.,0.)/55.));
      #endif
@@ -124,8 +125,9 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      R=normalize(R+(B*rp.x+tg*rp.y)*.30);R.y=abs(R.y)+.003;vec3 rf=skyAt(R)*.5;if(rain>.01){float az=dot(R.xz,vec2(tg.x,tg.z)),q=(s+az*60.)/9.;rf=mix(vec3(.045,.060,.032)*(irrAt(vec3(0.,1.,0.))+ni*.2),skyAt(R)*.9,smoothstep(-.05,.07,R.y-.10-.16*vn(vec2(q,d*.02))-.05*vn(vec2(q*3.7,2.))));}gl*=1.-smoothstep(hw-.6,hw,a);
      #endif
      if(ni>.01){vec3 di=vec3(0.),sp=vec3(0.);nacht(d,s,normalize(R),wet,di,sp);o+=(c*di+sp*max(F,.05)*mix(.06,1.,wet)*.55)*mix(.25,1.,ao)*ni;}o+=rf*F*gl*mix(.5,1.,ao);o+=sunC*S*nl*(pow(max(dot(N,h),0.),mix(28.,700.,wet))*mix(.10,5.,wet))*(.3+F);
+     o+=ug*(c*9.+.045+.10*wet)*mix(.30,1.,ni);
      gl_FragColor=vec4(air(o,v,D),1.-.5*wet*step(a,hw+.2));}` }); };
-W.CS = { value: Array.from({ length: 10 }, () => new T3.Vector4(0, 1e6, 0, 0)) };
+W.CS = { value: Array.from({ length: 10 }, () => new T3.Vector4(0, 1e6, 0, 0)) }; W.CG = { value: Array.from({ length: 10 }, () => V(0, 0, 0)) };
 
 W.buildTrack = t => { const G = new T3.Group(), { n, P, T, K, step, hw, city } = t, cl = t.closed, w = i => cl ? (i % n + n) % n : clamp(i, 0, n - 1), M = cl ? n : n - 1; t.fin = cl ? t.start : t.L - 130; if (city && W.cityHole) W.cityHole(P);
   // Ideallinie: gegen die Kurve außen, im Scheitel innen, stark geglättet
