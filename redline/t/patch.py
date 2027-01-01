@@ -75,6 +75,13 @@ P('city.js',[
  ("polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: W.uni(CT),","polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: W.uni({ ...CT, mT: { value: mT } }),"),
  ("fragmentShader: W.glsl + LIB + `varying vec4 u;varying vec3 w;","fragmentShader: W.glsl + LIB + `uniform sampler2D mT;varying vec4 u;varying vec3 w;"),
  ("void main(){vec3 v=w-cameraPosition;float D=length(v);v/=D;vec2 p=w.xz;float k=floor(u.w+.5)","void main(){if(max(abs(w.x),abs(w.z))<4190.&&textureLod(mT,w.xz/8400.+.5,0.).b>.5)discard;vec3 v=w-cameraPosition;float D=length(v);v/=D;vec2 p=w.xz;float k=floor(u.w+.5)"),
+ # Das Auto bleibt am Boden: Kleinteile und Stadtverkehr nur in der Nähe zeichnen
+ ("near2.push([m, cx, cz, low ? 1100 : 2000, 0])","near2.push([m, cx, cz, low || SM ? 380 : 650, 0])"),
+ ("put1, at, SM || low ? 900 : 1700)","put1, at, SM || low ? 600 : 1000)"),
+ ("m4.makeRotationY(t[2]).setPosition(t[0], GY, t[1]), 1300, 1)","m4.makeRotationY(t[2]).setPosition(t[0], GY, t[1]), 480, 1)"),
+ ("Scale(t[3], t[3], t[3]).setPosition(t[0], t[1], t[2]), 1500)","Scale(t[3], t[3], t[3]).setPosition(t[0], t[1], t[2]), SM || low ? 600 : 1000)"),
+ # Fassaden: kräftige Töne auf echte Putz-, Stein- und Ziegelfarben zurücknehmen
+ ("vec3 wa=fa*(L+up);float rv","{float lf=dot(fa,vec3(.30,.59,.11)),mx=max(max(fa.r,fa.g),fa.b),sa=(mx-min(min(fa.r,fa.g),fa.b))/max(mx,.001),red=smoothstep(1.35,2.2,fa.r/max(fa.g,.001));fa=mix(fa,vec3(lf)*vec3(1.07,1.,.90),smoothstep(.25,.75,sa)*mix(.72,.30,red));}vec3 wa=fa*(L+up);float rv"),
  # Nachts kommt viel mehr Licht aus der Straße: unten bunt von den Schildern, darüber warm
  ("up=vec3(1.,.66,.40)*.10*exp(-(w.y-3.)/11.);","up=mix(vec3(1.,.66,.40)*.10,(vec3(1.,.66,.40)+.22*cos(6.28*(vn(w.xz/34.)*2.+vec3(0.,.33,.67))))*.26,ni)*exp(-(w.y-3.)/mix(11.,16.,ni));"),
  ("col=th<1.&&abs(n.y)<.5?a*a*1.9+.02:vec3(.05)*L;}","col=th<1.&&abs(n.y)<.5?a*a*mix(1.9,2.7,ni)+.02:vec3(.05)*L;}"),
