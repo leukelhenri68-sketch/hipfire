@@ -1,0 +1,4 @@
+// Selbstanpassung: schnelle, langsame, ruckelnde Rechner nachstellen. node anpass.js
+const L=require('./lib.js');L('/redline/index.html?q=1&c=times',320,200,async p=>{await p.waitForFunction('window.RR&&RR.view=="home"');await p.evaluate(()=>{window.requestAnimationFrame=()=>0;RR.nodraw=1});
+const f=async(n,t)=>console.log(n,JSON.stringify(await p.evaluate(t=>{const o=[RR.W.hq,RR.lvl,RR.info[0]];for(let i=0;i<t.n;i++)RR.adapt(t.r&&i%24==7?t.r:t.ms);return[o,'→',RR.W.hq,RR.lvl,+RR.info[0].toFixed(2),'gespeichert',RR.S.set.hq]},t)));
+await f('Menü 60 B/s',{n:400,ms:.0167});await p.evaluate(()=>RR.start('times','race'));await f('Rennen 60 B/s',{n:600,ms:.0167});await f('einzelne Ruckler',{n:600,ms:.0167,r:.18});await f('35 B/s',{n:170,ms:.028});await f('weiter 35 B/s',{n:400,ms:.028});await p.evaluate(()=>{RR.home();return RR.start('times','race')});await f('nächstes Rennen',{n:10,ms:.0167})});
