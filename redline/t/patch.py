@@ -105,3 +105,11 @@ P('city.js',[
  ("col=th<1.&&abs(n.y)<.5?a*a*1.9+.02:vec3(.05)*L;}","col=th<1.&&abs(n.y)<.5?a*a*mix(1.9,2.7,ni)+.02:vec3(.05)*L;}"),
  ("  // Kachelung: je 1080 m","  W.cityLib = { LIB, CT };\n  // Kachelung: je 1080 m"),
 ])
+# Verkehr: Taxi, Lieferwagen, Stadtbus; Kennzeichen ohne Land
+P('props.js',[
+ ("q.fillStyle = '#123a9c'; q.fillRect(-.26, py, .045, .11); ",""),
+ ("['GAP·BT 412', 'TÖL·K 83', 'RO·AM 907'][n], 2,","['HKR 4127', 'LVN 8360', 'DJB 9074'][n], 0,"),
+ ("else if (k == 'sig' || k == 'car') m = new T3.MeshStandardMaterial({ ...P, map: k == 'car' ? carAtlas() : sigAtlas(), });","else if (k == 'sig' || k == 'car' || k == 'rv') m = new T3.MeshStandardMaterial({ ...P, map: k == 'car' ? carAtlas() : k == 'rv' ? rvAtlas() : sigAtlas(), });"),
+ ("key: k == 'sig' || k == 'car',","key: k == 'sig' || k == 'car' || k == 'rv',"),
+ ("W.props = () => ({ station,",open('t/verkehr_neu.js').read()+"W.props = () => ({ bus, laster, wagen, station,"),
+])
