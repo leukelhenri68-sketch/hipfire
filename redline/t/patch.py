@@ -27,7 +27,7 @@ P('sky.js',[
  ("tn.value.set(...(TN[key] || TN.land));","tn.value.set(...(TN[key] || TN.land)); W.curve(tn.value.z, 5); fin.uniforms.wb.value.set(...(key == 'city' ? [1.03, 1, .96] : [1, 1, 1.02]));"),
  ("W.render = (R, scene, cam) => {","const pvm = new T3.Matrix4(); W.render = (R, scene, cam) => {"),
  ("t1.value = q2.texture; t2.value = b1.texture; run(R, fin,","mho.value = hq ? 1 : 0; if (hq) { mbz.value = A.depthTexture; miv.value.copy(iv.value); mpv.value.copy(pvm); mcp.value.copy(cam.position); pvm.copy(vp.value); } t1.value = q2.texture; t2.value = b1.texture; run(R, fin,"),
- ("land: [.22, .9, 1.24, 1.05], city: [.06, .4, 1.38, 1.06]","land: [.20, .9, 1.30, 1.16], city: [.16, .8, 1.36, 1.14]"),
+ ("land: [.22, .9, 1.24, 1.05], city: [.06, .4, 1.38, 1.06]","land: [.22, .95, 1.30, 1.24], city: [.24, 1.0, 1.32, 1.28]"),
  ("s.mapSize.set(1024, 1024); Object.assign(s.camera, { left: -17, right: 17, top: 17, bottom: -17,","s.mapSize.set(2048, 2048); Object.assign(s.camera, { left: -24, right: 24, top: 24, bottom: -24,"),
 ])
 P('world.js',[
@@ -42,6 +42,11 @@ P('world.js',[
  ("const M = QU.M, hM","W.tsT = tsT; const M = QU.M, hM"),
 ])
 P('city.js',[
+ ("for (let s = 0; s < nS; s++) { const R = BR.slice(ri, ri += D.nr[0][s]), st","const SL = W.citySegs, CG = new Map(); for (const [x, z] of SL) { const k = Math.floor(x / 40) * 4096 + Math.floor(z / 40); (CG.get(k) || CG.set(k, []).get(k)).push([x, z]); } /* Gebäude, die in die Rennstrecke ragen, fallen weg */ const imWeg = r => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let k = 0; k < r.length; k += 2) { x0 = Math.min(x0, r[k]); x1 = Math.max(x1, r[k]); z0 = Math.min(z0, r[k + 1]); z1 = Math.max(z1, r[k + 1]); } const m = 10.4; for (let i = Math.floor((x0 - m) / 40); i <= Math.floor((x1 + m) / 40); i++) for (let j = Math.floor((z0 - m) / 40); j <= Math.floor((z1 + m) / 40); j++) for (const [x, z] of CG.get(i * 4096 + j) || []) { if (x < x0 - m || x > x1 + m || z < z0 - m || z > z1 + m) continue; let inn = false; for (let k = 0, n = r.length; k < n; k += 2) { const ax = r[k], az = r[k + 1], bx = r[(k + 2) % n], bz = r[(k + 3) % n], l = (bx - ax) ** 2 + (bz - az) ** 2 || 1, t = clamp(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l, 0, 1); if ((ax + (bx - ax) * t - x) ** 2 + (az + (bz - az) * t - z) ** 2 < m * m) return true; if (az > z != bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) inn = !inn; } if (inn) return true; } return false; }; W.weg = 0;\n  for (let s = 0; s < nS; s++) { const R = BR.slice(ri, ri += D.nr[0][s]); if (imWeg(R[0])) { W.weg++; for (const r of R) ei += r.length / 2; continue; } const st"),
+ ("i < D.tx[0].length; i++) if (hash(i, 1) < k) tp.push(","i < D.tx[0].length; i++) if (hash(i, 1) < k && !W.onTrack(zz('tx', i) / 4, zz('tz', i) / 4, 11 + D.th[0][i] / 6 * .3)) tp.push("),
+ # Stadt: helleres, goldenes Licht, kräftigere Farben, ordentliche Schaufenster mit Auslage statt Klötzchen
+ ("float it=.45+.55*h1(floor(vec2(sh.x/.7,sh.y/.8))+b+s*99.);","float bk=.62+.38*smoothstep(3.6,.4,sh.y),dx=sh.x/1.15,di=floor(dx),hh=.55+.75*h1(vec2(di,b+s*99.)),dw=smoothstep(.40,.34,abs(fract(dx)-.5))*smoothstep(hh+.45,hh+.38,g.y)*step(h1(vec2(di,7.+b)),.72);vec3 ware=.35+.65*vec3(h1(vec2(di,1.+b)),h1(vec2(di,2.+b)),h1(vec2(di,3.+b)));float lp=exp(-dot(vec2(fract(sh.x/1.6)-.5,(g.y-3.1)*.8),vec2(fract(sh.x/1.6)-.5,(g.y-3.1)*.8))*14.),it=bk*(1.-.45*dw)+lp*1.1;"),
+ ("vec3 gs=op?lc*(.75*mix(it,.72,smoothstep(.15,.5,px)))*(.6+.4*smoothstep(0.,3.,g.y))","vec3 gs=op?lc*mix(vec3(1.),ware,dw*.8*(1.-smoothstep(.15,.5,px)))*(.95*mix(it,.72,smoothstep(.15,.5,px)))"),
  ("const tdist = (x, z) => { let m = 1e9; for (let i = 0; i < N; i += 4) { const p = P[i], d = (p.x - x) ** 2 + (p.z - z) ** 2;","const CP = W.cityPts, tdist = (x, z) => { let m = 1e9; for (const p of CP) { const d = (p[0] - x) ** 2 + (p[1] - z) ** 2;"),
  # Die Rennstrecke ist gesperrt: kein Stadtverkehr auf ihr und in den Einmündungen
  ("if (td > 2300) continue;","if (td > 2300) continue; const frei = (ax, az, bx, bz, r) => { const l = (bx - ax) ** 2 + (bz - az) ** 2 || 1; for (const p of CP) { const t = clamp(((p[0] - ax) * (bx - ax) + (p[1] - az) * (bz - az)) / l, 0, 1); if ((ax + (bx - ax) * t - p[0]) ** 2 + (az + (bz - az) * t - p[1]) ** 2 < r * r) return false; } return true; };"),
@@ -49,6 +54,6 @@ P('city.js',[
  ("{ if (R() < .8) cars.push([ax + dx * u,","{ if (R() < .8 && frei(ax + dx * u, az + dz * u, ax + dx * u, az + dz * u, 21)) cars.push([ax + dx * u,"),
  ("const sd = i & 1 ? 1 : -1; lamps.push([","const sd = i & 1 ? 1 : -1; if (!frei(ax + dx * u - dz * sd * (hw + .8), az + dz * u + dx * sd * (hw + .8), ax + dx * u - dz * sd * (hw + .8), az + dz * u + dx * sd * (hw + .8), 14.2)) continue; lamps.push(["),
  ("const X = ax + dx * u - dz * sd * (hw + 1.6), Z = az + dz * u + dx * sd * (hw + 1.6);","const X = ax + dx * u - dz * sd * (hw + 1.6), Z = az + dz * u + dx * sd * (hw + 1.6); if (!frei(X, Z, X, Z, 14.5)) continue;"),
- ("ex: .46, ray: .12","ex: .66, ray: .16"),
+ ("ex: .46, ray: .12","ex: .88, ray: .14"),
  ("  // Kachelung: je 1080 m","  W.cityLib = { LIB, CT };\n  // Kachelung: je 1080 m"),
 ])

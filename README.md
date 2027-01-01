@@ -34,7 +34,7 @@ Modelle, Bilder und Schriften anderer stehen mit Lizenz in [CREDITS.md](CREDITS.
 | --- | --- |
 | `sky.js`, `world.js`, `city.js` | generated from the files in the root by `python3 redline/t/patch.py`; change the patch, not the result |
 | `courses.js`, `track.js` | six courses, road surface, barriers, ramps, pickups |
-| `cars.js`, `m/car.bin` | six cars from one base model, paint shader |
+| `cars.js`, `m/car.bin` | eight own car designs shaped from one base model in three levels of detail, paint shader |
 | `fxr.js`, `audio.js` | smoke, sparks, skid marks, flames; engine sound and music |
 | `race.js`, `game.js` | driving, rivals, traffic, cameras; menus, career, garage, input |
-| `t/` | tests: `sim.js` drives whole races without drawing, `g1.js` takes pictures, `flow.js` clicks through the menus, `dist.sh` builds the stand-alone folder |
+| `t/` | tests: `sim.js` drives whole races without drawing, `g1.js` takes pictures, `flow.js` clicks through the menus, `cheat.js` checks codes and the traffic switch, `block.js` looks for anything standing in the lane, `dist.sh` builds the stand-alone folder |

@@ -20,6 +20,8 @@ W.COURSES = [
   { id: 'tour', map: 'land', n: 'Grand Alpine Tour', d: 'Thirteen kilometres, once around the whole valley', a: 60, b: 2140, closed: 1, start: 60 }
 ];
 W.cityPts = [...even(poly(NY.times), 1, 14), ...even(poly(NY.west), 1, 14)];
+W.citySegs = [...even(poly(NY.times), 1, 4), ...even(poly(NY.west), 1, 4)];
+{ const G = new Map(); for (const p of W.citySegs) { const k = Math.floor(p[0] / 40) * 4096 + Math.floor(p[1] / 40); (G.get(k) || G.set(k, []).get(k)).push(p); } W.onTrack = (x, z, m) => { const a = Math.floor(x / 40), b = Math.floor(z / 40); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const p of G.get((a + i) * 4096 + b + j) || []) if ((p[0] - x) ** 2 + (p[1] - z) ** 2 < m * m) return true; return false; }; }
 W.course = id => { const c = W.COURSES.find(c => c.id == id), city = c.map == 'city', ST = 2; let P;
   if (city) P = even(poly(c.pts), 1, ST).map(([x, z]) => [x, 3.26, z]);
   else { const R = W.road, raw = []; for (let u = c.a; u < c.b; u++) { const p = R.pos(u); raw.push([p.x, p.z, p.y]); } P = even(raw, c.closed, ST).map(([x, z, y]) => [x, y + .1, z]); for (let q = 0; q < 6; q++) P = P.map((p, i) => { const n = P.length, a = P[c.closed ? (i + n - 3) % n : Math.max(0, i - 3)], b = P[c.closed ? (i + 3) % n : Math.min(n - 1, i + 3)]; return i < 3 && !c.closed || i > n - 4 && !c.closed ? p : [p[0] * .5 + (a[0] + b[0]) * .25, p[1] * .5 + (a[1] + b[1]) * .25, p[2] * .5 + (a[2] + b[2]) * .25]; }); }
