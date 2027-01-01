@@ -49,7 +49,7 @@ const roadMat = t => { const city = t.city, X = city ? W.cityLib : { LIB: '', CT
      vec3 t0=texture2D(aT,u/3.1).rgb,tm=textureLod(aT,vec2(.5),10.).rgb;t0*=t0;tm*=tm;float g=dot(t0,vec3(1.))/max(dot(tm,vec3(1.)),.002),g2=dot(texture2D(aT,u.yx/11.3+.3).rgb,vec3(.58));
      float n1=vn(vec2(d*.55,s*.09)),n2=vn(vec2(d*1.7,s*.6)+9.),n3=vn(vec2(d*.23,s*.037)+31.);
      vec3 c=vec3(mix(.050,.088,n1*.6+g2*.5))*mix(1.,g,.85)*vec3(1.02,1.,.98);
-     float pat=step(.80,vn(vec2(floor(s/19.),floor(d/3.2+.5))*7.3));c*=mix(1.,.62,pat*.8); // Flicken
+     float pat=step(.80,vn(vec2(floor(s/19.),floor(d/3.2+.5))*7.3));c*=mix(1.,.86,pat*.8); // Flicken
      float cr=abs(vn(vec2(d*.8,s*.35)+3.)-.5);c*=1.-.22*smoothstep(.012,.0,cr)*smoothstep(.55,.7,n3)*exp(-D/40.); // Risse
      float rb=exp(-pow((d-r.x)*.62,2.));rb*=.55+.45*smoothstep(.3,.7,vn(vec2(d*4.,s*.02)));c*=1.-.52*rb; // Gummi auf der Ideallinie
      float wear=(.62+.5*vn(u*vec2(5.,1.3)))*(1.-.45*rb),mk=0.;

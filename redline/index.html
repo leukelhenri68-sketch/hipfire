@@ -25,7 +25,7 @@ h1,h2,h3,.big,button,.tab{font-weight:800;font-style:italic;text-transform:upper
 button{font:inherit;font-weight:800;font-style:italic;text-transform:uppercase;color:#fff;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .scr{position:fixed;inset:0;padding:max(20px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));display:flex;flex-direction:column}
-.menu{background:linear-gradient(90deg,rgba(8,10,14,.86) 0,rgba(8,10,14,.62) 30%,transparent 56%)}
+.menu{background:linear-gradient(180deg,rgba(8,10,14,.82) 0,transparent 104px),linear-gradient(90deg,rgba(8,10,14,.86) 0,rgba(8,10,14,.62) 30%,transparent 56%)}
 .top{display:flex;align-items:center;gap:22px;min-height:46px}
 .top h2{font-size:38px;line-height:1}
 .back{font-size:19px;padding:9px 18px 9px 14px;background:rgba(255,255,255,.1);transform:skewX(-10deg)}
@@ -91,7 +91,7 @@ a{color:var(--yel)}
 .mid{align-items:center;justify-content:center;background:rgba(6,8,12,.66);gap:16px}.mid .cta{min-width:260px}.mid h2{font-size:64px;line-height:1}
 #res{background:linear-gradient(90deg,rgba(8,10,14,.9) 0,rgba(8,10,14,.7) 38%,transparent 70%);justify-content:center;gap:14px}#res h2{font-size:clamp(48px,7.4vw,96px);line-height:.88}#res .st{font-size:56px;line-height:1;color:#3d4350;letter-spacing:5px}
 #res table{border-collapse:collapse;font-size:20px;font-variant-numeric:tabular-nums}#res td{padding:3px 20px 3px 0}#res tr.me td{color:var(--yel);font-weight:700}#rw{font-size:26px;font-weight:700}
-@media (max-width:760px){.menu{background:linear-gradient(0deg,rgba(8,10,14,.92) 0,rgba(8,10,14,.72) 46%,transparent 72%)}.top h2{font-size:29px}.ql{grid-template-columns:1fr}.ql .ev i{display:none}.top{gap:12px}.purse{font-size:19px;gap:12px}.body{margin-top:auto;flex:0 1 auto;max-height:60%}.nav{margin:14px 0 0}.nav button{font-size:28px}.nm{font-size:40px}.up{grid-template-columns:repeat(2,1fr)}#pos{font-size:64px}#rk{top:84px;font-size:16px}#rk div{grid-template-columns:16px 74px auto}#inf b{font-size:26px}#inf{font-size:18px}}
+@media (max-width:760px){.menu{background:linear-gradient(180deg,rgba(8,10,14,.82) 0,transparent 104px),linear-gradient(0deg,rgba(8,10,14,.92) 0,rgba(8,10,14,.72) 46%,transparent 72%)}.top h2{font-size:29px}.ql{grid-template-columns:1fr}.ql .ev i{display:none}.top{gap:12px}.purse{font-size:19px;gap:12px}.body{margin-top:auto;flex:0 1 auto;max-height:60%}.nav{margin:14px 0 0}.nav button{font-size:28px}.nm{font-size:40px}.up{grid-template-columns:repeat(2,1fr)}#pos{font-size:64px}#rk{top:84px;font-size:16px}#rk div{grid-template-columns:16px 74px auto}#inf b{font-size:26px}#inf{font-size:18px}}
 @media (max-height:470px){.scr{padding-top:12px;padding-bottom:12px}.logo{font-size:64px}.nav{display:grid;grid-template-columns:auto auto;gap:0 20px;margin-top:10px}.nav button{font-size:24px;padding:4px 14px}.nav small{display:none}.top{min-height:36px}.top h2{font-size:26px}.body{padding-top:10px;gap:9px}.nm{font-size:34px}#pos{font-size:58px}#rk{display:none}#res h2{font-size:46px}#res .st{font-size:34px}#res table{font-size:16px}#res{gap:6px}.mid h2{font-size:38px}.mid{gap:8px}.cta{font-size:21px;padding:8px 24px}#ttl{bottom:34%}.touch #spd{right:auto;left:max(8px,env(safe-area-inset-left));top:82px;transform:scale(.5);transform-origin:0 0}}
 @media (prefers-reduced-motion:reduce){.nav button,.cta{transition:none}}
 .opt small{display:block;font-weight:500;opacity:.75;font-size:.8em}.code label{display:block;font-weight:700;margin-bottom:8px}.code .row{margin:0;align-items:center}.code input{flex:1 1 200px;min-width:0;height:52px;padding:0 16px;font:italic 800 26px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.45);border-radius:0;user-select:text;-webkit-user-select:text}.code input:focus{outline:none;border-color:var(--yel)}.code .note{min-height:1.4em;margin:10px 0 0}.code .gold{color:var(--yel)}.code .bad{color:#ff6a58}
@@ -114,6 +114,7 @@ a{color:var(--yel)}
 <script src="fxr.js"></script>
 <script src="audio.js"></script>
 <script src="race.js"></script>
+<script src="room.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

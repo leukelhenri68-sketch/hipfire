@@ -55,7 +55,7 @@ const GC = {}; const shape = j => { if (GC[j]) return GC[j]; const s = W.CARS[j]
 // ---- Lackshader. Nummern: 0 Lack, 1 Zweitfarbe, 2 schwarz, 4 Metall, 5 Scheinwerfer, 6 Rücklicht, 7 Blinker, 8 Sitze, 9 Felge hell, 10 Felge dunkel, 11 Karbon, 12 Reifen, 13 Scheibe, 14 Sattel ----
 const VS = `attribute vec2 ai;varying vec3 o,w,n,on;varying float ao;flat varying int id;void main(){on=normal;ao=ai.x;id=int(ai.y+.5);o=position;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}`;
 W.cube = { value: null }; W.cubeOn = { value: 0 }; const none = new T3.CubeTexture();
-const FS = g => W.glsl + W.shG + `uniform samplerCube cube;uniform float cubeOn,brk,spin,hot;uniform vec3 c1,c2;uniform float lv,fl,rl,ry,nit,fs,fz;varying vec3 o,w,n,on;varying float ao;flat varying int id;
+const FS = g => W.glsl + W.shG + `uniform samplerCube cube;uniform float cubeOn,brk,spin,hot;uniform vec3 c1,c2;uniform float lv,fl,rl,ry,nit,fs,fz,bz;varying vec3 o,w,n,on;varying float ao;flat varying int id;
  vec3 env(vec3 r,float l){if(cubeOn>.5)return min(textureLod(cube,r,l).rgb,vec3(14.));vec3 s=skyAt(vec3(r.x,abs(r.y)+.01,r.z));return mix(s,irrAt(vec3(0.,1.,0.))*.10+sunC*sun.y*.03,smoothstep(.04,-.10,r.y));}
  float hx(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
  void main(){vec3 v=w-cameraPosition;float D=length(v);v/=D;vec3 N=normalize(n);bool bk=!gl_FrontFacing;if(dot(N,v)>.25)N=-N;vec3 al=vec3(.02),em=vec3(0.),F0=vec3(.04);float ro=.5,coat=0.,me=0.,A=ao;
@@ -76,7 +76,12 @@ const FS = g => W.glsl + W.shG + `uniform samplerCube cube;uniform float cubeOn,
       else if(rl<5.5)g=step(abs(y-(x-.62)*.22),.016)*step(.10,x)+step(abs(y+.05),.01)*step(x,.5);
       else if(rl<7.5)g=step(abs(y-.05+x*x*.09),.011);
       else g=step(abs(y-.02),.013)+step(abs(y),.045)*step(.72,x);
-      g=clamp(g,0.,1.);al=mix(al,vec3(.010),pan);me*=1.-pan;ro=mix(ro,.3,pan);F0=mix(F0,vec3(.04),pan);em=vec3(1.,.022,.012)*g*pan*mix(2.6,13.,brk);}}
+      g=clamp(g,0.,1.);al=mix(al,vec3(.010),pan);me*=1.-pan;ro=mix(ro,.3,pan);F0=mix(F0,vec3(.04),pan);em=vec3(1.,.022,.012)*g*pan*mix(.62,2.6,brk)+vec3(.20,.002,.001)*pan*smoothstep(.16,.0,abs(y))*smoothstep(.1,.5,x)*mix(.35,1.5,brk);}}
+    // Heck: Kennzeichen in der Mulde, seitliche Auslässe, Fugen, Rückstrahler
+    if(on.z<-.30&&o.z<bz+.62){float x=abs(o.x),y=o.y,py=max(fwidth(y),.0015),yc=ry-.215;vec2 k=vec2(x,abs(y-yc));float rc=smoothstep(.006+py,.0,max(k.x-.335,k.y-.082));al=mix(al,vec3(.012),rc);me*=1.-rc;F0=mix(F0,vec3(.04),rc);coat*=1.-.6*rc;
+      if(k.x<.262&&k.y<.058){al=vec3(.78,.77,.73);me=0.;F0=vec3(.04);coat=.4;vec2 c=vec2(o.x/.262*.5+.5,(y-yc)/.116+.5);if(rl>-1.){c.x=1.-c.x;c=(c-vec2(.13,.18))/vec2(.74,.64);if(c.x>0.&&c.x<1.&&c.y>0.&&c.y<1.){int g=int(c.x*4.);vec2 f=vec2(fract(c.x*4.)*4.,(1.-c.y)*5.);if(f.x<3.){int b=14-(int(f.y)*3+int(f.x)),m=g==0?27565:g==1?29847:g==2?31599:29842;if(((m>>b)&1)==1)al=vec3(.02,.02,.03);}}}if(k.x>.254||k.y>.051)al=vec3(.03);}
+      vec2 a=vec2(x-.72-(y-yc)*.5,y-yc+.03);float d=max(abs(a.x)-.13,abs(a.y)-.062),in0=smoothstep(py,-py,d);vec2 h=vec2(o.x*1.1547,y)*46.;h.x+=.5*mod(floor(h.y),2.);vec2 hf=abs(fract(h)-.5);float hc=mix(smoothstep(.36,.44,max(hf.x,hf.y)),.3,smoothstep(.15,.5,py*46.));al=mix(al,mix(vec3(.0015),vec3(.045),hc),in0);me*=1.-in0;F0=mix(F0,vec3(.03),in0);coat*=1.-in0*.9;
+      al*=1.-.8*smoothstep(.0035+py*.5,.0015,abs(y-ry+.112))*step(x,.9)*exp(-D*.05);float rf=step(abs(y-yc+.125),.010)*step(abs(x-.74),.12);al=mix(al,vec3(.5,.01,.01),rf);em+=vec3(.5,.01,.006)*rf*.5;}
     // Front: Lufteinlässe mit Wabengitter, schmale Lichtklingen, Fuge der Stoßstange
     if(on.z>.12&&o.z>fz-.75){float x=abs(o.x),y=o.y,bl=0.,g=0.,py=max(fwidth(y),.0015),px=max(fwidth(x),.0015);
       vec2 a=vec2(x-.60,y-.335),b=vec2(x,y-.30);float sl=fs<.5?.9:fs<1.5?-.7:fs<2.5?.25:.0;a.x-=a.y*sl;float d1=max(abs(a.x)-(fs>2.5?.17:.15),abs(a.y)-(fs<1.5&&fs>.5?.085:.062)),d2=max(abs(b.x)-(fs<.5?.30:fs<1.5?.20:.34)+b.y*(fs<1.5?.8:-.6),abs(b.y)-.055),d=min(d1,d2);
@@ -88,22 +93,22 @@ const FS = g => W.glsl + W.shG + `uniform samplerCube cube;uniform float cubeOn,
       else{float e=y-.60-(x-.6)*.35;bl=smoothstep(.15+px,.15,abs(x-.66))*smoothstep(.055+py,.055,abs(e));g=step(abs(x-.66),.14)*step(abs(e-.025),.008)+step(abs(abs(x-.66)-.05),.022)*step(abs(e+.015),.018)*.6;}}
       al=mix(al,vec3(.012),bl);me*=1.-bl;F0=mix(F0,vec3(.04),bl);em+=vec3(.8,.9,1.)*6.*clamp(g,0.,1.);}}
   else if(id==2){al=vec3(.012);ro=.65;}else if(id==4){al=vec3(.55);me=1.;F0=vec3(.62);ro=.22;}
-  else if(id==5){al=vec3(.02);em=vec3(.75,.88,1.)*7.;coat=1.;}else if(id==6){al=vec3(.08,.0,.0);em=vec3(1.,.02,.01)*mix(1.6,11.,brk);coat=1.;}else if(id==7){al=vec3(.1,.03,.0);em=vec3(1.,.3,.02)*.5;}
+  else if(id==5){al=vec3(.02);em=vec3(.75,.88,1.)*7.;coat=1.;}else if(id==6){al=vec3(.08,.0,.0);em=vec3(1.,.02,.01)*mix(.6,2.6,brk);coat=1.;}else if(id==7){al=vec3(.1,.03,.0);em=vec3(1.,.3,.02)*.5;}
   else if(id==8){al=mix(c2,vec3(.03),.5);ro=.7;}else if(id==9){al=vec3(.62,.63,.65);me=1.;F0=vec3(.66,.67,.69);ro=.18;}else if(id==10){al=vec3(.02);ro=.30;coat=.5;}
   else if(id==11){vec2 q=floor(vec2(o.x+o.z,o.y+o.z)*110.);float k=mod(q.x+q.y,2.);al=vec3(mix(.010,.034,k));coat=.8;ro=.4;}
   else if(id==12){al=vec3(.016);ro=.82;float r=length(o.yz);if(abs(o.x)<.118&&r>.33)al*=.6+.8*step(.30,fract(o.x*17.))*step(.18,fract(atan(o.y,o.z)*18.+abs(o.x)*9.));else if(r>.30&&r<.335&&abs(fract(atan(o.y,o.z)*.955)-.5)<.17)al=vec3(.42,.40,.36)*step(.25,fract(atan(o.y,o.z)*24.));}
   else if(id==13){al=vec3(.35);me=1.;F0=vec3(.45);ro=.35;em=vec3(1.,.18,.02)*hot*2.5;}else if(id==14){al=vec3(.75,.03,.02);ro=.3;coat=1.;}
   if(id==9||id==10)A*=mix(1.,.8,spin);
-  float S=lit(w+vec3(0.,.5,0.))*shd(w,N),nl=max(dot(N,sun),0.),nv=max(dot(-v,N),.001);vec3 h=normalize(sun-v),R=reflect(v,N);float nh=max(dot(N,h),0.),a=ro*ro,a2=a*a,dd=nh*nh*(a2-1.)+1.,G=a2/(3.1416*dd*dd)*.25/max(.1+nl*.6+nv*.3,.05);
+  float S=lit(w+vec3(0.,.5,0.))*shd(w,N),nl=max(dot(N,sun),0.),nv=max(dot(-v,N),.001);vec3 h=normalize(sun-v),R=reflect(v,N);float aw=length(fwidth(N)),al0=clamp(log2(aw*150.+.001),0.,6.);float nh=max(dot(N,h),0.),a=ro*ro,a2=a*a,dd=nh*nh*(a2-1.)+1.,G=a2/(3.1416*dd*dd)*.25/max(.1+nl*.6+nv*.3,.05);
   vec3 F=F0+(1.-F0)*pow(1.-nv,5.)*(1.-ro);vec3 ir=irrAt(N)*(cubeOn>.5?.55:1.)+(cubeOn>.5?textureLod(cube,N,5.).rgb*.5:vec3(0.));ir*=mix(.55,1.,smoothstep(-.9,.4,N.y));
-  vec3 c=al*(1.-me)*(sunC*nl*S+ir*1.15*A)+sunC*nl*S*F*min(G,30.)*3.1416*.2+env(R,1.+ro*5.)*F*A*(me>.5||id<2?1.:.6);
-  if(coat>0.){float f=(.04+.96*pow(1.-nv,5.))*coat;vec3 e=env(R,0.);c=c*(1.-f)+e*f*mix(A,1.,.4)*1.15+sunC*S*nl*pow(nh,2600.)*26.*coat;}
+  vec3 c=al*(1.-me)*(sunC*nl*S+ir*1.15*A)+sunC*nl*S*F*min(G,30.)*3.1416*.2+env(R,max(al0,1.+ro*5.))*F*A*(me>.5||id<2?1.:.6);
+  if(coat>0.){float f=(.045+.60*pow(1.-nv,5.))*coat;vec3 e=env(R,al0);c=c*(1.-f)+e*f*mix(A,1.,.4)*1.15+sunC*S*nl*pow(nh,2600./(1.+aw*400.))*26./(1.+aw*60.)*coat;}
   c+=em;gl_FragColor=vec4(air(c,v,D),1.);`}}`;
 const mat = (g, u) => new T3.ShaderMaterial({ side: T3.DoubleSide, transparent: g, depthWrite: true, uniforms: W.uni({ ...W.shU, cube: W.cube, cubeOn: W.cubeOn, ...u }), vertexShader: VS, fragmentShader: FS(g) });
 const lin = h => { const c = new T3.Color(h); return V(c.r, c.g, c.b); };
 // Auto bauen: root bewegt sich mit der Straße, body wippt und rollt
 // l0 = feinste Stufe: 0 volles Modell (eigenes Auto), 1 mittel (Gegner), 2 fern; gebaut wird eine Stufe erst, wenn sie gebraucht wird
-W.car = (j, paint, lv, l0 = W.small || !W.q ? 1 : 0) => { const s = W.CARS[j], S = shape(j), M0 = S.get(l0), U = { c1: { value: lin(paint ?? s.c1) }, c2: { value: lin(s.c2) }, lv: { value: lv ?? s.lv }, fl: { value: 1 }, brk: { value: 0 }, spin: { value: 0 }, hot: { value: 0 }, rl: { value: s.tl }, fs: { value: s.fs || 0 }, fz: { value: S.zmax }, ry: { value: S.deck - .185 } }, mb = mat(false, U), mg = mat(true, U), root = new T3.Group(), body = new T3.Group(), wh = []; root.add(body); const b = new T3.Mesh(M0.b, mb), g = new T3.Mesh(M0.g, mg); b.castShadow = g.castShadow = true; g.renderOrder = 3; body.add(b, g);
+W.car = (j, paint, lv, l0 = W.small || !W.q ? 1 : 0) => { const s = W.CARS[j], S = shape(j), M0 = S.get(l0), U = { c1: { value: lin(paint ?? s.c1) }, c2: { value: lin(s.c2) }, lv: { value: lv ?? s.lv }, fl: { value: 1 }, brk: { value: 0 }, spin: { value: 0 }, hot: { value: 0 }, rl: { value: s.tl }, fs: { value: s.fs || 0 }, fz: { value: S.zmax }, bz: { value: S.zmin }, ry: { value: S.deck - .185 } }, mb = mat(false, U), mg = mat(true, U), root = new T3.Group(), body = new T3.Group(), wh = []; root.add(body); const b = new T3.Mesh(M0.b, mb), g = new T3.Mesh(M0.g, mg); b.castShadow = g.castShadow = true; g.renderOrder = 3; body.add(b, g);
   S.wheels.forEach(([x, z], i) => { const p = new T3.Group(), r = new T3.Mesh(M0.w, mb), k = new T3.Mesh(M0.k, mb); p.position.set(x, S.hy, z); if (x < 0) { p.userData.f = Math.PI; } p.rotation.order = 'YXZ'; p.rotation.y = p.userData.f || 0; r.castShadow = true; p.add(r, k); root.add(p); wh.push({ p, r, k, f: i < 2, s: x < 0 ? -1 : 1 }); });
   let L = l0; const o = { root, body, wh, S, U, spec: s, j, l0, lod(l) { l = Math.max(l, l0); if (l == L) return; L = l; const M = S.get(l); b.geometry = M.b; g.geometry = M.g; for (const w of wh) { w.r.geometry = M.w; w.k.visible = l < 2; } }, paint(h, v) { U.c1.value.copy(lin(h)); if (v != null) U.lv.value = v; }, free() { mb.dispose(); mg.dispose(); root.parent?.remove(root); } }; return o; };
 }
