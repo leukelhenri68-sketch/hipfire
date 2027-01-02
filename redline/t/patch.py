@@ -33,7 +33,7 @@ const comb = pass(PZ + OK + `uniform sampler2D a,o,wn,rf;"""),
  ("hz, hr, fs: fsu, tn,","hz, hr, fs: fsu, tn, mz: mbz, miv, mpv, mk: mbk, mho, mcc, mcp,"),
  ("W.render = (R, scene, cam) => {","const pvm = new T3.Matrix4(); W.render = (R, scene, cam) => {"),
  ("t1.value = q2.texture; t2.value = b1.texture; run(R, fin,","mho.value = hq ? 1 : 0; if (hq) { mbz.value = A.depthTexture; miv.value.copy(iv.value); mpv.value.copy(pvm); mcp.value.copy(cam.position); pvm.copy(vp.value); } t1.value = q2.texture; t2.value = b1.texture; run(R, fin,"),
- ("land: [.22, .9, 1.24, 1.05], city: [.06, .4, 1.38, 1.06]","land: [.22, .95, 1.30, 1.24], city: [.15, .7, 1.37, 1.30], city_n: [.05, .4, 1.32, 1.34], land_n: [.14, .7, 1.24, 1.22]"),
+ ("land: [.22, .9, 1.24, 1.05], city: [.06, .4, 1.38, 1.06]","land: [.50, 1.5, 1.28, 1.20], city: [.15, .7, 1.37, 1.30], city_n: [.05, .4, 1.32, 1.34], land_n: [.14, .7, 1.24, 1.22]"),
 # Nacht: W.night schaltet Himmel, Licht und Belichtung um; Scheinwerfer des eigenen Autos (hl, hd) leuchten alles an
  ("time: { value: 0 }, haze: { value: 7000 } };","time: { value: 0 }, haze: { value: 7000 }, ni: { value: 0 }, rn: { value: 0 }, hl: { value: new T3.Vector4() }, hd: { value: V(0, 0, 1) } }; W.night = W.rain = 0;"),
  ("time: G.time, haze: G.haze, hT: G.hT }, o);","time: G.time, haze: G.haze, hT: G.hT, ni: G.ni, rain: G.rn, hl: G.hl, hd: G.hd }, o);"),
@@ -52,6 +52,11 @@ const comb = pass(PZ + OK + `uniform sampler2D a,o,wn,rf;"""),
   ("s.mapSize.set(1024, 1024); Object.assign(s.camera, { left: -17, right: 17, top: 17, bottom: -17,","s.mapSize.set(2048, 2048); Object.assign(s.camera, { left: -24, right: 24, top: 24, bottom: -24,"),
 ])
 P('world.js',[
+ # Almwiese aus der Nähe: Büschel, trockene Flecken, Blütenpunkte und Relief, sonst wirkt der Hang glatt
+ ("   // Schneereste in Rinnen und auf Schattenhängen der Gipfel","""   float mw=s.y*(1.-smoothstep(.15,.6,wd))*(1.-ou)*(1.-smoothstep(170.,520.,D))*smoothstep(.50,.74,n0.y);if(mw>.01){vec4 a=Z(7.3),b=Z(2.3),e=Z(17.);float r=1.-smoothstep(25.,120.,D),t=mix(a.x*.6+a.w*.4,a.x*.35+a.w*.2+b.y*.45,r),q=smoothstep(.52,.74,z3.x*.45+e.z*.55);vec3 m=col*mix(.52,1.46,smoothstep(.22,.78,t));m=mix(m,m*vec3(1.42,1.16,.66),q*.75);m=mix(m,m*vec3(.66,.86,.60),smoothstep(.56,.72,e.y*.6+z1.z*.4)*.7);
+    if(D<110.){vec4 f=Z(1.13);float bl=smoothstep(.70,.80,f.x*.7+f.z*.3)*smoothstep(.45,.62,e.w*.6+a.z*.4)*(1.-smoothstep(55.,110.,D));m=mix(m,mix(vec3(.46,.33,.03),vec3(.46,.46,.42),step(.5,f.w)),bl*.62);}
+    col=mix(col,m,mw);n=normalize(n+vec3(a.y-.5,0.,a.z-.5)*.75*mw+vec3(b.x-.5,0.,b.w-.5)*.9*mw*r);hs=mix(hs,t,mw*.7);}
+   // Schneereste in Rinnen und auf Schattenhängen der Gipfel"""),
  # Straße doppelt so breit, der Belag selbst kommt aus track.js
  ("const l = Math.max(0, rd[k] - 7.5), y = ry[k] - .3;","const l = Math.max(0, rd[k] - 15), y = ry[k] - .45;"),
  ("p: side(u, s * 18.7), r: 27","p: side(u, s * 24), r: 27"),("if (d < rd[k] && rd[k] > 9)","if (d < rd[k] && rd[k] > 13)"),
