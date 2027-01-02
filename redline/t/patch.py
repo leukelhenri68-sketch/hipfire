@@ -266,3 +266,24 @@ Q('sky.js',[
  (" c+=texture2D(b,u).rgb*.4+texture2D(g,u).rgb*k;"," c*=1.-dr*dg*.30;c+=texture2D(b,u).rgb*.4+texture2D(g,u).rgb*k;"),
  ("tn, mz: mbz,","tn, rl: W.linse = { value: 0 }, mz: mbz,"),
 ])
+
+# ---- Neuer Alpenhimmel: selbes Foto frisch aus dem HDR, kräftiges Blau, ohne Klötzchen an der Sonne ----
+Q('sky.js',[
+ ("'water.jpg', 'sky_land.jpg',","'water.jpg', 'sky_alp.jpg',"),
+ ("i4_n sky_land t0_c","i4_n sky_alp t0_c"),
+ ("o_|tree|sky_land)","o_|tree|sky_alp)"),
+ ("(mi ? 'noon' : key),","(mi ? 'noon' : key == 'land' ? 'alp' : key),"),
+ ("vec3(1.12,1.17,1.42),pk.w*smoothstep","vec3(1.04,1.05,1.10),pk.w*smoothstep"),
+ ("land: [.50, 1.5, 1.28, 1.20]","land: [.36, 1.15, 1.35, 1.22]"),
+ ("W.abend ? c.ray * 1.6 : c.ray","W.abend ? Math.max(c.ray * 1.6, .065) : c.ray"), # weniger Schleier im Gegenlicht
+])
+Q('world.js',[("ray: .05","ray: .018")])
+
+# ---- Streifen auf der Straße: Verdeckung und Spiegelbild laufen in halber Auflösung, u lag genau zwischen zwei Tiefenpixeln und kippte je nach Rundung ----
+Q('sky.js',[
+ ("void main(){float d=textureLod(z,u,0.).r;vec3 P=wp(u,d),n=normalize(cross(dFdx(P),dFdy(P)));","void main(){vec2 ts=vec2(textureSize(z,0)),u0=(floor(u*ts+.01)+.5)/ts;float d=textureLod(z,u0,0.).r;vec3 P=wp(u0,d),n=normalize(cross(dFdx(P),dFdy(P)));"),
+ ("vec2 t=u+vec2(cos(a)/r,sin(a))*q*f;","vec2 t=(floor((u0+vec2(cos(a)/r,sin(a))*q*f)*ts)+.5)/ts;"),
+ ("gl_FragColor=vec4(0.,0.,0.,-1.);float d=textureLod(z,u,0.).r;vec3 P=wp(u,d),v=P-cp;","gl_FragColor=vec4(0.,0.,0.,-1.);vec2 ts=vec2(textureSize(z,0)),u0=(floor(u*ts+.01)+.5)/ts;float d=textureLod(z,u0,0.).r;vec3 P=wp(u0,d),v=P-cp;"),
+ ("W.snow ? ci ? 1.12 : .34","W.snow ? ci ? 1.12 : .41"),
+ ("vec4 s=textureLod(rf,u+vec2(cos(an),sin(an))*f*q,0.);","vec2 hp=px*2.;vec4 s=textureLod(rf,floor((u+vec2(cos(an),sin(an))*f*q)/hp+.5)*hp,0.);"), # jede Probe mittelt vier Spiegelpixel, das nimmt das Webmuster
+])

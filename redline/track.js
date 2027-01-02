@@ -89,7 +89,7 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
       di+=vec3(1.,.035,.02)*on*.75*smoothstep(-1.6,1.2,bw)*exp(-max(bw,0.)*.42-l*l*.55);
       // Spiegelstreifen: Lichtpunkt am Heck oder an der Front, schmal quer, lang in der Höhe
       vec2 T=-q-f*2.15;float tl=length(T);bool bk=dot(T,f)>0.;if(!bk){T=-q+f*2.15;tl=length(T);}float az=(ra.x*T.y-ra.y*T.x)/max(tl,.5),nr=dot(ra,T)>0.?1.:0.,wz=.55/max(tl,1.)+.012,el=re-.72/max(tl,.5);
-      sp+=(bk?vec3(1.,.04,.02)*3.2:vec3(1.,.95,.88)*7.)*on*nr*exp(-pow(az/wz,2.)-pow(el/(.10+.5/max(tl,1.)),2.));}
+      sp+=(bk?vec3(1.,.04,.02)*3.2:vec3(1.,.95,.88)*7.)*on*nr*(bk?1.:smoothstep(1.7,2.7,g))*exp(-pow(az/wz,2.)-pow(el/(.10+.5/max(tl,1.)),2.));}
     #if defined(CITY) || defined(ISLE)
      float la=1.;
     #ifdef ISLE
