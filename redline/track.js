@@ -166,7 +166,7 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      o=c*(sunC*nl*S*mix(.35,1.,ao)+irrAt(vec3(0.,1.,0.))*1.15*ao*gq.z+vec3(1.,.62,.28)*gq.w*(.35+.9*ni)*mix(.3,1.,ao));
      #endif
      
-     vec3 R=reflect(v,normalize(mix(N,vec3(0.,1.,0.),wet)));R.y=abs(R.y)+.004;float F=.03+.97*pow(1.-max(-v.y,0.),5.),gl=mix(.10,1.,wet);vec3 h=normalize(sun-v);vec2 rp=rain>.01&&D<34.?rip(u)*exp(-D/11.)*rain*wet:vec2(0.);
+     vec3 R=reflect(v,normalize(mix(N,vec3(0.,1.,0.),wet)));R.y=abs(R.y)+.004;float F=.03+.97*pow(1.-max(-v.y,0.),5.),gl=mix(.10,1.,wet);vec3 h=normalize(sun-v);float rpx=max(fwidth(u.x),fwidth(u.y));vec2 rp=rain>.01&&D<34.?rip(u)*exp(-D/14.)*(1.-smoothstep(.025,.085,rpx))*rain*wet:vec2(0.);/* feinere Ringe als ein Pixel würden flimmern */
      #ifdef CITY
      R=normalize(R+(B*nt.x+tg*nt.y)*.10*(1.-wet));R.y=abs(R.y)+.003;R=normalize(R+(B*rp.x+tg*rp.y)*.30);R.y=abs(R.y)+.003;vec3 rf=street(d,s,R,B);{float lm=max(rf.r,max(rf.g,rf.b)),sa=(lm-min(rf.r,min(rf.g,rf.b)))/(lm+.01);rf*=1./(1.+sa*max(lm-.6,0.)*mix(mix(.40,1.15,ni),1.6,sno));rf*=1.-.72*sa*ni*smoothstep(.10,.34,-v.y);} /* bunte Neonschilder laufen auf nasser Straße nicht über */
      #else

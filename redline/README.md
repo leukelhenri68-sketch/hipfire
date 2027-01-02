@@ -14,10 +14,10 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `track.js`, `crowd.js` | Road, barriers, ramps, pickups, spectators |
 | `polizei.js` | Police chase: patrol cars with light bars that follow, ram and brake in front of you, roadblocks with one gap, the busted bar |
 | `laden.js` | Painted shop interiors (back wall and foreground as two layers, the facade shader turns them into real depth) and shop signs |
-| `galerie.js` | Avalanche galleries in the Alps: concrete roofs with light falling through the columns |
+| `galerie.js` | Avalanche galleries in the Alps: board-marked concrete roofs with light falling through the columns, mossy wing walls |
 | `insel.js` | The island: ring road, terrain, beach, lagoon and sea shader, bridges over the water |
 | `palmen.js` | Palms (three models, far ones as pictures from eight directions), jungle and bushes |
-| `wasserfall.js` | Six waterfalls in the island's hillside: rock wall shaped into the terrain, pool, spray with rainbow, boulders, sound |
+| `wasserfall.js` | Six waterfalls in the island's hillside: rock wall shaped into the terrain, pool, spray with rainbow, boulders, sound; ten tall falls that run down the alpine walls and freeze in winter |
 | `inseldeko.js` | What people built there: art deco hotels with neon, promenade, villas, cable bridge, water bungalows, lighthouse, boats, gulls |
 | `rand.js`, `leben.js`, `kram.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp; cones, boxes, hay bales and other things to smash |
 | `meer.js` | Life on the water: leaping dolphins, jet skis and a parasailing boat with wakes, a cruise ship, people on the beach, volleyball |

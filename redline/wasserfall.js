@@ -13,7 +13,9 @@ W.fallHang = (F, h2, nn, S, rd) => { const D = S / nn, N = W.K.noise; for (const
     /* ebener Boden vor der Wand, darin das Becken */ if (b > 15 && b < face + .6) { const e = sm(f.br * 1.75, f.br * 1.05, q + w * 6); h2[k] = mix(h2[k], Math.min(h2[k], f.y - .25 + Math.max(0, w2) * 1.2), e); }
     const pl = Math.hypot(a / (f.br * .80), (b - 27.5) / (b > 27.5 ? 22 : 10.2)) + w * .22; if (b > 15.6 && b < face + 1.2) h2[k] = Math.min(h2[k], mix(f.y - 2.8, h2[k], sm(.74, 1.12, pl))); } } };
 // Lautstärke und Richtung des nächsten Falls für den Ton
-W.fallTon = cam => { const F = W.insel?.fo; if (!F) return null; let g = 0, x = 0; const e = cam.matrixWorld.elements; for (const f of F) { const dx = f.x + f.n.x * 31 - cam.position.x, dz = f.z + f.n.z * 31 - cam.position.z, d = Math.hypot(dx, dz), v = Math.max(0, 1 - (d - 24) / 190) ** 2.2; if (v > g) { g = Math.min(1, v); x = clamp((dx * e[0] + dz * e[2]) / d, -1, 1) * .8; } } return [g, x]; };
+// Alpen: leiser und aus größerer Entfernung, im Winter still
+const alpTon = cam => { if (W.snow) return null; let g = 0, x = 0; const e = cam.matrixWorld.elements; for (const [, f] of W.cur?.faelle || []) { const dx = f[0] - cam.position.x, dz = f[2] - cam.position.z, d = Math.hypot(dx, dz) || 1, v = Math.max(0, 1 - d / 380) ** 2 * .75; if (v > g) { g = v; x = clamp((dx * e[0] + dz * e[2]) / d, -1, 1) * .8; } } return g ? [g, x] : null; };
+W.fallTon = cam => { if (W.cur?.faelle) return alpTon(cam); const F = W.insel?.fo; if (!F) return null; let g = 0, x = 0; const e = cam.matrixWorld.elements; for (const f of F) { const dx = f.x + f.n.x * 31 - cam.position.x, dz = f.z + f.n.z * 31 - cam.position.z, d = Math.hypot(dx, dz), v = Math.max(0, 1 - (d - 24) / 190) ** 2.2; if (v > g) { g = Math.min(1, v); x = clamp((dx * e[0] + dz * e[2]) / d, -1, 1) * .8; } } return [g, x]; };
 
 // gesperrte Kreise für Bäume und Büsche
 W.fallFrei = F => F.flatMap(f => [[0, 30, 17], [-f.br * .75, 27, 13], [f.br * .75, 27, 13], [0, 62, 8], [-f.br * 1.5, 19, 6], [f.br * 1.5, 19, 6]].map(([a, b, r]) => { const p = f.p(a, b, 0); return [p.x, p.z, r]; }));
