@@ -287,3 +287,6 @@ Q('sky.js',[
  ("W.snow ? ci ? 1.12 : .34","W.snow ? ci ? 1.12 : .41"),
  ("vec4 s=textureLod(rf,u+vec2(cos(an),sin(an))*f*q,0.);","vec2 hp=px*2.;vec4 s=textureLod(rf,floor((u+vec2(cos(an),sin(an))*f*q)/hp+.5)*hp,0.);"), # jede Probe mittelt vier Spiegelpixel, das nimmt das Webmuster
 ])
+
+# ---- Wasserfälle an den Alpenwänden (wasserfall.js) ----
+Q('world.js',[("scene.add(maps[name].grp);","if (name != 'city' && name != 'isle') W.alpFaelle?.(maps[name]); scene.add(maps[name].grp);")])
