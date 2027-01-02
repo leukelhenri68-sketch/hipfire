@@ -65,6 +65,7 @@ P('world.js',[
  ("const M = QU.M, hM","W.tsT = tsT; const M = QU.M, hM"),
  ("irrAt(n)*2.2*ao+bo;vec3 o=col*L;","irrAt(n)*2.2*ao+bo+headL(w,n);vec3 o=col*L;"),("irrAt(n)*1.25*ed),v,D),a);}`","irrAt(n)*1.25*ed+headL(w,n)*.7),v,D),a);}`"),("+irrAt(n)*1.6*ed;gl_FragColor=vec4(air(al*L,v,D),a);}`","+irrAt(n)*1.6*ed+headL(w,n)*.7;gl_FragColor=vec4(air(al*L,v,D),a);}`"),
 ])
+SCH=open('../city.js').read(); SCH=SCH[SCH.index("'CAFE,PIZZA,HOTEL"):]; SCH=SCH[:SCH.index("y + 35); });")+len("y + 35); });")] # alte Ladenschilder
 P('city.js',[
  ("for (let s = 0; s < nS; s++) { const R = BR.slice(ri, ri += D.nr[0][s]), st",r'''/* Gebäude an der Rennstrecke: Wände rücken hinter den Gehweg zurück; nur was mitten auf der Strecke steht, fällt weg, samt allem, was darauf gebaut ist */
   const CG = new Map(), near = (x, z, m, f) => { const a = Math.floor(x / 40), b = Math.floor(z / 40); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const p of CG.get((a + i) * 4096 + b + j) || []) if (Math.abs(p[0] - x) < m && Math.abs(p[1] - z) < m) f(p); }; for (const Q of W.cityLoops) Q.forEach(([x, z], i) => { const n = Q.length, a = Q[(i + n - 1) % n], b = Q[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = Math.floor(x / 40) * 4096 + Math.floor(z / 40); (CG.get(k) || CG.set(k, []).get(k)).push([x, z, (b[0] - a[0]) / l, (b[1] - a[1]) / l]); });
@@ -79,8 +80,20 @@ P('city.js',[
  ("const e = D.eb[0][ei++]; if (e == 255) continue; const X = r[k], Z = r[k + 1], X1 = r[(k + 2) % n], Z1 = r[(k + 3) % n], nb = (e & 127) * 4,","const X = r[k], Z = r[k + 1], X1 = r[(k + 2) % n], Z1 = r[(k + 3) % n], of = WEG.length && offen((X + X1) / 2, (Z + Z1) / 2); let e = D.eb[0][ei++]; if (of) e = 0; if (e == 255) continue; const nb = (e & 127) * 4,"),
  ("i < D.tx[0].length; i++) if (hash(i, 1) < k) tp.push(","i < D.tx[0].length; i++) if (hash(i, 1) < k && !W.onTrack(zz('tx', i) / 4, zz('tz', i) / 4, 11 + D.th[0][i] / 6 * .3)) tp.push("),
  # Stadt: helleres, goldenes Licht, kräftigere Farben, ordentliche Schaufenster mit Auslage statt Klötzchen
- ("float it=.45+.55*h1(floor(vec2(sh.x/.7,sh.y/.8))+b+s*99.);","float bk=.62+.38*smoothstep(3.6,.4,sh.y),dx=sh.x/1.15,di=floor(dx),hh=.55+.75*h1(vec2(di,b+s*99.)),dw=smoothstep(.40,.34,abs(fract(dx)-.5))*smoothstep(hh+.45,hh+.38,g.y)*step(h1(vec2(di,7.+b)),.72);vec3 ware=.35+.65*vec3(h1(vec2(di,1.+b)),h1(vec2(di,2.+b)),h1(vec2(di,3.+b)));float lp=exp(-dot(vec2(fract(sh.x/1.6)-.5,(g.y-3.1)*.8),vec2(fract(sh.x/1.6)-.5,(g.y-3.1)*.8))*14.),it=bk*(1.-.45*dw)+lp*1.1;"),
- ("vec3 gs=op?lc*(.75*mix(it,.72,smoothstep(.15,.5,px)))*(.6+.4*smoothstep(0.,3.,g.y))","vec3 gs=op?lc*mix(vec3(1.),ware,dw*.8*(1.-smoothstep(.15,.5,px)))*(.95*mix(it,.72,smoothstep(.15,.5,px)))"),
+ # Auslagen und Schilder kommen aus laden.js: Rückwand und Vordergrund in echter Tiefe
+ ("vec2 sh=g+d.xy*1.6/d.z;float it=.45+.55*h1(floor(vec2(sh.x/.7,sh.y/.8))+b+s*99.);","float ai=floor(r2*31.99);"),
+ ("vec3 gs=op?lc*(.75*mix(it,.72,smoothstep(.15,.5,px)))*(.6+.4*smoothstep(0.,3.,g.y))","vec3 gs=op?auslage(g,bw,ai,d,fl,dFdx(p),dFdy(p))*mix(vec3(1.),lc,.30)"),
+ ("nC: { value: nC } };","nC: { value: nC }, auT: { value: W.auslagen(SM || low) } };"),
+ ("uniform sampler2D hm,adT,nA,nB,nC;","""uniform sampler2D hm,adT,nA,nB,nC,auT;
+   vec3 auslage(vec2 g,float bw,float i,vec3 d,float fl,vec2 dX,vec2 dY){float k=floor(i*.25),W=bw-1.,H=3.3,Z=3.4;vec2 q=vec2(g.x-.5,g.y-.2),r=d.xy/d.z;float tx=(r.x>0.?W-q.x:q.x)/max(abs(r.x),.001),ty=(r.y>0.?H-q.y:q.y)/max(abs(r.y),.001),t=min(Z,min(tx,ty));
+    vec2 h=q+r*t,z=vec2(mod(k,4.),floor(k*.25)*2.),e=vec2(.25/W,.25/H),p=vec2(h.x/W,h.y/H),s1=vec2(fl<0.?-1.:1.,1.);bool sw=t<Z-.001&&tx<ty;if(sw)p.x=r.x>0.?.97:.03;
+    vec3 c=textureGrad(auT,vec2((z.x+.5+(clamp(p.x,.004,.996)-.5)*s1.x)*.25,1.-(z.y+1.-clamp(p.y,.006,.994))*.25),dX*e,dY*e).rgb;c*=c;
+    if(sw)c*=.35+.4*(1.-t/Z);else if(t<Z-.001){if(r.y>0.){vec2 l=vec2(fract(h.x/1.3)-.5,fract(t/1.15)-.5);c=vec3(.20,.17,.13)+vec3(1.,.90,.72)*2.2*exp(-dot(l,l)*60.);}else c=mix(c*.5,vec3(.13,.075,.04)*(.8+.4*step(.5,fract(h.x*2.))),.7);}
+    vec2 h1=vec2((q.x+r.x*1.1)/W,(q.y+r.y*1.1)/H);if(h1.x>.004&&h1.x<.996&&h1.y>.006&&h1.y<.994){vec4 f=textureGrad(auT,vec2((z.x+.5+(h1.x-.5)*s1.x)*.25,1.-(z.y+2.-h1.y)*.25),dX*e,dY*e);vec3 fr=f.rgb/max(f.a,.02);c=mix(c,fr*fr,f.a);}
+    return c*1.55+.012;}"""),
+ ("c.width = c.height = 1024; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle'; const F = (s, w = 800) => `${w} ${s}px \"Arial Narrow\",Arial,sans-serif`;","c.width = c.height = SM || low ? 1024 : 2048; const g = c.getContext('2d'); g.scale(c.width / 1024, c.width / 1024); g.textAlign = 'center'; g.textBaseline = 'middle'; const F = (s, w = 800) => `${w > 600 ? 800 : 500} ${s}px \"Saira Condensed\",Arial,sans-serif`;"),
+ (SCH, "W.schilder(g);"),
+ ("wa=a*a*1.1*(.3+L*.5)+.01;}","wa=a*a*(.42+L*.5+ni*.45)+.01;}"),
  ("const tdist = (x, z) => { let m = 1e9; for (let i = 0; i < N; i += 4) { const p = P[i], d = (p.x - x) ** 2 + (p.z - z) ** 2;","const CP = W.cityPts, tdist = (x, z) => { let m = 1e9; for (const p of CP) { const d = (p[0] - x) ** 2 + (p[1] - z) ** 2;"),
  # Die Rennstrecke ist gesperrt: kein Stadtverkehr auf ihr und in den Einmündungen
  ("if (td > 2300) continue;","if (td > 2300) continue; const frei = (ax, az, bx, bz, r) => { const l = (bx - ax) ** 2 + (bz - az) ** 2 || 1; for (const p of CP) { const t = clamp(((p[0] - ax) * (bx - ax) + (p[1] - az) * (bz - az)) / l, 0, 1); if ((ax + (bx - ax) * t - p[0]) ** 2 + (az + (bz - az) * t - p[1]) ** 2 < r * r) return false; } return true; };"),
@@ -178,7 +191,6 @@ Q('city.js',[
  ("for (const [m, x, z, f, e] of near2) { const d = Math.hypot(Math.max(Math.abs(c.x - x) - CS / 2, 0), Math.max(Math.abs(c.z - z) - CS / 2, 0));","for (const [m, x, z, f, e, H = CS / 2] of near2) { const d = Math.hypot(Math.max(Math.abs(c.x - x) - H, 0), Math.max(Math.abs(c.z - z) - H, 0));"),
  ("    const M = new Map(), lim = SM || low ? 900 : 1e9; for (const c of cars)","    const gK = g0, M = new Map(), lim = SM || low ? 900 : 1e9; for (const c of cars)"),
  ("s<.24?vec3(.62,.36,.015):s<.46?vec3(.012):s<.62?vec3(.55):s<.78?vec3(.12,.125,.13):s<.86?vec3(.25,.02,.02):s<.92?vec3(.03,.06,.16):vec3(.30,.29,.26);","s<.24?vec3(.72,.40,.015):s<.46?vec3(.010,.011,.013):s<.62?vec3(.58,.59,.60):s<.74?vec3(.16,.17,.18):s<.82?vec3(.26,.016,.014):s<.90?vec3(.018,.05,.17):vec3(.33,.31,.27);"),
- ("SALON,TAXI,PARKING","SALON,TAILOR,PARKING"),
  # Geschlossene Läden: Rolltor mit Lamellen und Graffiti
  ("wa=mix(pi,gs,gm);","if(!op){vec2 q=g-vec2(bw*.5,1.75);float rr=h1(vec2(b+3.,s*91.));gs=mix(vec3(.26,.27,.29),rr<.3?vec3(.06,.17,.13):rr<.6?vec3(.30,.09,.06):vec3(.10,.15,.27),.65)*mix(.72+.40*sin(g.y*40.),.78,smoothstep(.03,.12,px))*(.7+.3*smoothstep(.2,1.6,g.y));\n       if(r2>.25){float y=q.y+.20*sin(q.x*1.9+rr*9.)+.07*sin(q.x*6.3+rr*31.),en=smoothstep(bw*.44,bw*.44-.3,abs(q.x)),d=abs(y)-.60-.20*sin(q.x*2.7+rr*17.),cu=abs(fract(q.x*.95+.16*sin(y*5.+rr*20.)+rr)-.5);vec3 k1=.5+.5*cos(6.28*(rr*3.+vec3(0.,.33,.67))),k2=.5+.5*cos(6.28*(rr*3.+.32+vec3(0.,.33,.67)));float fi=smoothstep(.03+px,-.03-px,d)*en,ol=smoothstep(.16+px,.10,d)*en;vec3 kk=mix(k1,k2,smoothstep(-.7,.7,y+.25*sin(q.x*3.)));kk*=kk*.75;kk=mix(kk,vec3(.72),smoothstep(.10,.06,abs(d+.24))*step(0.,y)*.55);kk=mix(kk,vec3(.01),smoothstep(.055+px*.5,.025,cu)*.9);gs=mix(gs,vec3(.008),ol*.9);gs=mix(gs,kk*(.86+.14*sin(g.y*40.)),fi);}gs*=L+up*1.5;}wa=mix(pi,gs,gm);"),
  # Nachtlicht an den Fassaden: Bernstein, Rosa, kühles Blau, kein Oliv mehr
