@@ -1,0 +1,2 @@
+// Streckenlängen und engste Kurve je Kurs. node len.js kurs (misst alle Kurse derselben Karte)
+const L=require('./lib.js');L('/redline/index.html?q=0&c='+(process.argv[2]||'times')+'&ql=.2',200,120,async p=>{await p.waitForFunction('window.RR&&RR.view=="home"');console.log(await p.evaluate(()=>RR.W.COURSES.filter(c=>c.map==RR.W.map).map(c=>{const t=RR.W.course(c.id);return c.id+' '+Math.round(t.L)+' m, kmax '+Math.max(...[...t.K].map(Math.abs)).toFixed(3)}).join('\n')))});

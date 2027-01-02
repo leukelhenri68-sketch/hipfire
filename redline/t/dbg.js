@@ -1,0 +1,3 @@
+const L=require('./lib.js'),O='/tmp/claude-0/s/316813307410/scratchpad/';const m=process.argv[2]||'cliff',q=process.argv[3]||1,A=JSON.parse(process.argv[4]),T=JSON.parse(process.argv[5]);L('/redline/t/car.html?m='+m+'&q='+q,480,280,async p=>{await p.waitForFunction('window.ready');
+await p.evaluate(s=>{put(s);window.M=T.grp.children[0].material;window.F0=M.fragmentShader},A[0]);
+for(const[n,e]of T){await p.evaluate(([e,A])=>{M.fragmentShader=e?F0.replace(/gl_FragColor=vec4\(air\(o,v,D\).*$/,'gl_FragColor='+e+';}'):F0;M.needsUpdate=true;shot(...A)},[e,A[1]]);await p.screenshot({path:O+'d_'+n+'.png'})}});

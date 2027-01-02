@@ -1,0 +1,12 @@
+<!DOCTYPE html><canvas id=gl></canvas><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}</style>
+<script>window.RR_A='/a/';window.RR_M='/redline/m/'</script><script src="/three.min.js"></script><script src="/redline/sky.js"></script><script src="/redline/world.js"></script><script src="/props.js"></script><script src="/redline/courses.js"></script><script src="/redline/city.js"></script><script src="/redline/track.js"></script><script src="/redline/cars.js"></script>
+<script>(async()=>{const q=new URLSearchParams(location.search),m=q.get('m');W.q=+(q.get('q')??2);const R=new THREE.WebGLRenderer({canvas:gl,antialias:false}),s=new THREE.Scene(),c=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.3,30000);
+let t=performance.now(),L=x=>{console.log(x,(performance.now()-t|0));};
+const C=W.COURSES.find(x=>x.id==m);await Promise.all([W.hol(W.set(C.map)),W.carBin()]);await W.need(C.map,1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.BasicShadowMap;W.build(s);R.setPixelRatio(1);R.setSize(innerWidth,innerHeight,false);W.resize(innerWidth,innerHeight,2);W.load(C.map,R,s);W.cv.visible=false;L('load');
+const T=W.buildTrack(W.course(m));s.add(T.grp);L('track '+T.L+' ramps '+T.ramps.length+' items '+T.items.length);let low=[];for(let i=0;i<T.n;i+=3)for(const d of[-11,11]){const p=T.at(i*T.step,d),h=W.height(p.x,p.z);if(T.city?h>6:h>p.y+.3&&Math.abs(d)<9)low.push([i*T.step|0,d,h|0])}L('blocked '+low.length+' '+JSON.stringify(low.slice(0,12)));
+window.cars=W.CARS.map((x,i)=>{const k=W.car(i);s.add(k.root);return k});L('cars');
+window.put=(s0,gap=6)=>cars.forEach((k,i)=>{const a=s0+(i>>1)*gap+(i&1?2:0),d=i&1?2.6:-1.6;T.at(a,d,0,k.root.position);k.root.rotation.y=T.ang(a);W.CS.value[i].set(k.root.position.x,k.root.position.z,k.root.rotation.y,1)});
+window.shot=(s0,d,y,s1,d1,y1,fov=50)=>{const p=T.at(s0,d,y),l=T.at(s1,d1,y1);c.fov=fov;c.updateProjectionMatrix();c.position.copy(p);c.lookAt(l);c.updateMatrixWorld();W.dome.position.copy(p);W.cur.update(p);W.focus(l);T.tick(1,s0);
+ if(!window.CR){CR=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});}
+ cars.forEach(k=>k.root.visible=false);const cc=new THREE.CubeCamera(.5,30000,CR);cc.position.copy(l).y+=1;R.shadowMap.enabled=false;cc.update(R,s);R.shadowMap.enabled=true;W.cube.value=CR.texture;W.cubeOn.value=1;cars.forEach(k=>k.root.visible=true);
+ W.render(R,s,c);W.shSync();W.render(R,s,c);L('shot')};window.T=T;window.C=c;window.ready=1;})().catch(e=>console.log('ERR',e.stack))</script>
