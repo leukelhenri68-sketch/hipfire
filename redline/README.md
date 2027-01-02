@@ -12,6 +12,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | --- | --- |
 | `courses.js` | Tracks as points along real streets and the alpine road |
 | `track.js`, `crowd.js` | Road, barriers, ramps, pickups, spectators |
+| `polizei.js` | Police chase: patrol cars with light bars that follow, ram and brake in front of you, roadblocks with one gap, the busted bar |
 | `laden.js` | Painted shop interiors (back wall and foreground as two layers, the facade shader turns them into real depth) and shop signs |
 | `galerie.js` | Avalanche galleries in the Alps: concrete roofs with light falling through the columns |
 | `rand.js`, `leben.js`, `kram.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp; cones, boxes, hay bales and other things to smash |
