@@ -25,6 +25,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `boden.js` | Paint on the road: arrows before sharp corners, big lettering on the straights |
 | `sammeln.js` | Nitro canisters and star coins |
 | `cars.js`, `formen.js`, `heck.js`, `typen.js` | Car bodies, one silhouette per car, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
+| `baeume.js`, `fassade.js` | Real 3D trees close to the camera; fire escapes, sills, air conditioners and cornices on the brick houses |
 | `cockpit.js` | Cockpit view: dashboard, live display, steering wheel, hands and arms |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, combos, camera; recording and replay |
 | `game.js`, `meta.js` | Menus, career, save data, levels, daily jobs, cheat codes |

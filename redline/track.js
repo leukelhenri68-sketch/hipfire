@@ -214,6 +214,6 @@ W.buildTrack = t => { const G = new T3.Group(), { n, P, T, K, step, hw, city } =
   // Flaschen und Münzen
   t.tick = W.sammeln(t, G);
   for (const k of ['rand', 'leben', 'meer']) { const f = W[k]?.(t, G), tk = t.tick; if (f) t.tick = (T, cs) => { tk(T, cs); f(T, cs); }; }
-  if (W.crowd) { W.crowd(t, G); const tk = t.tick; t.tick = (T, cs) => { tk(T, cs); t.crowd.tick(cs); }; } W.strasse?.(t, G); /* nach den Zuschauern, damit Stände nicht im Publikum stehen */ W.boden(t);
-  t.grp = G; t.free = () => { G.traverse(o => { o.geometry?.dispose(); o.dispose?.(); }); rm.dispose(); sg?.dispose(); t.kzT?.dispose(); t.bmT?.dispose(); t.freiStr?.(); }; return t; };
+  if (W.crowd) { W.crowd(t, G); const tk = t.tick; t.tick = (T, cs) => { tk(T, cs); t.crowd.tick(cs); }; } W.strasse?.(t, G); W.fassade?.(t, G); /* nach den Zuschauern, damit Stände nicht im Publikum stehen */ W.boden(t);
+  t.grp = G; t.free = () => { G.traverse(o => { o.geometry?.dispose(); o.dispose?.(); }); rm.dispose(); sg?.dispose(); t.kzT?.dispose(); t.bmT?.dispose(); t.freiStr?.(); t.freiFas?.(); }; return t; };
 }

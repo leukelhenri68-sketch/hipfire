@@ -120,6 +120,7 @@
 /a/s/t8_n.jpg
 /a/s/tree_c.webp
 /a/s/tree_n.jpg
+/a/s/tree_z.webp
 /a/sky_city.jpg
 /a/sky_isle.jpg
 /a/sky_alp.jpg
@@ -144,6 +145,7 @@
 /a/t8_n.jpg
 /a/tree_c.webp
 /a/tree_n.jpg
+/a/tree_z.webp
 /a/w_h.png
 /a/water.jpg
 /a/wolk.webp

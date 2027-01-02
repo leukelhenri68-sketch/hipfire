@@ -251,6 +251,8 @@ Q('city.js',[
        gc*=1.-.55*pk*pj;float co=p.y-(base-.62);gc*=co>0.?mix(1.30,.72,step(.5,fract(co/.31+.1)))*(1.+.35*step(.50,co)):mix(.42,1.,smoothstep(0.,-.55,co));gc*=mix(.55,1.,smoothstep(.34,.40+px,p.y));}
       vec3 pi=gc*(L*1.1+up*1.4);"""),
 ])
+# Wände am Boden merken: daran hängt fassade.js Feuerleitern, Fensterbänke und Gesimse
+Q('city.js',[("C.w.push(X - C.x, Z - C.z, X1 - C.x, Z1 - C.z); C.wb.push(y0, Y1, m, sd);","C.w.push(X - C.x, Z - C.z, X1 - C.x, Z1 - C.z); C.wb.push(y0, Y1, m, sd); if (m < GY + 1) W.hausw.push(X, Z, X1, Z1, y0, Y1, m, sd, st, shop, blank);"),("const BR = rings('nv'","W.hausw = []; const BR = rings('nv'")])
 # trockener Asphalt mit einzelnen Pfützen, kräftigere Sonne
 Q('sky.js',[("G.sunC.value.set(...tr).multiplyScalar(I * .34);","G.sunC.value.set(...tr).multiplyScalar(I * (mi ? .42 : .34));")])
 # Wird ein Haus an der Strecke entfernt, zeigten die Nachbarn ihre offenen Rückseiten: verdeckte Wände dort neu prüfen
@@ -290,3 +292,20 @@ Q('sky.js',[
 
 # ---- Wasserfälle an den Alpenwänden (wasserfall.js) ----
 Q('world.js',[("scene.add(maps[name].grp);","if (name != 'city' && name != 'isle') W.alpFaelle?.(maps[name]); scene.add(maps[name].grp);")])
+# Nahe Bäume zeichnet baeume.js als echte Modelle; die Tafeln lassen dort den Kreis W.bn frei
+Q('sky.js',[("FILES.push('sky_noon.jpg',","FILES.push('tree_z.webp', 'sky_noon.jpg',"),("tree_c tree_n ","tree_c tree_n tree_z "),("n == 'c3_c')","n == 'c3_c' || n == 'tree_z' && map == 'city')")])
+Q('world.js',[
+ ("tsT: { value: ts || W.none } }),\n    vertexShader: `uniform sampler2D tsT;","tsT: { value: ts || W.none }, bn: W.bn }),\n    vertexShader: `uniform vec3 bn;uniform sampler2D tsT;"),
+ ("s=ip.w*step(D,6500.)","s=ip.w*step(D,6500.)*step(bn.z,distance(ip.xz,bn.xy))"),
+ ("tsT: { value: tsT } }),\n    vertexShader: `uniform sampler2D tsT;uniform vec3 sun;attribute vec4 ip;attribute vec2 ir;varying vec2 u;varying vec3 w,rt,fw;varying float hy,rn,sw;void main(){sw=textureLod","tsT: { value: tsT }, bn: W.bn }),\n    vertexShader: `uniform vec3 bn;uniform sampler2D tsT;uniform vec3 sun;attribute vec4 ip;attribute vec2 ir;varying vec2 u;varying vec3 w,rt,fw;varying float hy,rn,sw;void main(){sw=textureLod"),
+ ("${baum ? '3500.,4500.' : '1700.,2300.'},D))","${baum ? '3500.,4500.' : '1700.,2300.'},D))${baum ? '*step(bn.z,distance(ip.xz,bn.xy))' : ''}"),
+ ("grp.add(trees(tp, { ts: tsT }),","W.nahB.push([tp, 0, .93, .01], [mp, 1, .97, .01]); grp.add(trees(tp, { ts: tsT }),"),
+ ("W.alpFaelle?.(maps[name]);","W.alpFaelle?.(maps[name]); W.bn.value.set(0, 0, 0); W.baeume?.(maps[name]);"),
+ ("W.load = (name, R, scene) => { if (W.map == name) return;","W.load = (name, R, scene) => { if (W.map == name) return; W.bn.value.set(0, 0, 0);"),
+])
+Q('city.js',[
+ ("nB: CT.nB }),\n      vertexShader: `","nB: CT.nB, bn: W.bn }),\n      vertexShader: `uniform vec3 bn;"),
+ ("(sp>.5?vec3(.47,.60,.80):vec3(.84,.66,.60))","(sp>.5?vec3(.46,.55,.74):vec3(.68,.53,.56))"),
+ ("s=ip.w/16.4*step(D,7000.)","s=ip.w/16.4*step(D,7000.)*step(bn.z,distance(ip.xz,bn.xy))"),
+ ("grp.add(trees(tp, { mat: tm }));","W.nahB.push([tp, 1, 1.02, 0]); grp.add(trees(tp, { mat: tm }));"),
+])
