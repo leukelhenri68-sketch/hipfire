@@ -1,6 +1,6 @@
 # Redline Riot
 
-Arcade racer that runs in the browser. Six leagues with 36 events, nine tracks in New York and the Alps, five modes, eight cars, four kinds of weather.
+Arcade racer that runs in the browser. Six leagues with 36 events, nine tracks in New York and the Alps, five modes, eight cars, seven kinds of weather (day, night, rain, rainy night, sunset, snow, snowy night), a race of the day and replays with TV cameras.
 
 ## Run
 
@@ -12,15 +12,16 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | --- | --- |
 | `courses.js` | Tracks as points along real streets and the alpine road |
 | `track.js`, `crowd.js` | Road, barriers, ramps, pickups, spectators |
+| `rand.js`, `leben.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp |
 | `cars.js`, `heck.js` | Car bodies, materials, front and rear details |
-| `race.js` | Driving, rivals, traffic, modes, camera |
+| `race.js`, `wdh.js` | Driving, rivals, traffic, modes, camera; recording and replay |
 | `game.js`, `meta.js` | Menus, career, save data, levels, daily jobs, cheat codes |
 | `audio.js`, `fxr.js`, `room.js` | Sound and music, effects, showroom |
-| `sky.js`, `world.js`, `city.js` | Generated from the files in the repository root. Edit `t/patch.py`, then run `python3 t/patch.py` inside `redline/` |
+| `sky.js`, `world.js`, `city.js`, `props.js` | Generated from the files in the repository root. Edit `t/patch.py`, `t/tone.js`, `t/verkehr_neu.js` or `t/parkautos.js`, then run `python3 t/patch.py` inside `redline/` |
 
 ## Tests
 
-They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles.
+They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `leben.js`, `sicht.js` and `front.js` take pictures of tracks and cars.
 
 ## Licences that matter when the game earns money
 
