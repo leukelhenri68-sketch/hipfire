@@ -357,3 +357,4 @@ W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [
 W.kleinwagen = () => { const { V } = W; """+pk+""" return g1; };
 }
 """)
+Q('stoffe.js',[('irrAt(n)*1.35*ao','irrAt(n)*1.95*ao')]) # Straßenschluchten der offenen Welt heller

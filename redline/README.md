@@ -26,6 +26,11 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `sammeln.js` | Nitro canisters and star coins |
 | `cars.js`, `formen.js`, `heck.js`, `typen.js` | Car bodies, one silhouette per car, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
 | `baeume.js`, `fassade.js` | Real 3D trees close to the camera; fire escapes, sills, air conditioners and cornices on the brick houses |
+| `wild.js`, `wilddaten.js` | Open World: terrain of an 8.4 km island with mountains, canyon, lake, river and forest, roads and gravel tracks |
+| `wildstadt.js`, `wildbau.js` | The big city with its park, airport, village, off-road park and ramps |
+| `wildgras.js` | Grass blades, flower meadows and crop fields, all placed by the graphics card |
+| `wilddeko.js` | Places: lake castle with stone bridge, harbour, amusement park with giant wheel and roller coaster, wind farm, lighthouses, farms, fuel stations, cable car, power lines, balloons, boats, people |
+| `frei.js`, `gel.js` | Free driving: physics, tricks in the air, crates, timed runs, speed cameras, painted map; the four off-road vehicles |
 | `cockpit.js` | Cockpit view: dashboard, live display, steering wheel, hands and arms |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, combos, camera; recording and replay |
 | `game.js`, `meta.js` | Menus, career, save data, levels, daily jobs, cheat codes |
@@ -33,6 +38,8 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `sky.js`, `world.js`, `city.js`, `props.js` | Generated from the files in the repository root. Edit `t/patch.py`, `t/tone.js`, `t/verkehr_neu.js` or `t/parkautos.js`, then run `python3 t/patch.py` inside `redline/` |
 
 ## Tests
+
+Open World: `weltlogik.js` checks crates, timed runs, water and walls without a picture, `welttest.js` and `weltmenu.js` click and drive, `wildbild.js` (`gr.sh`) and `wildheld.js` take pictures, `weltkarte.js` shows the painted map, `last.js` counts triangles per view.
 
 They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `strasse.js` and `moebel.js` show New York crossings and street furniture close up. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `fahrzeug.js` shows the traffic, `meer.js` the life around the island, `felgen.js` rims, `samm.js` pickups, `zusch.js` spectators, `banner.js` the sponsor boards, `licht.js` compares light settings of one place. `leben.js`, `sicht.js`, `flug.js` and `front.js` take pictures of tracks and cars. `cockpit.js` shows the cockpit and the other cameras, `kamera.js` checks the camera button and the look back, `r16.js` shows the rear of each car close up. Set `ERSATZ=cars.js:other.js` to compare two versions of one file.
 

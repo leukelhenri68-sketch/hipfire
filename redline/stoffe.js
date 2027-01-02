@@ -64,7 +64,7 @@ W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [
       if(fl<1.&&dim.x>90.){float t=fract(x/15.)*15.;vec2 b=abs(vec2(t-7.,(y-14.4)))-vec2(4.6,.85);float m=smoothstep(.35+px,.35,length(max(b,0.)));a=mix(vec3(.10,.11,.12),y>14.4?vec3(.62,.20,.03):vec3(.70),m);e2=0.;}}
      float ao2=mix(.55,1.,smoothstep(-2.,14.,y));gl_FragColor=vec4(air(a*(sunC*max(dot(n,sun),0.)*S+irrAt(n)*1.25*ao2)+vec3(1.,.72,.42)*e2,v,D),1.);return;}
     #endif
-    float ao=mix(.34,1.,smoothstep(-55.,30.,w.y-hq(w.xz+n.xz*34.).g));vec3 L=sunC*max(dot(n,sun),0.)*S+irrAt(n)*1.35*ao,up=mix(vec3(1.,.66,.40)*.10,mix(mix(vec3(.58,.66,1.),vec3(1.,.67,.41),smoothstep(.20,.42,vn(w.xz/34.))),vec3(1.,.48,.62),smoothstep(.60,.85,vn(w.xz/34.)))*.26,ni)*exp(-(w.y-3.)/mix(11.,16.,ni)); // Licht aus der Straße
+    float ao=mix(.34,1.,smoothstep(-55.,30.,w.y-hq(w.xz+n.xz*34.).g));vec3 L=sunC*max(dot(n,sun),0.)*S+irrAt(n)*1.95*ao,up=mix(vec3(1.,.66,.40)*.10,mix(mix(vec3(.58,.66,1.),vec3(1.,.67,.41),smoothstep(.20,.42,vn(w.xz/34.))),vec3(1.,.48,.62),smoothstep(.60,.85,vn(w.xz/34.)))*.26,ni)*exp(-(w.y-3.)/mix(11.,16.,ni)); // Licht aus der Straße
     
     #ifdef WALL
     float fl=-1.;vec2 p=pp;

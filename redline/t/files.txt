@@ -39,6 +39,7 @@
 /a/k_tour.webp
 /a/k_valley.webp
 /a/k_west.webp
+/a/k_wild.webp
 /a/n_b.jpg
 /a/n_c.jpg
 /a/n_t.webp
