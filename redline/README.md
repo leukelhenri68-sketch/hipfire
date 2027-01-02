@@ -12,7 +12,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | --- | --- |
 | `courses.js` | Tracks as points along real streets and the alpine road |
 | `track.js`, `crowd.js` | Road, barriers, ramps, pickups, spectators |
-| `rand.js`, `leben.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp |
+| `rand.js`, `leben.js`, `kram.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp; cones, boxes, hay bales and other things to smash |
 | `cars.js`, `heck.js`, `typen.js` | Car bodies, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, camera; recording and replay |
 | `game.js`, `meta.js` | Menus, career, save data, levels, daily jobs, cheat codes |

@@ -66,7 +66,7 @@ float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract(
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
 // Schnee bleibt auf allem liegen, was nach oben zeigt
 vec3 schnee(vec3 a,float up,vec3 p){if(sno<.01)return a;return mix(a,vec3(.58,.62,.68)*(.86+.24*vn(p.xz*3.1+p.y)),sno*smoothstep(.42,.72,up+(vn(p.xz*.9+p.y*.5)-.5)*.34));}
-vec3 headL(vec3 w,vec3 n){if(hl.w<.01)return vec3(0.);vec3 q=w-hl.xyz;float D=max(length(q),.01);if(D>160.)return vec3(0.);q/=D;float c=dot(q,hd);if(c<.5)return vec3(0.);float b=smoothstep(.930,.996,c)+.22*smoothstep(.62,.97,c);return vec3(1.,.94,.84)*hl.w*b*(.16+.84*max(dot(n,-q),0.))*22.*smoothstep(160.,90.,D)/(1.+D*D*.006);}
+vec3 headL(vec3 w,vec3 n){if(hl.w<.01)return vec3(0.);vec3 q=w-hl.xyz;float D=max(length(q),.01);if(D>160.)return vec3(0.);q/=D;float c=dot(q,hd);if(c<.5)return vec3(0.);float b=smoothstep(.930,.996,c)+.22*smoothstep(.62,.97,c);return vec3(1.,.94,.84)*hl.w*b*(.16+.84*max(dot(n,-q),0.))*22.*smoothstep(160.,90.,D)*mix(.30,1.,smoothstep(3.,30.,D))/(1.+D*D*.006);}
 `;
 W.uni = o => Object.assign({ sky: G.sky, irr: G.irr, sun: G.sun, sunC: G.sunC, shT: G.shT, shO: G.shO, time: G.time, haze: G.haze, hT: G.hT, ni: G.ni, rain: G.rn, sno: G.sno, hl: G.hl, hd: G.hd }, o);
 
