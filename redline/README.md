@@ -25,6 +25,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `boden.js` | Paint on the road: arrows before sharp corners, big lettering on the straights |
 | `sammeln.js` | Nitro canisters and star coins |
 | `cars.js`, `formen.js`, `heck.js`, `typen.js` | Car bodies, one silhouette per car, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
+| `cockpit.js` | Cockpit view: dashboard, live display, steering wheel, hands and arms |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, combos, camera; recording and replay |
 | `game.js`, `meta.js` | Menus, career, save data, levels, daily jobs, cheat codes |
 | `audio.js`, `fxr.js`, `room.js` | Sound and music, effects, showroom |
@@ -32,7 +33,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 
 ## Tests
 
-They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `strasse.js` and `moebel.js` show New York crossings and street furniture close up. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `fahrzeug.js` shows the traffic, `meer.js` the life around the island, `felgen.js` rims, `samm.js` pickups, `zusch.js` spectators, `banner.js` the sponsor boards, `licht.js` compares light settings of one place. `leben.js`, `sicht.js`, `flug.js` and `front.js` take pictures of tracks and cars.
+They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `strasse.js` and `moebel.js` show New York crossings and street furniture close up. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `fahrzeug.js` shows the traffic, `meer.js` the life around the island, `felgen.js` rims, `samm.js` pickups, `zusch.js` spectators, `banner.js` the sponsor boards, `licht.js` compares light settings of one place. `leben.js`, `sicht.js`, `flug.js` and `front.js` take pictures of tracks and cars. `cockpit.js` shows the cockpit and the other cameras, `kamera.js` checks the camera button and the look back, `r16.js` shows the rear of each car close up. Set `ERSATZ=cars.js:other.js` to compare two versions of one file.
 
 ## Licences that matter when the game earns money
 
