@@ -199,6 +199,7 @@ Q('city.js',[
 
 # ---- Dritter Durchgang: Tropeninsel (insel.js) als dritte Karte "isle" ----
 Q('sky.js',[
+ ("sky_city sky_land t0_c", "sky_city sky_isle i0_c i0_n i1_c i1_n i2_c i2_n i3_c i3_n i4_c i4_n sky_land t0_c"),
  ("FILES.push('wolk.webp',","for (let i = 0; i < 5; i++) FILES.push(`i${i}_c.jpg`, `i${i}_n.jpg`); FILES.push('sky_isle.jpg', 'wolk.webp',"),
  ("RAW = /^([tc]\\d_|","RAW = /^([tci]\\d_|"),
  (": /^(t\\d|g_|o_|tree|sky_land)/.test(n) ? 'land'",": /^(i\\d_|sky_isle)/.test(n) ? 'isle' : /^(t\\d|g_|o_|tree|sky_land)/.test(n) ? 'land'"),
