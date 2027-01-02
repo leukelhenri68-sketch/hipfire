@@ -30,7 +30,8 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `wildstadt.js`, `wildbau.js` | The big city with its park, airport, village, off-road park and ramps |
 | `wildgras.js` | Grass blades, flower meadows and crop fields, all placed by the graphics card |
 | `wilddeko.js` | Places: lake castle with stone bridge, harbour, amusement park with giant wheel and roller coaster, wind farm, lighthouses, farms, fuel stations, cable car, power lines, balloons, boats, people |
-| `wildflur.js` | Countryside: hedgerows along the fields, tree avenues, real bushes near the camera, stone shader for rocks, canyon arches, rock pillars, cacti, tumbleweeds |
+| `wildflur.js` | Countryside: hedgerows along the fields, tree avenues, real bushes near the camera, stone shader for rocks, canyon arches, rock pillars, cacti, tumbleweeds, fallen logs, stumps and mushrooms |
+| `wildkraut.js` | Plants around the camera in the open world: ferns, lupines along roads, sun rays between trees, pollen by day and fireflies at night |
 | `frei.js`, `gel.js` | Free driving: physics, tricks in the air, crates, timed runs, speed cameras, painted map; the four off-road vehicles |
 | `cockpit.js` | Cockpit view: dashboard, live display, steering wheel, hands and arms |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, combos, camera; recording and replay |

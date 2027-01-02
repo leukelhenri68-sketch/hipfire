@@ -1,5 +1,6 @@
 // ERZEUGT von t/patch.py aus world.js und city.js: Laubbaum-Stoff und Fassaden mit Zimmern hinter den Fenstern, für die offene Welt (wild.js)
 { const T3 = THREE;
+W.irS = 'vec3 irS(vec3 n){vec3 i=irrAt(n);return mix(i,vec3(dot(i,vec3(.3,.6,.1)))*vec3(1.08,1.,.90),.40*(1.-ni))+sunC*vec3(.30,.27,.22)*.055*(1.-ni);}';
 W.laubMat = (baum, tsT) => new T3.ShaderMaterial({ side: T3.DoubleSide, alphaToCoverage: true, uniforms: W.uni({ cT: { value: W.tex('n_t') }, nT: { value: W.tex('n_u') }, tsT: { value: tsT }, bn: W.bn }),
     vertexShader: `uniform vec3 bn;uniform sampler2D tsT;uniform vec3 sun;attribute vec4 ip;attribute vec2 ir;varying vec2 u;varying vec3 w,rt,fw;varying float hy,rn,sw;void main(){sw=textureLod(tsT,(ip.xz+sun.xz*ip.w*.9)/8400.+.5,0.).r;vec3 c=cameraPosition-ip.xyz;float D=length(c);vec2 h=normalize(c.xz);vec3 f=c/D;float v=mod(floor(atan(h.x,h.y)*1.2732395+.5+ir.x*8.),8.),s=ip.w*(1.-smoothstep(${baum ? '3500.,4500.' : '1700.,2300.'},D))${baum ? '*step(bn.z,distance(ip.xz,bn.xy))' : ''};rt=vec3(h.y,0.,-h.x);fw=vec3(h.x,0.,h.y);rn=ir.x;hy=position.y+.5;vec3 up=normalize(vec3(0,1,0)-f*f.y*.8);
      w=ip.xyz+rt*position.x*s*(ir.y<.5?-1.:1.)+up*${baum ? '(hy*1.04-.03)' : '(hy*(.62+.34*fract(ir.y*7.3))-.12)'}*s;u=vec2((v+.01+.98*(position.x+.5))/8.,1.-(${baum ? 'step(.35,ir.y)*2.' : '2.'}+step(.4,f.y)+1.-.998*hy)/4.);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
@@ -13,7 +14,7 @@ W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [
     W.schilder(g);
     const t = new T3.CanvasTexture(c); t.anisotropy = 4; return t; })();
   const CT = { cC: { value: cC }, cN: { value: cN }, hm: { value: hm }, adT: { value: adT }, auT: { value: W.auslagen(SM || low) } };
-  const LIB = (low ? '#define LOWQ\n' : W.q > 1 ? '#define HIQ\n' : '') + `uniform mediump sampler2DArray cC,cN;uniform sampler2D hm,adT,nA,nB,nC,auT;
+  const LIB = (low ? '#define LOWQ\n' : W.q > 1 ? '#define HIQ\n' : '') + W.irS + `uniform mediump sampler2DArray cC,cN;uniform sampler2D hm,adT,nA,nB,nC,auT;
    vec3 auslage(vec2 g,float bw,float i,vec3 d,float fl,vec2 dX,vec2 dY){float k=floor(i*.25),W=bw-1.,H=3.3,Z=3.4;vec2 q=vec2(g.x-.5,g.y-.2),r=d.xy/d.z;float tx=(r.x>0.?W-q.x:q.x)/max(abs(r.x),.001),ty=(r.y>0.?H-q.y:q.y)/max(abs(r.y),.001),t=min(Z,min(tx,ty));
     vec2 h=q+r*t,z=vec2(mod(k,4.),floor(k*.25)*2.),e=vec2(.25/W,.25/H),p=vec2(h.x/W,h.y/H),s1=vec2(fl<0.?-1.:1.,1.);bool sw=t<Z-.001&&tx<ty;if(sw)p.x=r.x>0.?.97:.03;
     vec3 c=textureGrad(auT,vec2((z.x+.5+(clamp(p.x,.004,.996)-.5)*s1.x)*.25,1.-(z.y+1.-clamp(p.y,.006,.994))*.25),dX*e,dY*e).rgb;c*=c;
@@ -27,7 +28,7 @@ W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [
    #ifdef LOWQ
     return sk;
    #else
-    vec3 bn=normalize(vec3(-r.x,0.,-r.z)),am=(irrAt(vec3(bn.x,.2,bn.z))*1.1+sunC*max(dot(bn,sun),0.)*.55)*vec3(.40,.36,.32);float k=1./max(length(r.xz),.2),fd=smoothstep(90.,420.,distance(w,cameraPosition));
+    vec3 bn=normalize(vec3(-r.x,0.,-r.z)),am=(irrAt(vec3(bn.x,.2,bn.z))*2.0+sunC*(max(dot(bn,sun),0.)*.55+.05))*vec3(.40,.36,.32);float k=1./max(length(r.xz),.2),fd=smoothstep(90.,420.,distance(w,cameraPosition));
     #ifdef HIQ
     float t=7.,s=7.;for(int i=0;i<15;i++){vec3 q=w+r*k*t;float h=hq(q.xz).r;if(h>q.y){float a=t-s,b=t;for(int j=0;j<4;j++){float m=(a+b)*.5;vec3 z=w+r*k*m;if(hq(z.xz).r>z.y)b=m;else a=m;}q=w+r*k*b;vec2 g=vec2(dot(q.xz,vec2(bn.z,-bn.x))/2.4,q.y/3.7),f=fract(g);float cu=h1(floor(q.xz/38.)),wi=mix(step(.28,f.x)*step(f.x,.78)*step(.25,f.y)*step(f.y,.82),.35,fd);cu=mix(cu,.62,fd*.55);vec3 c=am*mix(vec3(1.),cu<.35?vec3(1.05,.62,.48):cu<.7?vec3(1.15,1.05,.9):vec3(.7,.8,.9),.8)*(.7+.5*fract(cu*7.))*mix(1.,.3,wi*exp(-b/160.));return mix(c,sk,max(smoothstep(500.,900.,b),fd*.22));}s*=1.28;t+=s;if(q.y>330.)break;}return sk;
     #else
@@ -64,7 +65,7 @@ W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [
       if(fl<1.&&dim.x>90.){float t=fract(x/15.)*15.;vec2 b=abs(vec2(t-7.,(y-14.4)))-vec2(4.6,.85);float m=smoothstep(.35+px,.35,length(max(b,0.)));a=mix(vec3(.10,.11,.12),y>14.4?vec3(.62,.20,.03):vec3(.70),m);e2=0.;}}
      float ao2=mix(.55,1.,smoothstep(-2.,14.,y));gl_FragColor=vec4(air(a*(sunC*max(dot(n,sun),0.)*S+irrAt(n)*1.25*ao2)+vec3(1.,.72,.42)*e2,v,D),1.);return;}
     #endif
-    float ao=mix(.34,1.,smoothstep(-55.,30.,w.y-hq(w.xz+n.xz*34.).g));vec3 L=sunC*max(dot(n,sun),0.)*S+irrAt(n)*1.95*ao,up=mix(vec3(1.,.66,.40)*.10,mix(mix(vec3(.58,.66,1.),vec3(1.,.67,.41),smoothstep(.20,.42,vn(w.xz/34.))),vec3(1.,.48,.62),smoothstep(.60,.85,vn(w.xz/34.)))*.26,ni)*exp(-(w.y-3.)/mix(11.,16.,ni)); // Licht aus der Straße
+    float ao=mix(.34,1.,smoothstep(-55.,30.,w.y-hq(w.xz+n.xz*34.).g));vec3 L=sunC*max(dot(n,sun),0.)*S+irS(n)*2.0*ao,up=mix(vec3(1.,.66,.40)*.10,mix(mix(vec3(.58,.66,1.),vec3(1.,.67,.41),smoothstep(.20,.42,vn(w.xz/34.))),vec3(1.,.48,.62),smoothstep(.60,.85,vn(w.xz/34.)))*.26,ni)*exp(-(w.y-3.)/mix(11.,16.,ni)); // Licht aus der Straße
     
     #ifdef WALL
     float fl=-1.;vec2 p=pp;
@@ -96,7 +97,7 @@ W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [
      // Wand
      vec2 tp=(p+floor(s*61.)*3.7+(fx?17.:0.))/B.z;
     #ifdef WALL
-     vec3 fa=cr(tp,B.y)*C.rgb*C.rgb*(kd<.5?.16:.58);
+     vec3 fa=cr(tp,B.y)*C.rgb*C.rgb*(kd<.5?.16:.58)+(kd>4.5?vec3(.105,.110,.118):vec3(0.));
     #else
      vec3 fa=cx(tp,B.y)*C.rgb*(kd<.5?.25:1.05);
     #endif
@@ -112,7 +113,7 @@ W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [
      else if(kd<2.5){float ld=smoothstep(.42,.36,abs(f.y-hi.y-.2)*2.)*ix+smoothstep(.12,.08,abs(f.y-lo.y+.1))*ix;ld=max(ld*(1.-fw),step(f.y,.32)*step(mod(c.y,4.),.5)*inB);fa=mix(fa,stC,min(ld,1.)*(1.-m0));if(q.y>H0)fa=mix(fa,stC,step(.5,l.y-dim.y+1.3));}
      else if(kd>2.5&&kd<3.5){fa*=1.-.28*smoothstep(.09,.03,abs(f.y-.35))*(1.-fw);fa*=.86+.14*step(.5,h1(c+s));}
      else if(kd<4.5){fa=mix(fa,stC*1.15,smoothstep(.24,.2,f.y)*inB*.8*(1.-fw));}
-     vec3 nw=normalize(n+T*bt.x*.8+vec3(0,1,0)*bt.y*.8);L=(sunC*max(dot(nw,sun),0.)*S+irrAt(nw)*1.35*ao);
+     vec3 nw=normalize(n+T*bt.x*.8+vec3(0,1,0)*bt.y*.8);L=(sunC*max(dot(nw,sun),0.)*S+irS(nw)*2.0*ao);
      {float lf=dot(fa,vec3(.30,.59,.11)),mx=max(max(fa.r,fa.g),fa.b),sa=(mx-min(min(fa.r,fa.g),fa.b))/max(mx,.001),red=smoothstep(1.35,2.2,fa.r/max(fa.g,.001));fa=mix(fa,vec3(lf)*vec3(1.07,1.,.90),smoothstep(.25,.75,sa)*mix(.72,.30,red));}vec3 wa=fa*(L+up);float rv=m0*(1.-m1);wa=mix(wa,fa*(L*(f1.y<lo.y?.75:f1.y>hi.y?.16:.34)+up*.7),rv);
      // Scheibe: Raster, Zimmer, Spiegelung
      if(win>.003||kd<.5){float gx=mod(c.x,gr),rx=floor(c.x/gr);vec2 cr=vec2(rx,c.y);float se=s*517.+(fx?40.:0.)+n.x*9.+n.z*17.,r=h1(cr+se),r2=h1(cr*1.7+s*91.+3.),rf1=h1(vec2(c.y*1.31,se)),rg=h1(vec2(floor(rx/(2.+floor(s*3.)))+3.,c.y*2.3+se)),rw=h1(c*2.1+se);bool off=kd<1.5||kd>4.5||(kd>2.5&&kd<3.5);

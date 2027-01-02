@@ -357,4 +357,9 @@ W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [
 W.kleinwagen = () => { const { V } = W; """+pk+""" return g1; };
 }
 """)
-Q('stoffe.js',[('irrAt(n)*1.35*ao','irrAt(n)*1.95*ao')]) # Straßenschluchten der offenen Welt heller
+Q('stoffe.js',[('irrAt(n)*1.35*ao','irS(n)*2.0*ao'), # Straßenschluchten der offenen Welt heller, mit warmem Licht von Straße und Gegenseite
+  ('am=(irrAt(vec3(bn.x,.2,bn.z))*1.1+sunC*max(dot(bn,sun),0.)*.55)','am=(irrAt(vec3(bn.x,.2,bn.z))*2.0+sunC*(max(dot(bn,sun),0.)*.55+.05))'),
+  ("(low ? '#define LOWQ\\n' : W.q > 1 ? '#define HIQ\\n' : '') + `","(low ? '#define LOWQ\\n' : W.q > 1 ? '#define HIQ\\n' : '') + W.irS + `"),
+  ('irrAt(nw)*1.35*ao','irS(nw)*2.0*ao'),
+  ('vec3 fa=cr(tp,B.y)*C.rgb*C.rgb*(kd<.5?.16:.58);','vec3 fa=cr(tp,B.y)*C.rgb*C.rgb*(kd<.5?.16:.58)+(kd>4.5?vec3(.105,.110,.118):vec3(0.));'), # Türme mit Werbung nicht pechschwarz
+  ("{ const T3 = THREE;","{ const T3 = THREE;\nW.irS = 'vec3 irS(vec3 n){vec3 i=irrAt(n);return mix(i,vec3(dot(i,vec3(.3,.6,.1)))*vec3(1.08,1.,.90),.40*(1.-ni))+sunC*vec3(.30,.27,.22)*.055*(1.-ni);}';")])
