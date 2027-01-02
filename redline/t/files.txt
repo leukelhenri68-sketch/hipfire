@@ -12,6 +12,7 @@
 /a/c5_n.jpg
 /a/c6_c.jpg
 /a/c6_n.jpg
+/a/f_h.png
 /a/g_c.webp
 /a/g_h.png
 /a/g_k.jpg
@@ -96,9 +97,9 @@
 /a/s/p_slate_c.jpg
 /a/s/p_stone_c.jpg
 /a/s/p_wood_c.jpg
+/a/s/sky_alp.jpg
 /a/s/sky_city.jpg
 /a/s/sky_isle.jpg
-/a/s/sky_alp.jpg
 /a/s/sky_noon.jpg
 /a/s/t0_c.jpg
 /a/s/t0_n.jpg
@@ -121,9 +122,9 @@
 /a/s/tree_c.webp
 /a/s/tree_n.jpg
 /a/s/tree_z.webp
+/a/sky_alp.jpg
 /a/sky_city.jpg
 /a/sky_isle.jpg
-/a/sky_alp.jpg
 /a/sky_noon.jpg
 /a/t0_c.jpg
 /a/t0_n.jpg
