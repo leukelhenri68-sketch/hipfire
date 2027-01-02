@@ -154,7 +154,7 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      #else
      R=normalize(R+(B*rp.x+tg*rp.y)*.30);R.y=abs(R.y)+.003;vec3 rf=skyAt(R)*.5;if(rain>.01){float az=dot(R.xz,vec2(tg.x,tg.z)),q=(s+az*60.)/9.;rf=mix(vec3(.045,.060,.032)*(irrAt(vec3(0.,1.,0.))+ni*.2),skyAt(R)*.9,smoothstep(-.05,.07,R.y-.10-.16*vn(vec2(q,d*.02))-.05*vn(vec2(q*3.7,2.))));}gl*=1.-smoothstep(hw-.6,hw,a);if(gq.x>.01){float gt=6.2/max(R.y,.012),gs=s+dot(R,tg)*gt,gd=d+dot(R,B)*gt,gi=gq.x*step(gg.x,gs)*step(gs,gg.y);rf=mix(rf,vec3(.022,.020,.018)*(1.-.6*ni)+vec3(1.,.66,.32)*2.6*exp(-pow(abs(gd+gg.z*1.6)*.55,2.))*smoothstep(3.2,1.,abs(fract(gs/12.-gg.x/12.)-.5)*12.),gi);}
      #endif
-     if(ni>.01){vec3 di=vec3(0.),sp=vec3(0.);nacht(d,s,normalize(R),wet,di,sp);o+=(c*min(1.,.19/max(c.b,.01))*di+sp*max(F,.05)*mix(.06,1.,wet)*.55)*mix(.25,1.,ao)*ni;}o+=rf*F*gl*mix(.5,1.,ao);o+=sunC*S*nl*(pow(max(dot(N,h),0.),mix(28.,700.,wet))*mix(.10,5.,wet))*(.3+F);
+     if(ni>.01){vec3 di=vec3(0.),sp=vec3(0.);nacht(d,s,normalize(R),wet,di,sp);o+=(c*min(1.,.19/max(c.b,.01))*di+sp*max(F,.05)*mix(.06,1.,wet)*.55)*mix(.25,1.,ao)*ni;}o+=rf*F*gl*mix(.5,1.,ao);o+=sunC*S*nl*(pow(max(dot(N,h),0.),mix(28.,700.,wet))*mix(.10,5.,wet))*(.3+F)*(1.-.94*rain); /* bei Regen spiegelt sich keine Sonne */
      o+=ug*(c*min(1.,.13/max(c.b,.01))*9.+.045+.10*wet)*mix(.30,1.,ni);
      gl_FragColor=vec4(air(o,v,D),1.-.5*wet*step(a,hw+.2));}` }); };
 W.CS = { value: Array.from({ length: 10 }, () => new T3.Vector4(0, 1e6, 0, 0)) }; W.CG = { value: Array.from({ length: 10 }, () => V(0, 0, 0)) };
