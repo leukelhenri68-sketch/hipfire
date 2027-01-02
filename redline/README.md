@@ -19,15 +19,17 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `palmen.js` | Palms (three models, far ones as pictures from eight directions), jungle and bushes |
 | `inseldeko.js` | What people built there: art deco hotels with neon, promenade, villas, cable bridge, water bungalows, lighthouse, boats, gulls |
 | `rand.js`, `leben.js`, `kram.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp; cones, boxes, hay bales and other things to smash |
+| `meer.js` | Life on the water: leaping dolphins, jet skis and a parasailing boat with wakes, a cruise ship, people on the beach, volleyball |
+| `sammeln.js` | Nitro canisters and star coins |
 | `cars.js`, `heck.js`, `typen.js` | Car bodies, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
-| `race.js`, `wdh.js` | Driving, rivals, traffic, modes, camera; recording and replay |
+| `race.js`, `wdh.js` | Driving, rivals, traffic, modes, combos, camera; recording and replay |
 | `game.js`, `meta.js` | Menus, career, save data, levels, daily jobs, cheat codes |
 | `audio.js`, `fxr.js`, `room.js` | Sound and music, effects, showroom |
 | `sky.js`, `world.js`, `city.js`, `props.js` | Generated from the files in the repository root. Edit `t/patch.py`, `t/tone.js`, `t/verkehr_neu.js` or `t/parkautos.js`, then run `python3 t/patch.py` inside `redline/` |
 
 ## Tests
 
-They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `leben.js`, `sicht.js`, `flug.js` and `front.js` take pictures of tracks and cars.
+They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `fahrzeug.js` shows the traffic, `meer.js` the life around the island, `felgen.js` rims, `samm.js` pickups, `zusch.js` spectators, `banner.js` the sponsor boards, `licht.js` compares light settings of one place. `leben.js`, `sicht.js`, `flug.js` and `front.js` take pictures of tracks and cars.
 
 ## Licences that matter when the game earns money
 
