@@ -1,6 +1,6 @@
 # Redline Riot
 
-Arcade racer that runs in the browser. Six leagues with 36 events, nine tracks in New York and the Alps, five modes, eight cars, seven kinds of weather (day, night, rain, rainy night, sunset, snow, snowy night), a race of the day and replays with TV cameras.
+Arcade racer that runs in the browser. Six leagues with 36 events, nine tracks in New York and the Alps, five modes, twelve cars, seven kinds of weather (day, night, rain, rainy night, sunset, snow, snowy night), a race of the day and replays with TV cameras.
 
 ## Run
 
@@ -13,7 +13,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `courses.js` | Tracks as points along real streets and the alpine road |
 | `track.js`, `crowd.js` | Road, barriers, ramps, pickups, spectators |
 | `rand.js`, `leben.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp |
-| `cars.js`, `heck.js` | Car bodies, materials, front and rear details |
+| `cars.js`, `heck.js`, `typen.js` | Car bodies, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, camera; recording and replay |
 | `game.js`, `meta.js` | Menus, career, save data, levels, daily jobs, cheat codes |
 | `audio.js`, `fxr.js`, `room.js` | Sound and music, effects, showroom |

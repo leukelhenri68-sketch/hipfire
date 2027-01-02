@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Redline Riot</title>
-<meta name="claude:search" content="Redline Riot is an arcade car racing game in the browser. Eight invented supercars race through real New York streets and an alpine valley by day, at sunset, at night under neon, in the rain and in the snow, with drifting, nitro, jumps, traffic, takedowns, boss duels, a career with stars, daily jobs, a race of the day, replays with TV cameras, driver levels, a showroom garage with upgrades and special paints, a ghost car, photo mode, and keyboard, gamepad and touch controls.">
+<meta name="claude:search" content="Redline Riot is an arcade car racing game in the browser. Twelve invented supercars, from an open roadster to a Le Mans style prototype, race through real New York streets and an alpine valley by day, at sunset, at night under neon, in the rain and in the snow, with drifting, nitro, jumps, traffic, takedowns, boss duels, a career with stars, daily jobs, a race of the day, replays with TV cameras, driver levels, a showroom garage with upgrades and special paints, a ghost car, photo mode, and keyboard, gamepad and touch controls.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Arcade car racing through New York and the Alps, right in the browser.">
 <meta name="theme-color" content="#0b0d12">
@@ -55,6 +55,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding-top:18px;width:min(620px,100%);overflow:auto;scrollbar-width:thin;padding-left:8px;margin-left:-8px}
 .ql{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ql .ev{grid-template-columns:1fr;padding:9px 14px;align-content:start}.ql .ev i{font-size:16px}.body:has(>.tabs){width:min(820px,100%)}.body:has(.ql){width:min(880px,100%)}.ql{grid-template-columns:repeat(3,1fr)}
 .body.gar{width:min(470px,100%)}
+.lk{display:inline-block;position:relative;width:11px;height:8px;margin-right:7px;border-radius:2px;background:currentColor;opacity:.55}.lk::before{content:'';position:absolute;left:1.5px;top:-6px;width:4px;height:5px;border:2px solid currentColor;border-bottom:0;border-radius:4px 4px 0 0}
 .gar .tab{font-size:17px;padding:6px 11px}.gar{gap:11px}
 .tabs{display:flex;gap:4px;flex-wrap:wrap}
 .tab{padding:8px 15px;font-size:20px;background:rgba(255,255,255,.09);transform:skewX(-10deg)}
@@ -129,7 +130,7 @@ a{color:var(--yel)}
 <script src="crowd.js"></script>
 <script src="rand.js"></script>
 <script src="leben.js"></script><script src="wdh.js"></script>
-<script src="heck.js"></script>
+<script src="heck.js"></script><script src="typen.js"></script>
 <script src="cars.js"></script>
 <script src="fxr.js"></script>
 <script src="audio.js"></script>
