@@ -309,3 +309,45 @@ Q('city.js',[
  ("s=ip.w/16.4*step(D,7000.)","s=ip.w/16.4*step(D,7000.)*step(bn.z,distance(ip.xz,bn.xy))"),
  ("grp.add(trees(tp, { mat: tm }));","W.nahB.push([tp, 1, 1.02, 0]); grp.add(trees(tp, { mat: tm }));"),
 ])
+
+# ---- Offene Welt (wild.js): eigene Karte mit eigener Dateiliste; Stoffe der Hauswände und Laubbäume als eigene Bausteine (stoffe.js, erzeugt) ----
+WL="['w_h', 'f_h', 'tree_c', 'tree_n', 'tree_z', 'n_t', 'n_u', 'sky_noon', 'wolk', 'water', ...[0, 1, 2, 4, 5, 6, 7, 8].flatMap(i => [`t${i}_c`, `t${i}_n`]), ...[0, 2, 4].flatMap(i => [`i${i}_c`, `i${i}_n`]), ...[0, 1, 2, 3, 4, 5, 6].flatMap(i => [`c${i}_c`, `c${i}_n`])]"
+Q('sky.js',[
+ ("for (const n of ['g_h', 'o_h', 'nyc', 'w_h']) JOB[n]","for (const n of ['g_h', 'o_h', 'nyc', 'w_h', 'f_h']) JOB[n]"),
+ ("W.set = map => ['w_h',","const WL = new Set("+WL+"); W.set = map => map == 'wild' ? [...WL, ...Object.keys(ext()).filter(n => !of(n) && n != 'n_a' && !WL.has(n))] : ['w_h',"),
+ ("if ((RAW.test(n) || of(n) == map) && !wait[n]) shrink(n);","if ((RAW.test(n) || of(n) == map || map == 'wild' && WL.has(n)) && !wait[n]) shrink(n);"),
+ ("(o == 'city' || o == 'land' || o == 'isle') && o != map)","(o == 'city' || o == 'land' || o == 'isle') && o != map && !(map == 'wild' && WL.has(n)))"),
+ ("await W.hol(['g_h', 'o_h', 'nyc', ...Object.keys(ext())]","await W.hol(['g_h', 'o_h', 'nyc', 'f_h', ...Object.keys(ext())]"),
+ ("q.drawImage(I2[`${pre}${l}_c`]","const nam = pre.map ? pre[l] : pre + l; q.drawImage(I2[nam + '_c']"),
+ ("q.drawImage(I2[`${pre}${l}_n`]","q.drawImage(I2[nam + '_n']"),
+ ("const PHO = { noon:","const PHO = { wild: [.6005, .85, .08], noon:"),
+ ("TN = { land:","TN = { wild: [.24, .9, 1.34, 1.24], wild_n: [.12, .6, 1.26, 1.26], wild_a: [.40, 1.25, 1.30, 1.16], land:"),
+ ("'sky_' + (mi ? 'noon' :","'sky_' + (mi || key == 'wild' ? 'noon' :"),
+])
+Q('world.js',[
+ ("name == 'isle' ? W.isle : land)","name == 'isle' ? W.isle : name == 'wild' ? W.wild : land)"),
+ ("if (name != 'city' && name != 'isle') W.alpFaelle","if (name == 'land') W.alpFaelle"),
+ ("W.sea.visible = name != 'isle';","W.sea.visible = name != 'isle' && name != 'wild';"),
+ ("trees, carve, nz4 };","trees, carve, nz4, unpack };"),
+])
+ws=open('world.js').read(); a=ws.index("const laub = baum => ")+len("const laub = baum => "); b=ws.index("\n",ws.index("gl_FragColor",a)); laub=ws[a:b].strip().rstrip(';')
+cs=open('city.js').read(); a=cs.index("const LIB = (low"); b=cs.index("W.cityLib = ",a); lib=cs[a:b].strip()
+k=lib.index("vec3 oP(vec2 p){"); e=lib.index("vec3 cx(vec2 p,float l)",k); lib=lib[:k]+"vec3 oP(vec2 p){return vec3(.20,.195,.185)*(.55+.5*vn(p*.21)+.35*vn(p*1.9));}"+lib[e:]
+a=cs.index("const FL = 'flat varying"); b=cs.index("// Echte Hauswände",a); fl=cs[a:b].strip()
+a=cs.index("const SA = [["); b=cs.index("// Dächer: Teerpappe",a); wand=cs[a:b].strip()
+a=cs.index("const adT = (() =>"); b=cs.index("return t; })();",a)+len("return t; })();"); tafel=cs[a:b]
+pk=open('t/parkautos.js').read(); pk=pk[pk.index('const g1 = (() =>'):pk.index('return g; })();')+len('return g; })();')]
+open('stoffe.js','w').write("""// ERZEUGT von t/patch.py aus world.js und city.js: Laubbaum-Stoff und Fassaden mit Zimmern hinter den Fenstern, für die offene Welt (wild.js)
+{ const T3 = THREE;
+W.laubMat = (baum, tsT) => """+laub+""";
+W.hausMat = hm => { const { clamp, mix, V } = W, low = W.q == 0, SM = W.small, [cC, cN] = W.stack('c', SM || low ? 512 : 1024, 7);
+  """+tafel+"""
+  const CT = { cC: { value: cC }, cN: { value: cN }, hm: { value: hm }, adT: { value: adT }, auT: { value: W.auslagen(SM || low) } };
+  """+lib+"""
+  """+fl+"""
+  """+wand+"""
+  return { wand: wm, kasten: bm, CT, LIB }; };
+// Kleines Parkauto, Front nach +X, pt = 1 Lack, 2 Glas, 3 Reifen, 4 Felge, 5 Scheiben vorn und hinten, 7 Taxischild
+W.kleinwagen = () => { const { V } = W; """+pk+""" return g1; };
+}
+""")
