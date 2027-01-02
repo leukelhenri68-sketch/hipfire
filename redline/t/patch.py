@@ -25,6 +25,9 @@ const comb = pass(PZ + OK + `uniform sampler2D a,o,wn,rf;"""),
  ("{ a: t0, z: tz, o: ta, wn: wv,","{ a: t0, z: tz, o: ta, wn: wv, rf: rfl,"),
  ("let C2, o1, w1,","let R1, C2, o1, w1,"),("[A, q1, q2, b1, b2, C2, o1,","R1?.dispose(); R1 = null; [A, q1, q2, b1, b2, C2, o1,"),
  ("C2 = new T3.WebGLRenderTarget(w, h, HF); o1 =","C2 = new T3.WebGLRenderTarget(w, h, HF); R1 = new T3.WebGLRenderTarget(w >> 1 || 1, h >> 1 || 1, HF); o1 ="),
+ # Textur zu früh verlangt (Datei noch nicht geladen): nachholen statt für immer leer bleiben
+ ("if (PK[n]) unpack(n).then(() => {","(PK[n] ? Promise.resolve() : hol1(n)).then(() => unpack(n)).then(() => {"),
+ ("t.needsUpdate = true; }); else console.error('Bild fehlt: ' + n); }","t.needsUpdate = true; }).catch(() => console.error('Bild fehlt: ' + n)); }"),
  ("hq = W.q > 1; const a = w >> 2","hq = W.hq ?? W.q > 1; const a = w >> 2"),
  ("ta.value = o1.texture; run(R, comb, C2);","ta.value = o1.texture; run(R, refl, R1); rfl.value = R1.texture; run(R, comb, C2);"),
  # Bewegungsunschärfe je Bildpunkt aus Tiefe und voriger Kamera; das eigene Auto bleibt scharf
