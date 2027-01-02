@@ -10,7 +10,7 @@ void main(){vec2 v=u-.5,q0=u;float rr=dot(v,v);vec3 c;
  float Y=max(dot(c,vec3(.2126,.7152,.0722))*ex,1e-5),L=log2(Y)-(${KEY}),E=clamp(-texture2D(av,vec2(.5)).r*.18-.12,-.45,.5);
  if(lo>.5){vec2 q=texture2D(gf,u).xy;float B=q.x*L+q.y;E+=B<0.?min(-B*tn.x,tn.y):-min(B*.05,.3);}else E+=L<0.?min(-L*tn.x*.48,tn.y*.6):0.; // Schatten anheben
  c=ok(c)*wb*ex*1.2*exp2(E)*(1.-rr*.32);c=film(c);
- float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,tn.w);c+=vec3(-.003,.0,.007)*(1.-smoothstep(0.,.3,l))+vec3(.010,.004,-.006)*smoothstep(.4,.95,l);c=clamp(c,0.,1.);
+ float l=dot(c,vec3(.2126,.7152,.0722));{float mx=max(c.r,max(c.g,c.b)),sa=(mx-min(c.r,min(c.g,c.b)))/(mx+.002);c=mix(vec3(l),c,mix(tn.w,1.03,smoothstep(.70,1.,sa)));} /* satte Farben nicht noch weiter aufdrehen, sonst werden sie platt */c+=vec3(-.003,.0,.007)*(1.-smoothstep(0.,.3,l))+vec3(.010,.004,-.006)*smoothstep(.4,.95,l);c=clamp(c,0.,1.);
  c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));float gr=h1(gl_FragCoord.xy+fract(t*7.)*61.)-.5;gl_FragColor=vec4(c+gr*.016*(1.-l*.6),1.);}`, { a: t0, g: t1, b: t2, wd: tw_, bw: bw_, k: st, ex, bl: blu, px: pxs, t: tme, gf: gT, av: aT_, lo: loc, r: asp, s: sp, hz, hr, fs: fsu, tn, cu: { value: new T3.Vector4() }, wb: { value: V(1, 1, 1) } });
 // Lottes-Kurve: a Kontrast, d Schulter, w hellster Wert, m Mittelgrau
 W.curve = (a, w, mi = .18, mo = .18, d = .977) => { const p = Math.pow, k = p(w, a * d) - p(mi, a * d); fin.uniforms.cu.value.set(a, w, (p(w, a) * mo - p(mi, a)) / (k * mo) , (p(w, a * d) * p(mi, a) - p(w, a) * p(mi, a * d) * mo) / (k * mo)); }; W.fin = fin;

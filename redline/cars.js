@@ -95,8 +95,8 @@ const FS = g => W.glsl + W.shG + `uniform samplerCube cube;uniform float cubeOn,
   if(id==9||id==10)A*=mix(1.,.8,spin);
   float S=lit(w+vec3(0.,.5,0.))*shd(w,N),nl=max(dot(N,sun),0.),nv=max(dot(-v,N),.001);vec3 h=normalize(sun-v),R=reflect(v,N);float aw=length(fwidth(N)),al0=clamp(log2(aw*150.+.001),0.,6.);float nh=max(dot(N,h),0.),a=ro*ro,a2=a*a,dd=nh*nh*(a2-1.)+1.,G=a2/(3.1416*dd*dd)*.25/max(.1+nl*.6+nv*.3,.05);
   vec3 F=F0+(1.-F0)*pow(1.-nv,5.)*(1.-ro);vec3 ir=irrAt(N)*(cubeOn>.5?.55:1.)+(cubeOn>.5?textureLod(cube,N,5.).rgb*.5:vec3(0.));ir*=mix(.55,1.,smoothstep(-.9,.4,N.y));float ld=0.,ls=0.;if(lm.w>.01)lampen(N,R,ld,ls);ir+=headL(w,N)*.55*mix(.05,1.,smoothstep(1.,30.,distance(w,hl.xyz)))+lm.w*(ld*vec3(1.,.74,.46)+nL*.22*(.4+.6*max(N.y,0.)));
-  vec3 c=al*(1.-me)*(sunC*nl*S+ir*1.15*A)+sunC*nl*S*F*min(G,30.)*3.1416*.2+env(R,max(al0,1.+ro*5.))*F*A*(me>.5||id<2?1.:.6);
-  if(coat>0.){float f=(.045+.60*pow(1.-nv,5.))*coat;vec3 e=env(R,al0);c=c*(1.-f)+e*f*mix(A,1.,.4)*1.15+sunC*S*nl*pow(nh,2600./(1.+aw*400.))*26./(1.+aw*60.)*coat;}
+  vec3 c=al*(1.-me)*(sunC*nl*S*(id<2?.74:1.)+ir*1.15*A)+sunC*nl*S*F*min(G,30.)*3.1416*.2+env(R,max(al0,1.+ro*5.))*F*A*(me>.5||id<2?1.:.6);
+  if(coat>0.){float f=((id<2?.072:.045)+.62*pow(1.-nv,4.2))*coat;vec3 e=env(R,al0);if(id<2)e*=mix(.72,1.18,smoothstep(.1,1.6,dot(e,vec3(.33))));c=c*(1.-f)+e*f*mix(A,1.,.4)*1.15+sunC*S*nl*pow(nh,2600./(1.+aw*400.))*26./(1.+aw*60.)*coat;}
   c+=vec3(1.,.80,.55)*ls*lm.w*(coat*(.05+.6*pow(1.-nv,5.))*26.+F*A*3.*(1.-coat))/(1.+aw*14.);c+=em*(1.+ni*.35)+ug*(al*(1.-me)*2.2+F0*.5+.02)*smoothstep(.62,.02,o.y)*(.25+.75*max(-N.y,0.))*mix(.35,1.,ni);gl_FragColor=vec4(air(c,v,D),1.);`}}`;
 const mat = (g, u) => new T3.ShaderMaterial({ side: T3.DoubleSide, transparent: g, depthWrite: true, uniforms: W.uni({ ...W.shU, cube: W.cube, cubeOn: W.cubeOn, nL: W.nC, ...u }), vertexShader: VS, fragmentShader: FS(g) });
 const lin = h => { const c = new T3.Color(h); return V(c.r, c.g, c.b); };
