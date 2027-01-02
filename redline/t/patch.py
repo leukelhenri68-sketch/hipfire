@@ -253,3 +253,16 @@ Q('city.js',[
 ])
 # trockener Asphalt mit einzelnen Pfützen, kräftigere Sonne
 Q('sky.js',[("G.sunC.value.set(...tr).multiplyScalar(I * .34);","G.sunC.value.set(...tr).multiplyScalar(I * (mi ? .42 : .34));")])
+# Wird ein Haus an der Strecke entfernt, zeigten die Nachbarn ihre offenen Rückseiten: verdeckte Wände dort neu prüfen
+Q('city.js',[
+ ("  const offen = (x, z) =>","""  const nachbar = (p, X, Z, X1, Z1, e, h) => { const g = WEG.find(o => X > o.x0 - 30 && X < o.x1 + 30 && Z > o.z0 - 30 && Z < o.z1 + 30); if (!g) return false; const N = g.N ||= PT.filter(o => !o.weg && o.x1 > g.x0 - 110 && o.x0 < g.x1 + 110 && o.z1 > g.z0 - 110 && o.z0 < g.z1 + 110), L = Math.hypot(X1 - X, Z1 - Z) || 1, nx = (Z1 - Z) / L * .9, nz = (X - X1) / L * .9, top = e == 255 ? h - 4 : GY + (e & 127) * 4 - 6; let c = 0; for (const f of [.1, .3, .5, .7, .9]) { const x = X + (X1 - X) * f, z = Z + (Z1 - Z) * f; if (N.some(o => o != p && o.h > top && o.m < p.m + 5 && x > o.x0 - 1 && x < o.x1 + 1 && z > o.z0 - 1 && z < o.z1 + 1 && (inR(o.R[0], x + nx, z + nz) || inR(o.R[0], x - nx, z - nz)))) c++; } return c < 4; };
+  const offen = (x, z) =>"""),
+ ("let e = D.eb[0][ei++]; if (of) e = 0;","let e = D.eb[0][ei++]; if (of || e && WEG.length && nachbar(PT[s], X, Z, X1, Z1, e, h)) e = 0;"),
+])
+# Regentropfen auf der Linse: jede Zelle trägt einen Tropfen, der das Bild umgekehrt zeigt und vom Fahrtwind nach außen gedrückt wird. W.linse.value = Menge 0..1
+Q('sky.js',[
+ ("uniform float k,ex,bl,t,bw,lo,r,fs;","uniform float k,ex,bl,t,bw,lo,r,fs,rl;"),
+ (" // Hitzeflimmern hinter den Düsen\n"," // Hitzeflimmern hinter den Düsen\n float dr=0.,dg=0.;if(rl>.01){vec2 x=v*vec2(r,1.);float R=length(x);vec2 rd=x/(R+1e-4),bd=vec2(-rd.y,rd.x),of=vec2(0.);for(int i=0;i<3;i++){float fi=float(i),sc=i==0?5.5:i==1?9.:15.;vec2 g=x*sc+fi*7.31,id=floor(g),f=g-id-.5;float h=h1(id+fi*17.),h2=h1(id*1.7+3.1+fi*9.),ph=fract(t*(.16+.30*h)+h2),ep=floor(t*(.16+.30*h)+h2),h3=h1(id+ep*3.7+fi);if(h3>rl*(i==0?.30:.48)*(.35+1.3*smoothstep(.0,.55,R)))continue;vec2 c=(vec2(h1(id+ep*1.3),h1(id*2.3+ep))-.5)*.5+rd*ph*ph*.28;float sz=(.07+.17*h1(id+ep*5.1))*smoothstep(0.,.04,ph)*smoothstep(1.,.5,ph)+1e-4;vec2 d=f-c;float a=dot(d,rd),b=dot(d,bd),l=length(vec2(a*(a<0.?mix(1.,.38,ph):1.),b)),m=smoothstep(sz,sz*.72,l);if(m>dr){dr=m;of=-d/sc*6.5*m;dg=smoothstep(.45,1.,l/sz)-1.2*smoothstep(.42,.12,length(d/sz-vec2(-.32,.38)));}}q0+=of*vec2(1./r,1.);q0=clamp(q0,.002,.998);}\n"),
+ (" c+=texture2D(b,u).rgb*.4+texture2D(g,u).rgb*k;"," c*=1.-dr*dg*.30;c+=texture2D(b,u).rgb*.4+texture2D(g,u).rgb*k;"),
+ ("tn, mz: mbz,","tn, rl: W.linse = { value: 0 }, mz: mbz,"),
+])

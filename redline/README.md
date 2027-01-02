@@ -20,6 +20,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `inseldeko.js` | What people built there: art deco hotels with neon, promenade, villas, cable bridge, water bungalows, lighthouse, boats, gulls |
 | `rand.js`, `leben.js`, `kram.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp; cones, boxes, hay bales and other things to smash |
 | `meer.js` | Life on the water: leaping dolphins, jet skis and a parasailing boat with wakes, a cruise ship, people on the beach, volleyball |
+| `strasse.js` | New York street life: crossings found from the real building gaps with traffic lights, street name signs and zebra stripes, steam stacks and manholes, hot dog carts, news stands, subway entrances, ad columns, flags on the lamp posts |
 | `sammeln.js` | Nitro canisters and star coins |
 | `cars.js`, `heck.js`, `typen.js` | Car bodies, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, combos, camera; recording and replay |
@@ -29,7 +30,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 
 ## Tests
 
-They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `fahrzeug.js` shows the traffic, `meer.js` the life around the island, `felgen.js` rims, `samm.js` pickups, `zusch.js` spectators, `banner.js` the sponsor boards, `licht.js` compares light settings of one place. `leben.js`, `sicht.js`, `flug.js` and `front.js` take pictures of tracks and cars.
+They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `strasse.js` and `moebel.js` show New York crossings and street furniture close up. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `fahrzeug.js` shows the traffic, `meer.js` the life around the island, `felgen.js` rims, `samm.js` pickups, `zusch.js` spectators, `banner.js` the sponsor boards, `licht.js` compares light settings of one place. `leben.js`, `sicht.js`, `flug.js` and `front.js` take pictures of tracks and cars.
 
 ## Licences that matter when the game earns money
 

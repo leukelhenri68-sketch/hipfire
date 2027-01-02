@@ -19,7 +19,7 @@ W.COURSES = [
   { id: 'west', map: 'city', n: 'West Side Blitz', d: 'Flat out down the Hudson, then right through Midtown', pts: NY.west, closed: 1, start: 120 },
   { id: 'fifth', map: 'city', n: 'Midtown Reverse', d: 'Times Square Loop the other way round', pts: [...NY.times].reverse(), closed: 1, start: 300 },
   { id: 'park', map: 'city', n: 'Park Side Sprint', d: 'Up Fifth along Central Park, back down Third', pts: NY.park, closed: 1, start: 200 },
-  { id: 'cross', map: 'city', n: 'Crosstown', d: '42nd Street river to river, home on 23rd', pts: NY.cross, closed: 1, start: 200 },
+  { id: 'cross', map: 'city', n: 'Crosstown', d: '45th Street across town, back along 30th', pts: NY.cross, closed: 1, start: 200 },
   { id: 'cliff', map: 'land', n: 'Cliff Run', d: 'Sprint along the rock faces and the lake', a: 640, b: 1640, closed: 0, start: 80 },
   { id: 'valley', map: 'land', n: 'Valley Sprint', d: 'Meadows, pine woods, a village and very long straights', a: 1660, b: 2640, closed: 0, start: 80 },
   { id: 'tour', map: 'land', n: 'Grand Alpine Tour', d: 'Thirteen kilometres, once around the whole valley', a: 60, b: 2140, closed: 1, start: 60 },

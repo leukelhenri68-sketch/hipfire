@@ -54,11 +54,11 @@ const Kit = W.Kit = () => { const P = [], N = [], U = [], C = [], M = [], I = []
 
 // ---- Fahrbahn ----
 const LSP = 34; // Abstand der Laternen
-const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: '', CT: {} }, un = uni({ ...X.CT, aT: { value: W.tex('c3_c', { rep: 1 }) }, aN: { value: W.tex('p_asph_n', { rep: 1 }) }, hw: { value: t.hw }, ln: { value: new T3.Vector2(t.start, t.fin) }, len: { value: t.L }, cs: W.CS, cg: W.CG, lsp: { value: t.L / Math.round(t.L / LSP) }, ga: W.GA }); if (city) un.sgT = { value: sg }; else { if (t.isle) un.lr = { value: Array.from({ length: 8 }, (_, i) => new T3.Vector2(...(t.lampen[i] || [-9, -9]))) }; un.kT = { value: W.tex(t.isle ? 'i4_c' : 't0_c', { rep: 1 }) }; un.tsT = { value: t.isle ? W.tsI : W.tsT }; }
+const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: '', CT: {} }, un = uni({ ...X.CT, aT: { value: W.tex('c3_c', { rep: 1 }) }, aN: { value: W.tex('p_asph_n', { rep: 1 }) }, hw: { value: t.hw }, ln: { value: new T3.Vector2(t.start, t.fin) }, len: { value: t.L }, cs: W.CS, cg: W.CG, lsp: { value: t.L / Math.round(t.L / LSP) }, ga: W.GA }); if (city) { un.sgT = { value: sg }; un.kzT = { value: t.kzT = W.kreuzTex(t) }; } else { if (t.isle) un.lr = { value: Array.from({ length: 8 }, (_, i) => new T3.Vector2(...(t.lampen[i] || [-9, -9]))) }; un.kT = { value: W.tex(t.isle ? 'i4_c' : 't0_c', { rep: 1 }) }; un.tsT = { value: t.isle ? W.tsI : W.tsT }; }
   return new T3.ShaderMaterial({ side: T3.DoubleSide, extensions: { derivatives: true }, uniforms: un, vertexShader: `attribute vec3 rk;varying vec3 r;varying vec2 u;varying vec3 w,tg;attribute vec2 td;${W.liftG}void main(){u=uv;r=rk;w=position;tg=vec3(td.x,0.,td.y);vec3 q=w;q.y+=lift(w);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
     fragmentShader: (city ? '#define CITY\n' : t.isle ? '#define ISLE\nuniform vec2 lr[8];\n' : '') + W.glsl + W.shG + X.LIB + `uniform sampler2D aT,aN;
     #ifdef CITY
-    uniform sampler2D sgT;
+    uniform sampler2D sgT;uniform highp sampler2D kzT;
     #endif
     #ifndef CITY
     uniform sampler2D kT,tsT;
@@ -112,6 +112,8 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      mk+=ln1(a-(hw-.72),.085,px);
      #ifdef CITY
      mk+=ln1(mod(a,hw*.62)-hw*.31,.06,px)*step(fract(s/9.),.38)*step(a,hw-1.5);
+     {vec2 kz=texture2D(kzT,vec2(fract(s/len),.5)).xy;float ks=s-kz.x;ks-=floor(ks/len+.5)*len;float kp=max(px*.5,.03),kd=abs(abs(ks)-kz.y);mk*=smoothstep(-.1,.1,abs(ks)-kz.y-2.2); /* Zebrastreifen und Haltelinie an der Kreuzung */
+      mk+=(1.-smoothstep(1.55,1.55+px+.05,kd))*mix(smoothstep(.31+kp,.31-kp,abs(fract(d/1.24)-.5)*1.24),.5,smoothstep(.25,.8,px))*step(a,hw-.45);mk+=(1.-smoothstep(.22,.22+px+.03,abs(ks+kz.y+2.9)))*step(a,hw-.45);}
      #else
      mk+=ln1(d,.075,px)*step(fract(s/12.),.5);
      #endif
@@ -196,6 +198,6 @@ W.buildTrack = t => { const G = new T3.Group(), { n, P, T, K, step, hw, city } =
   // Flaschen und Münzen
   t.tick = W.sammeln(t, G);
   for (const k of ['rand', 'leben', 'meer']) { const f = W[k]?.(t, G), tk = t.tick; if (f) t.tick = (T, cs) => { tk(T, cs); f(T, cs); }; }
-  if (W.crowd) { W.crowd(t, G); const tk = t.tick; t.tick = (T, cs) => { tk(T, cs); t.crowd.tick(cs); }; }
-  t.grp = G; t.free = () => { G.traverse(o => { o.geometry?.dispose(); o.dispose?.(); }); rm.dispose(); sg?.dispose(); }; return t; };
+  if (W.crowd) { W.crowd(t, G); const tk = t.tick; t.tick = (T, cs) => { tk(T, cs); t.crowd.tick(cs); }; } W.strasse?.(t, G); /* nach den Zuschauern, damit Stände nicht im Publikum stehen */
+  t.grp = G; t.free = () => { G.traverse(o => { o.geometry?.dispose(); o.dispose?.(); }); rm.dispose(); sg?.dispose(); t.kzT?.dispose(); t.freiStr?.(); }; return t; };
 }
