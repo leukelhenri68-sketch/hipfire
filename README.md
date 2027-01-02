@@ -22,6 +22,10 @@ Eine statische Seite ohne Baukasten und ohne Server: `index.html`, dazu JavaScri
 
 Lokal starten: `python3 -m http.server` in diesem Ordner, dann `http://localhost:8000` öffnen.
 
+## Kerzenlauf
+
+Im Ordner [`kerzenlauf/`](kerzenlauf/) liegt eine zweite, unabhängige App: ein Übungsplatz für Trader, der echte Kurse Kerze für Kerze abspielt. Mehr dazu in [kerzenlauf/README.md](kerzenlauf/README.md).
+
 ## Quellen
 
 Modelle, Bilder und Schriften anderer stehen mit Lizenz in [CREDITS.md](CREDITS.md). Datenschutz: [privacy.html](privacy.html).

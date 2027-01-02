@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerzenlauf</title>
+<meta name="claude:search" content="A trading backtester and bar replay app in German. You play past minute candles of EUR/USD, gold, Bitcoin and Ethereum forward, place practice trades with stop and target, draw on the chart, keep a trade journal and read statistics. White or dark workspace with a yellow replay clock. Also called a market replay, trading simulator or forex backtesting tool.">
+<meta name="description" content="Kurse Kerze für Kerze abspielen, Trades üben, Ergebnisse auswerten. Kostenlos und ohne Konto.">
+<link rel="icon" href="zeichen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="kopf">
+  <a class="marke" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v4H3v9h2v4h2v-4h2V7H7V3zM13 6v3h-2v5h2v4h2v-4h2V9h-2V6z"/><path d="M19 7l4 5-4 5z" class="g"/></svg>Kerzenlauf</a>
+  <nav><a href="#start">Sitzungen</a><a href="#replay">Replay</a><a href="#auswertung">Auswertung</a></nav>
+  <span id="sitzname"></span>
+</header>
+
+<main id="v-start" hidden>
+  <section class="band">
+    <div class="titel"><h1>Deine Sitzungen</h1><button id="neu" class="haupt">Neue Sitzung</button></div>
+    <div id="liste"></div>
+    <p class="klein">Alles wird nur in diesem Browser gespeichert. Mit einer Sicherung nimmst du es auf ein anderes Gerät mit.</p>
+    <div class="reihe"><button id="sichern">Sicherung kopieren</button><button id="wieder">Sicherung einspielen</button><button id="csvauf">Eigene Kurse laden (CSV)</button></div>
+  </section>
+  <section class="band grau">
+    <h2>So rechnet das Replay</h2>
+    <dl class="regeln">
+      <div><dt>Kurse</dt><dd>Echte Minutenkerzen von Binance, Dezember 2025 bis November 2026. EUR/USD ist das Paar EUR/USDT, Gold ist PAXG/USDT. Beide laufen sehr nah am Original, sind aber nicht identisch. Wochenenden sind dort entfernt.</dd></div>
+      <div><dt>Ausführung</dt><dd>Käufe laufen zum Briefkurs, Verkäufe zum Geldkurs. Springt der Kurs über deinen Stop, gilt der schlechtere Eröffnungskurs.</dd></div>
+      <div><dt>Im Zweifel gegen dich</dt><dd>Liegen Stop und Ziel in derselben Kerze, zählt der Stop. So sieht dein Ergebnis nie besser aus, als es war.</dd></div>
+      <div><dt>Keine Anlageberatung</dt><dd>Übungsergebnisse sagen nichts über künftige Gewinne aus. Finanzierungskosten und Swaps sind nicht enthalten.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<main id="v-replay" hidden>
+  <div class="leiste">
+    <strong id="markt"></strong>
+    <div class="seg" id="tfs" role="group" aria-label="Zeiteinheit"></div>
+    <button id="b-ind">Indikatoren</button>
+    <button id="b-zwei" aria-pressed="false">Zwei Charts</button>
+    <select id="kerzenart" aria-label="Darstellung"><option value="kerzen">Kerzen</option><option value="balken">Balken</option><option value="linie">Linie</option></select>
+    <select id="zone" aria-label="Zeitzone"></select>
+  </div>
+  <div class="werk" id="werk" role="toolbar" aria-label="Zeichnen"></div>
+  <div class="charts" id="charts"><canvas tabindex="0" aria-label="Kerzenchart"></canvas><canvas hidden tabindex="0" aria-label="Zweiter Kerzenchart"></canvas><div id="wahlbox" hidden></div><div id="warte"><p>Kurse werden geladen</p><progress max="1" value="0"></progress></div></div>
+  <div class="lauf">
+    <output id="uhr"></output>
+    <div class="tasten"><button id="zur" aria-label="Schritt zurück" title="Schritt zurück (Pfeil links)"><svg viewBox="0 0 24 24"><path d="M6 5h3v14H6zM20 5v14L10 12z"/></svg></button><button id="play" aria-label="Abspielen" title="Abspielen (Leertaste)"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button><button id="vor" aria-label="Schritt vor" title="Schritt vor (Pfeil rechts)"><svg viewBox="0 0 24 24"><path d="M15 5h3v14h-3zM4 5l10 7-10 7z"/></svg></button></div>
+    <label>Tempo <select id="tempo"><option value="1">1 pro Sek.</option><option value="3">3 pro Sek.</option><option value="8">8 pro Sek.</option><option value="20">20 pro Sek.</option><option value="60">60 pro Sek.</option></select></label>
+    <label>Schritt <select id="schritt"></select></label>
+    <label>Springen <select id="sprung"><option value="">Wohin?</option><option value="london">London öffnet (8 Uhr)</option><option value="ny">New York öffnet (9:30 Uhr)</option><option value="tag">Nächster Tag</option><option value="woche">Nächste Woche</option><option value="ereignis">Nächste Ausführung</option><option value="datum">Datum wählen</option></select></label>
+    <canvas id="band" aria-label="Zeitleiste der Sitzung" title="Zeitleiste: ziehen zum Zurückspulen"></canvas>
+  </div>
+  <aside class="ticket" aria-label="Order">
+    <div class="konto"><div><span>Eigenkapital</span><b id="k-eq"></b></div><div><span>Offen</span><b id="k-offen"></b></div></div>
+    <div id="regelbox" hidden></div>
+    <div class="seg breit" id="seite" role="group" aria-label="Richtung"><button data-v="1">Long</button><button data-v="-1">Short</button></div>
+    <div class="seg breit" id="art" role="group" aria-label="Orderart"><button data-v="markt">Markt</button><button data-v="order">Zum Kurs</button></div>
+    <label id="l-preis">Einstieg <input id="t-preis" inputmode="decimal"></label>
+    <div class="zwei"><label><span><input type="checkbox" id="t-slan"> Stop (Pips)</span><input id="t-sl" inputmode="decimal"><small id="t-slk"></small></label><label><span><input type="checkbox" id="t-tpan"> Ziel (Pips)</span><input id="t-tp" inputmode="decimal"><small id="t-tpk"></small></label></div>
+    <div class="zwei"><label>Größe nach <select id="t-modus"><option value="risiko">Risiko in %</option><option value="lot">Lots</option></select></label><label><span id="t-wl">Risiko</span><input id="t-wert" inputmode="decimal"></label></div>
+    <dl id="t-summe"></dl>
+    <p id="t-fehler" role="alert"></p>
+    <button id="t-los" class="haupt"></button>
+  </aside>
+  <section class="unten"><div class="seg" id="reiter" role="group" aria-label="Listen"><button data-v="offen">Offen</button><button data-v="zu">Verlauf</button></div><div class="scroll" id="tafel"></div></section>
+</main>
+
+<main id="v-auswertung" hidden></main>
+
+<div id="meldung" role="status"></div>
+<dialog id="dlg"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
