@@ -130,8 +130,8 @@ Q('sky.js',[
  ("uniform float nt,rr;uniform sampler2D ph,at;","uniform float nt,rr,ab,wi;uniform vec3 sd0;uniform sampler2D ph,at;"),
  ("t*=pk.y;if(rr>.5&&nt<.5){","""t*=pk.y;if(ab>.5){ // Abendrot: Verlauf um die Sonne herum, Wolken von unten angestrahlt
  float e=abs(d.y),c0=dot(normalize(sd0.xz),normalize(d.xz+1e-5))*.5+.5,a2=c0*c0,cl=clamp(1.25-1.6*(t.b-t.r)/(t.b+.02),0.,1.)*clamp(dot(t,vec3(.5)),.10,1.05);
- vec3 b=mix(vec3(.070,.125,.32),vec3(.15,.19,.38),a2);b=mix(b,mix(vec3(.36,.26,.42),vec3(.92,.40,.27),a2),exp(-e*4.4));b+=mix(vec3(.16,.09,.09),vec3(1.75,.66,.13),a2*c0)*exp(-e*12.);b+=vec3(1.7,.66,.17)*pow(max(dot(vec3(d.x,abs(d.y),d.z),sd0),0.),12.)*.7;
- vec3 cc=mix(vec3(.34,.19,.30),vec3(1.95,.70,.24),a2*exp(-e*1.5));return mix(b,cc*(.30+.95*cl),cl*.88);}
+ vec3 b=mix(vec3(.070,.125,.32),vec3(.15,.19,.38),a2);b=mix(b,mix(vec3(.36,.27,.42),vec3(.96,.50,.26),a2),exp(-e*4.4));b+=mix(vec3(.18,.11,.09),vec3(1.75,.80,.20),a2*c0)*exp(-e*12.);b+=vec3(1.7,.66,.17)*pow(max(dot(vec3(d.x,abs(d.y),d.z),sd0),0.),12.)*.7;
+ vec3 cc=mix(vec3(.34,.19,.30),vec3(1.90,.78,.28),a2*exp(-e*1.5));return mix(b,cc*(.30+.95*cl),cl*.88);}
  if(wi>.5&&nt<.5){float e=abs(d.y),g=dot(t,vec3(.33)),z=pvn(d.xz/(e+.22)*2.1)*.6+pvn(d.xz/(e+.22)*5.3)*.4;if(wi>1.5){return mix(vec3(.72,.74,.77),vec3(.46,.50,.57),smoothstep(0.,.6,e))*(.62+.55*z);}t*=1.45;t=mix(t,vec3(g*1.45)*vec3(.95,1.,1.07),.12);t=mix(t,vec3(.72,.78,.88),exp(-e*9.)*.75);}
  if(rr>.5&&nt<.5){"""),
  ("if(rr>.5)cl=.55+.7*pvn(","if(rr>.5||wi>.5)cl=.55+.7*pvn("),
@@ -140,8 +140,8 @@ Q('sky.js',[
  ("W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0))","W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0) + (W.abend ? 4 : 0) + (W.snow ? 8 : 0))"),
  ("W.exposure.value = W.night ? ci ? 1.15 : 1.9 : W.rain ? ci ? 1.25 : 1.05 : c.ex; W.ray = W.night || W.rain ? 0 : c.ray; }","W.exposure.value = W.night ? (ci ? 1.15 : 1.9) * (W.snow ? .82 : 1) : W.rain ? ci ? 1.25 : 1.05 : W.abend ? ci ? 1.15 : .72 : W.snow ? ci ? 1.12 : .34 : c.ex; W.ray = W.night || W.rain || W.snow && ci ? 0 : W.abend ? c.ray * 1.6 : c.ray; { const a = W.abend && c.abend ? c.abend() : null; G.shT.value = a ? a[0] : c.sh; G.shO.value = a ? a[1] : c.shO || W.none; } }"),
  ("const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2; G.ni.value = nt; G.rn.value = rr;","const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, ab = W.abend ? 1 : 0, sn = W.snow ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : '') + (ab ? '_a' : '') + (sn ? '_s' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2 + ab * 4 + sn * 8; if (ab) dir = V(dir.x, key == 'city' ? .115 : .185, dir.z); G.ni.value = nt || (ab ? key == 'city' ? .42 : .12 : 0); G.rn.value = rr; G.ab.value = ab; G.sno.value = sn; PU.wi.value = sn ? key == 'city' ? 2 : 1 : 0;"),
- ("rr ? [.99, 1, 1.02] : key == 'city'","rr ? [.99, 1, 1.02] : ab ? [1.05, .99, .97] : sn ? [.98, 1, 1.035] : key == 'city'"),
- ("G.haze.value = haze * (nt ? .5 : .30); }","G.haze.value = haze * (nt ? .5 : .30); } if (ab) { G.sunC.value.set(.92, .40, .155).multiplyScalar(I * .34); G.haze.value = haze * .62; } if (sn && !nt) { G.sunC.value.multiplyScalar(key == 'city' ? .16 : .92); G.haze.value = haze * (key == 'city' ? .22 : .42); } if (sn && nt) G.haze.value = haze * .36;"),
+ ("rr ? [.99, 1, 1.02] : key == 'city'","rr ? [.99, 1, 1.02] : ab ? [1.02, 1, .98] : sn ? [.98, 1, 1.035] : key == 'city'"),
+ ("G.haze.value = haze * (nt ? .5 : .30); }","G.haze.value = haze * (nt ? .5 : .30); } if (ab) { G.sunC.value.set(.92, key == 'city' ? .53 : .42, key == 'city' ? .27 : .165).multiplyScalar(I * .34); G.haze.value = haze * .62; } if (sn && !nt) { G.sunC.value.multiplyScalar(key == 'city' ? .16 : .92); G.haze.value = haze * (key == 'city' ? .22 : .42); } if (sn && nt) G.haze.value = haze * .36;"),
  ("const q = (nt ? .03 : 1) * (rr ? .16 : 1);","if (ab) W.sunL.color.setRGB(1, .46, .17); const q = (nt ? .03 : 1) * (rr ? .16 : 1) * (sn && !nt && key == 'city' ? .25 : 1);"),
 ])
 Q('world.js',[
