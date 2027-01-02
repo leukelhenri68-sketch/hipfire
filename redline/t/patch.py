@@ -218,7 +218,7 @@ Q('sky.js',[
  ("key == 'city' ? .53 : .475, key == 'city' ? .27 : .215)","key == 'city' ? .53 : key == 'isle' ? .50 : .42, key == 'city' ? .27 : key == 'isle' ? .24 : .165)"),
  ("W.night ? (ci ? 1.15 : 1.9)","W.night ? (ci ? 1.15 : W.map == 'isle' ? 1.30 : 1.9)"),
  ("const PHO = {","const PHO = { isle: [.5952, .85, .10],"),
- ("city_n: [.05, .4, 1.32, 1.34],","city_n: [.05, .4, 1.32, 1.34], isle: [.20, .8, 1.33, 1.16], isle_n: [.10, .55, 1.26, 1.26], isle_a: [.42, 1.3, 1.28, 1.14],"),
+ ("city_n: [.05, .4, 1.32, 1.34],","city_n: [.05, .4, 1.32, 1.34], isle: [.20, .8, 1.34, 1.20], isle_n: [.10, .55, 1.26, 1.26], isle_a: [.42, 1.3, 1.28, 1.14],"),
 ])
 Q('world.js',[
  ("(name == 'city' ? W.city : land)(R)","(name == 'city' ? W.city : name == 'isle' ? W.isle : land)(R)"),
