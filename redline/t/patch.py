@@ -43,7 +43,7 @@ const comb = pass(PZ + OK + `uniform sampler2D a,o,wn,rf;"""),
  ("t*=pk.y;t+=texture2D(at,q).rgb*pk.z;return t","t*=pk.y;if(rr>.5&&nt<.5){float e=abs(d.y),cl=clamp(dot(t,vec3(.5)),0.,1.3),z=pvn(d.xz/(e+.22)*2.3)*.6+pvn(d.xz/(e+.22)*5.9)*.28+pvn(d.xz/(e+.22)*13.)*.12;return mix(vec3(.60,.64,.68),vec3(.33,.37,.42),smoothstep(0.,.55,e))*(.52+.62*z+.10*cl)*.62;}if(nt>.5){float e=abs(d.y),cl=clamp(1.15-1.5*(t.b-t.r)/(t.b+.02),0.,1.)*clamp(dot(t,vec3(.5)),.15,1.1);if(rr>.5)cl=.55+.7*pvn(d.xz/(e+.22)*2.3);bool ci=nt<1.5;vec3 hz=ci?vec3(.115,.072,.058):vec3(.020,.034,.072),zn=ci?vec3(.007,.011,.028):vec3(.0035,.008,.025);vec3 b=mix(zn,hz,exp(-e*(ci?8.:4.)))+(ci?vec3(.016,.022,.052)*exp(-e*1.8):vec3(0.));return b+cl*(ci?vec3(.060,.044,.050)*exp(-e*2.2):vec3(.022,.030,.050));}t+=texture2D(at,q).rgb*pk.z;return t"),
  ("const PU = { ph: { value: null },","const PU = { nt: { value: 0 }, rr: G.rn, ph: { value: null },"),
  ("W.setSky = (R, scene, key, dir, I, haze) => {","W.relight = () => { if (W.sky0 && W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0)) W.setSky(...W.sky0); const c = W.cur, ci = W.map == 'city'; if (c) { W.exposure.value = W.night ? ci ? 1.15 : 1.9 : W.rain ? ci ? 1.25 : 1.05 : c.ex; W.ray = W.night || W.rain ? 0 : c.ray; } const S = W.sky0?.[1]; if (S) { if (!W.nHemi) S.add(W.nHemi = new T3.HemisphereLight(0xffd0a0, 0x3a2c22, 0)); W.nHemi.intensity = W.night ? ci ? 1.3 : .35 : 0; } };\nW.setSky = (R, scene, key, dir, I, haze) => { const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2; G.ni.value = nt; G.rn.value = rr; PU.nt.value = nt ? key == 'city' ? 1 : 2 : 0;"),
- ("tn.value.set(...(TN[key] || TN.land));","tn.value.set(...(TN[kn] || TN[key])); W.curve(tn.value.z, 5); fin.uniforms.wb.value.set(...(nt ? [1, 1, 1.04] : rr ? [.99, 1, 1.02] : key == 'city' ? [1.03, 1, .96] : [1, 1, 1.02]));"),
+ ("tn.value.set(...(TN[key] || TN.land));","tn.value.set(...(W.abend && !W.night && TN[key + '_a'] || TN[kn] || TN[key])); W.curve(tn.value.z, 5); fin.uniforms.wb.value.set(...(nt ? [1, 1, 1.04] : rr ? [.99, 1, 1.02] : key == 'city' ? [1.03, 1, .96] : [1, 1, 1.02]));"),
  ("G.sunC.value.set(...tr).multiplyScalar(I * .34);","G.sunC.value.set(...tr).multiplyScalar(I * .34); if (nt) G.sunC.value.set(.34, .45, .72).multiplyScalar(key == 'city' ? .20 : .46); if (rr) { G.sunC.value.multiplyScalar(nt ? .35 : .07); G.haze.value = haze * (nt ? .5 : .30); }"),
  ("let c = cache[key]; if (!c)","let c = cache[ck]; if (!c)"),("c = cache[key] = {","c = cache[ck] = {"),
  ("for (const k in cache) if (k != map) {","for (const k in cache) if (k.split('_')[0] != map) {"),
@@ -53,9 +53,9 @@ const comb = pass(PZ + OK + `uniform sampler2D a,o,wn,rf;"""),
 ])
 P('world.js',[
  # Almwiese aus der Nähe: Büschel, trockene Flecken, Blütenpunkte und Relief, sonst wirkt der Hang glatt
- ("   // Schneereste in Rinnen und auf Schattenhängen der Gipfel","""   float mw=s.y*(1.-smoothstep(.15,.6,wd))*(1.-ou)*(1.-smoothstep(170.,520.,D))*smoothstep(.50,.74,n0.y);if(mw>.01){vec4 a=Z(7.3),b=Z(2.3),e=Z(17.);float r=1.-smoothstep(25.,120.,D),t=mix(a.x*.6+a.w*.4,a.x*.35+a.w*.2+b.y*.45,r),q=smoothstep(.52,.74,z3.x*.45+e.z*.55);vec3 m=col*mix(.52,1.46,smoothstep(.22,.78,t));m=mix(m,m*vec3(1.42,1.16,.66),q*.75);m=mix(m,m*vec3(.66,.86,.60),smoothstep(.56,.72,e.y*.6+z1.z*.4)*.7);
+ ("   // Schneereste in Rinnen und auf Schattenhängen der Gipfel","""   float mw=s.y*(1.-smoothstep(.15,.6,wd))*(1.-ou)*(1.-smoothstep(170.,520.,D))*smoothstep(.50,.74,n0.y);if(mw>.01){vec4 a=Z(7.3),b=Z(2.3),e=Z(17.);float r=1.-smoothstep(25.,120.,D),t=mix(a.x*.6+a.w*.4,a.x*.35+a.w*.2+b.y*.45,r),q=smoothstep(.52,.74,z3.x*.45+e.z*.55);vec3 m=col*mix(.60,1.36,smoothstep(.22,.78,t));m=mix(m,m*vec3(1.36,1.14,.70),q*.7);m=mix(m,m*vec3(.66,.86,.60),smoothstep(.56,.72,e.y*.6+z1.z*.4)*.7);
     if(D<110.){vec4 f=Z(1.13);float bl=smoothstep(.70,.80,f.x*.7+f.z*.3)*smoothstep(.45,.62,e.w*.6+a.z*.4)*(1.-smoothstep(55.,110.,D));m=mix(m,mix(vec3(.46,.33,.03),vec3(.46,.46,.42),step(.5,f.w)),bl*.62);}
-    col=mix(col,m,mw);n=normalize(n+vec3(a.y-.5,0.,a.z-.5)*.75*mw+vec3(b.x-.5,0.,b.w-.5)*.9*mw*r);hs=mix(hs,t,mw*.7);}
+    col=mix(col,m,mw);n=normalize(n+vec3(a.y-.5,0.,a.z-.5)*.5*mw+vec3(b.x-.5,0.,b.w-.5)*.6*mw*r);hs=mix(hs,t,mw*.7);}
    // Schneereste in Rinnen und auf Schattenhängen der Gipfel"""),
  # Straße doppelt so breit, der Belag selbst kommt aus track.js
  ("const l = Math.max(0, rd[k] - 7.5), y = ry[k] - .3;","const l = Math.max(0, rd[k] - 15), y = ry[k] - .45;"),
@@ -145,11 +145,12 @@ Q('sky.js',[
  ("W.glsl = `uniform float ni,rain;","W.glsl = `uniform float ni,rain,sno;"),
  ("rain: G.rn, hl: G.hl, hd: G.hd }, o);","rain: G.rn, sno: G.sno, hl: G.hl, hd: G.hd }, o);"),
  ("\nvec3 headL(vec3 w,vec3 n){","\n// Schnee bleibt auf allem liegen, was nach oben zeigt\nvec3 schnee(vec3 a,float up,vec3 p){if(sno<.01)return a;return mix(a,vec3(.58,.62,.68)*(.86+.24*vn(p.xz*3.1+p.y)),sno*smoothstep(.42,.72,up+(vn(p.xz*.9+p.y*.5)-.5)*.34));}\nvec3 headL(vec3 w,vec3 n){"),
+ ("o+=sunC*9.*smoothstep(.99975,.99988,q)","o+=(ab>.5?vec3(64.,54.,32.):sunC*9.)*smoothstep(ab>.5?.99958:.99975,ab>.5?.99978:.99988,q)"),
  ("uniform float nt,rr;uniform sampler2D ph,at;","uniform float nt,rr,ab,wi;uniform vec3 sd0;uniform sampler2D ph,at;"),
  ("t*=pk.y;if(rr>.5&&nt<.5){","""t*=pk.y;if(ab>.5){ // Abendrot: Verlauf um die Sonne herum, Wolken von unten angestrahlt
- float e=abs(d.y),c0=dot(normalize(sd0.xz),normalize(d.xz+1e-5))*.5+.5,a2=c0*c0,cl=clamp(1.25-1.6*(t.b-t.r)/(t.b+.02),0.,1.)*clamp(dot(t,vec3(.5)),.10,1.05);
+ float e=abs(d.y),c0=dot(normalize(sd0.xz),normalize(d.xz+1e-5))*.5+.5,a2=c0*c0,g0=dot(t,vec3(.5)),ma=clamp(1.25-1.6*(t.b-t.r)/(t.b+.02),0.,1.)*smoothstep(.04,.50,g0),lm=1.75*g0/(g0+.95),sw=max(dot(vec3(d.x,abs(d.y),d.z),sd0),0.);
  vec3 b=mix(vec3(.070,.125,.32),vec3(.15,.19,.38),a2);b=mix(b,mix(vec3(.37,.33,.43),vec3(.98,.53,.25),a2),exp(-e*4.4));b+=mix(vec3(.19,.135,.09),vec3(1.78,.86,.22),a2*c0)*exp(-e*12.);b+=vec3(1.7,.66,.17)*pow(max(dot(vec3(d.x,abs(d.y),d.z),sd0),0.),12.)*.7;
- vec3 cc=mix(vec3(.50,.32,.32),vec3(1.95,.86,.32),a2*exp(-e*1.5));return mix(b,cc*(.30+.95*cl),cl*.88);}
+ vec3 cc=mix(vec3(.43,.31,.37),mix(vec3(1.62,.74,.33),vec3(1.30,.50,.40),smoothstep(.10,.55,e)),a2*exp(-e*.9));cc+=vec3(.95,.60,.22)*pow(sw,30.)+vec3(.22,.12,.03)*pow(sw,6.);float li=.10+.98*min(lm*lm,1.+.25*lm)*(pk.w>.5?.62:1.);return mix(b*(1.-.35*ma*(1.-lm)),cc*li,ma*.86);}
  if(wi>.5&&nt<.5){float e=abs(d.y),g=dot(t,vec3(.33)),z=pvn(d.xz/(e+.22)*2.1)*.6+pvn(d.xz/(e+.22)*5.3)*.4;if(wi>1.5){return mix(vec3(.72,.74,.77),vec3(.46,.50,.57),smoothstep(0.,.6,e))*(.62+.55*z);}t*=1.45;t=mix(t,vec3(g*1.45)*vec3(.95,1.,1.07),.12);t=mix(t,vec3(.72,.78,.88),exp(-e*9.)*.75);}
  if(rr>.5&&nt<.5){"""),
  ("if(rr>.5)cl=.55+.7*pvn(","if(rr>.5||wi>.5)cl=.55+.7*pvn("),
@@ -158,7 +159,7 @@ Q('sky.js',[
  ("W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0))","W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0) + (W.abend ? 4 : 0) + (W.snow ? 8 : 0))"),
  ("W.exposure.value = W.night ? ci ? 1.15 : 1.9 : W.rain ? ci ? 1.25 : 1.05 : c.ex; W.ray = W.night || W.rain ? 0 : c.ray; }","W.exposure.value = W.night ? (ci ? 1.15 : 1.9) * (W.snow ? .82 : 1) : W.rain ? ci ? 1.25 : 1.05 : W.abend ? ci ? 1.15 : .84 : W.snow ? ci ? 1.12 : .34 : c.ex; W.ray = W.night || W.rain || W.snow && ci ? 0 : W.abend ? c.ray * 1.6 : c.ray; { const a = W.abend && c.abend ? c.abend() : null; G.shT.value = a ? a[0] : c.sh; G.shO.value = a ? a[1] : c.shO || W.none; } }"),
  ("const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2; G.ni.value = nt; G.rn.value = rr;","const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, ab = W.abend ? 1 : 0, sn = W.snow ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : '') + (ab ? '_a' : '') + (sn ? '_s' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2 + ab * 4 + sn * 8; if (ab) dir = V(dir.x, key == 'city' ? .115 : .185, dir.z); G.ni.value = nt || (ab ? key == 'city' ? .42 : .12 : 0); G.rn.value = rr; G.ab.value = ab; G.sno.value = sn; PU.wi.value = sn ? key == 'city' ? 2 : 1 : 0;"),
- ("rr ? [.99, 1, 1.02] : key == 'city'","rr ? [.99, 1, 1.02] : ab ? key == 'city' ? [1.02, 1, .98] : [.99, 1.015, .985] : sn ? [.98, 1, 1.035] : key == 'city'"),
+ ("rr ? [.99, 1, 1.02] : key == 'city'","rr ? [.99, 1, 1.02] : ab ? key == 'city' ? [1.02, 1, .98] : key == 'isle' ? [1.06, 1.02, .90] : [.99, 1.015, .985] : sn ? [.98, 1, 1.035] : key == 'city'"),
  ("G.haze.value = haze * (nt ? .5 : .30); }","G.haze.value = haze * (nt ? .5 : .30); } if (ab) { G.sunC.value.set(.92, key == 'city' ? .53 : .475, key == 'city' ? .27 : .215).multiplyScalar(I * .34); G.haze.value = haze * .62; } if (sn && !nt) { G.sunC.value.multiplyScalar(key == 'city' ? .16 : .92); G.haze.value = haze * (key == 'city' ? .22 : .42); } if (sn && nt) G.haze.value = haze * .36;"),
  ("const q = (nt ? .03 : 1) * (rr ? .16 : 1);","if (ab) W.sunL.color.setRGB(1, .46, .17); const q = (nt ? .03 : 1) * (rr ? .16 : 1) * (sn && !nt && key == 'city' ? .25 : 1);"),
 ])
@@ -214,7 +215,7 @@ Q('sky.js',[
  ("key == 'city' ? .53 : .475, key == 'city' ? .27 : .215)","key == 'city' ? .53 : key == 'isle' ? .50 : .42, key == 'city' ? .27 : key == 'isle' ? .24 : .165)"),
  ("W.night ? (ci ? 1.15 : 1.9)","W.night ? (ci ? 1.15 : W.map == 'isle' ? 1.30 : 1.9)"),
  ("const PHO = {","const PHO = { isle: [.5952, .85, .10],"),
- ("city_n: [.05, .4, 1.32, 1.34],","city_n: [.05, .4, 1.32, 1.34], isle: [.20, .8, 1.33, 1.16], isle_n: [.10, .55, 1.26, 1.26],"),
+ ("city_n: [.05, .4, 1.32, 1.34],","city_n: [.05, .4, 1.32, 1.34], isle: [.20, .8, 1.33, 1.16], isle_n: [.10, .55, 1.26, 1.26], isle_a: [.42, 1.3, 1.28, 1.14],"),
 ])
 Q('world.js',[
  ("(name == 'city' ? W.city : land)(R)","(name == 'city' ? W.city : name == 'isle' ? W.isle : land)(R)"),
