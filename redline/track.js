@@ -54,9 +54,10 @@ const Kit = W.Kit = () => { const P = [], N = [], U = [], C = [], M = [], I = []
 
 // ---- Fahrbahn ----
 const LSP = 34; // Abstand der Laternen
-const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: '', CT: {} }, un = uni({ ...X.CT, aT: { value: W.tex('c3_c', { rep: 1 }) }, aN: { value: W.tex('p_asph_n', { rep: 1 }) }, hw: { value: t.hw }, ln: { value: new T3.Vector2(t.start, t.fin) }, len: { value: t.L }, cs: W.CS, cg: W.CG, lsp: { value: t.L / Math.round(t.L / LSP) }, ga: W.GA }); if (city) { un.sgT = { value: sg }; un.kzT = { value: t.kzT = W.kreuzTex(t) }; } else { if (t.isle) un.lr = { value: Array.from({ length: 8 }, (_, i) => new T3.Vector2(...(t.lampen[i] || [-9, -9]))) }; un.kT = { value: W.tex(t.isle ? 'i4_c' : 't0_c', { rep: 1 }) }; un.tsT = { value: t.isle ? W.tsI : W.tsT }; }
+const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: '', CT: {} }, un = uni({ ...X.CT, aT: { value: W.tex('c3_c', { rep: 1 }) }, aN: { value: W.tex('p_asph_n', { rep: 1 }) }, hw: { value: t.hw }, ln: { value: new T3.Vector2(t.start, t.fin) }, len: { value: t.L }, cs: W.CS, cg: W.CG, lsp: { value: t.L / Math.round(t.L / LSP) }, ga: W.GA, ...W.bodenTex(t) }); if (city) { un.sgT = { value: sg }; un.kzT = { value: t.kzT = W.kreuzTex(t) }; } else { if (t.isle) un.lr = { value: Array.from({ length: 8 }, (_, i) => new T3.Vector2(...(t.lampen[i] || [-9, -9]))) }; un.kT = { value: W.tex(t.isle ? 'i4_c' : 't0_c', { rep: 1 }) }; un.tsT = { value: t.isle ? W.tsI : W.tsT }; }
   return new T3.ShaderMaterial({ side: T3.DoubleSide, extensions: { derivatives: true }, uniforms: un, vertexShader: `attribute vec3 rk;varying vec3 r;varying vec2 u;varying vec3 w,tg;attribute vec2 td;${W.liftG}void main(){u=uv;r=rk;w=position;tg=vec3(td.x,0.,td.y);vec3 q=w;q.y+=lift(w);gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
-    fragmentShader: (city ? '#define CITY\n' : t.isle ? '#define ISLE\nuniform vec2 lr[8];\n' : '') + W.glsl + W.shG + X.LIB + `uniform sampler2D aT,aN;
+    fragmentShader: (city ? '#define CITY\n' : t.isle ? '#define ISLE\nuniform vec2 lr[8];\n' : '') + W.glsl + W.shG + X.LIB + `uniform sampler2D aT,aN,bmA;uniform highp sampler2D bmT;
+    #define BML ${W.small ? '1.' : '0.'}
     #ifdef CITY
     uniform sampler2D sgT;uniform highp sampler2D kzT;
     #endif
@@ -98,6 +99,7 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
       vec2 T=vec2(-tg.z,tg.x)*dd+tg.xz*ds;float tl=max(sqrt(r2),.5),az=(ra.x*T.y-ra.y*T.x)/tl,el=re-8.4/tl;if(dot(ra,T)>0.)sp+=la*vec3(1.,.76,.48)*9.*exp(-pow(az/(.35/tl+.014),2.)-pow(el/(.05+1.6/tl),2.))*smoothstep(200.,120.,tl);}}}
     #endif
     }
+    float hj(float x){return fract(sin(x*12.9898+4.1)*43758.5453);}
     void main(){vec3 v=w-cameraPosition;float D=length(v);v/=D;float d=u.x,s=u.y,a=abs(d),px=max(fwidth(u.x),.012),ps=max(fwidth(u.y),.012),fd=exp(-D/900.);
      #ifndef CITY
      gq=galerie(s,d,hw,tg,vec3(-tg.z,0.,tg.x));
@@ -108,7 +110,16 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      float pat=step(.80,vn(vec2(floor(s/19.),floor(d/3.2+.5))*7.3));c*=mix(1.,.86,pat*.8); // Flicken
      float cr=abs(vn(vec2(d*.8,s*.35)+3.)-.5);c*=1.-.22*smoothstep(.012,.0,cr)*smoothstep(.55,.7,n3)*exp(-D/40.); // Risse
      float rb=exp(-pow((d-r.x)*.62,2.));rb*=.55+.45*smoothstep(.3,.7,vn(vec2(d*4.,s*.02)));c*=1.-.52*rb; // Gummi auf der Ideallinie
+     ${W.q ? `
+     // Ölspur in der Mitte jeder Fahrbahn, daneben blank gefahrene Radspuren
+     {float l=a-hw*.48;c*=1.-.13*exp(-l*l*3.2)+.10*(exp(-pow((l-.82)*2.6,2.))+exp(-pow((l+.82)*2.6,2.)));}
+     // Vergossene Teernähte: eine schlängelt sich längs, andere queren
+     float te=0.;{float f=exp(-D/55.),x=abs(d-hw*.07-.5*(vn(vec2(s*.11,3.))-.5)-.12*(vn(vec2(s*.9,8.))-.5)),on=smoothstep(.42,.55,vn(vec2(s*.012,41.)));te=on*smoothstep(.035+px,.035,x);float j=floor(s/31.),q=abs(s-(j+.5)*31.-4.*(hj(j*3.7)-.5)-1.1*(vn(vec2(d*.7,j))-.5)-.25*(vn(vec2(d*3.1,j+5.))-.5));te=max(te,step(.45,hj(j*1.3+2.))*smoothstep(.04+ps,.04,q));te*=f*step(a,hw-.3);c*=1.-.55*te;}
+     // Bremsspuren: schwarze Reifenstriche, paarweise, mal gerade, mal ausbrechend
+     {float j=floor(s/52.),h=hj(j*2.3+1.),q=(s-(j+.5)*52.)/(9.+13.*hj(j+7.));if(h>.38&&abs(q)<1.){float dc=(hj(j*5.1)-.5)*hw*1.15+(hj(j*9.7)-.5)*3.4*q*q*sign(q+.3),x=abs(abs(d-dc)-.80);c*=1.-.62*smoothstep(.15+px,.09,x)*smoothstep(1.,.55,abs(q))*(.55+.45*vn(vec2(d*9.,s*.5)))*step(a,hw-.3);}}` : ''}
      float wear=(.62+.5*vn(u*vec2(5.,1.3)))*(1.-.45*rb),mk=0.;
+     // Bodenmalerei: Kurvenpfeile und Schriftzüge
+     vec4 bm=texture2D(bmT,vec2(fract(s/len),.5));vec3 bc=vec3(0.);float bi=0.;if(bm.y>-.5){float q=s-bm.x;q-=floor(q/len+.5)*len;vec2 m=bm.y<.5?vec2(9.6,11.):vec2(9.6,13.),b=vec2(d/m.x*bm.z+.5,q/m.y+.5);bi=step(abs(b.x-.5),.5)*step(abs(b.y-.5),.5);if(bi>.5){float lo=max(0.,log2(max(px*1024./m.x,ps*64./m.y)+1e-4)-BML);for(int i=0;i<4;i++)bc+=textureLod(bmA,vec2(b.x,1.-(bm.y+1.-clamp(b.y+(float(i)-1.5)*.25*ps/m.y,.01,.99))/8.),lo).rgb*.25;}}
      mk+=ln1(a-(hw-.72),.085,px);
      #ifdef CITY
      mk+=ln1(mod(a,hw*.62)-hw*.31,.06,px)*step(fract(s/9.),.38)*step(a,hw-1.5);
@@ -117,7 +128,7 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      #else
      mk+=ln1(d,.075,px)*step(fract(s/12.),.5);
      #endif
-     c=mix(c,vec3(.72,.71,.67),clamp(mk,0.,1.)*wear*fd);
+     mk*=1.-bi;c=mix(c,vec3(.72,.71,.67),clamp(mk,0.,1.)*wear*fd);{float m=max(bc.r,max(bc.g,bc.b));c=mix(c,pow(bc/max(m,.01),vec3(2.2))*.70,smoothstep(.08,.75,m)*min(wear*1.08,1.)*fd);}
      // Randsteine rot-weiß in den Kurven
      float kb=smoothstep(.15,.3,r.y*sign(d))*smoothstep(hw-1.15-px,hw-1.15,a)*step(a,hw+.05);vec3 kc=mix(vec3(.62,.018,.014),vec3(.74),step(.5,fract(s/2.4)));kc=mix(kc,vec3(.42,.27,.25),smoothstep(.4,1.6,ps));c=mix(c,kc*(.7+.4*g*.6),kb*(1.-.3*n2));
      // Start und Ziel
@@ -198,6 +209,6 @@ W.buildTrack = t => { const G = new T3.Group(), { n, P, T, K, step, hw, city } =
   // Flaschen und Münzen
   t.tick = W.sammeln(t, G);
   for (const k of ['rand', 'leben', 'meer']) { const f = W[k]?.(t, G), tk = t.tick; if (f) t.tick = (T, cs) => { tk(T, cs); f(T, cs); }; }
-  if (W.crowd) { W.crowd(t, G); const tk = t.tick; t.tick = (T, cs) => { tk(T, cs); t.crowd.tick(cs); }; } W.strasse?.(t, G); /* nach den Zuschauern, damit Stände nicht im Publikum stehen */
-  t.grp = G; t.free = () => { G.traverse(o => { o.geometry?.dispose(); o.dispose?.(); }); rm.dispose(); sg?.dispose(); t.kzT?.dispose(); t.freiStr?.(); }; return t; };
+  if (W.crowd) { W.crowd(t, G); const tk = t.tick; t.tick = (T, cs) => { tk(T, cs); t.crowd.tick(cs); }; } W.strasse?.(t, G); /* nach den Zuschauern, damit Stände nicht im Publikum stehen */ W.boden(t);
+  t.grp = G; t.free = () => { G.traverse(o => { o.geometry?.dispose(); o.dispose?.(); }); rm.dispose(); sg?.dispose(); t.kzT?.dispose(); t.bmT?.dispose(); t.freiStr?.(); }; return t; };
 }

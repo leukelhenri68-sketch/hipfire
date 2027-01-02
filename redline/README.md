@@ -21,8 +21,9 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `rand.js`, `leben.js`, `kram.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp; cones, boxes, hay bales and other things to smash |
 | `meer.js` | Life on the water: leaping dolphins, jet skis and a parasailing boat with wakes, a cruise ship, people on the beach, volleyball |
 | `strasse.js` | New York street life: crossings found from the real building gaps with traffic lights, street name signs and zebra stripes, steam stacks and manholes, hot dog carts, news stands, subway entrances, ad columns, flags on the lamp posts |
+| `boden.js` | Paint on the road: arrows before sharp corners, big lettering on the straights |
 | `sammeln.js` | Nitro canisters and star coins |
-| `cars.js`, `heck.js`, `typen.js` | Car bodies, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
+| `cars.js`, `formen.js`, `heck.js`, `typen.js` | Car bodies, one silhouette per car, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, combos, camera; recording and replay |
 | `game.js`, `meta.js` | Menus, career, save data, levels, daily jobs, cheat codes |
 | `audio.js`, `fxr.js`, `room.js` | Sound and music, effects, showroom |
