@@ -15,7 +15,7 @@ P('sky.js',[
  # Alpha: 0 = Himmel, .5 bis 1 = Nässe der Straße, 1 = alles andere
  ("*(1.-clamp(c.a,0.,1.))*exp(-dot(d,d)*7.)","*(1.-clamp(c.a*2.,0.,1.))*exp(-dot(d,d)*7.)"),
  (" gl_FragColor=vec4(c.rgb*mix(vec3(1.),mix(vec3(A)",""" // Nasse Straße: Spiegelbild aus refl, senkrecht verwischt, je nasser desto schärfer
- float wt=c.a>.49&&c.a<.985?(1.-c.a)*2.:0.;if(wt>.02&&D<260.){float ca=max(-v.y,0.),F=(.05+.95*pow(1.-ca,5.))*wt,ry=.0042+.011*(1.1-wt),W2=0.;vec2 q=vec2(ry*.62*px.x/px.y,ry);vec4 R=vec4(0.);for(int i=0;i<16;i++){float f=sqrt((float(i)+.5)/16.),an=float(i)*2.4;vec4 s=textureLod(rf,u+vec2(cos(an),sin(an))*f*q,0.);if(s.a<-.02)continue;float w=1.2-f;R+=max(s,vec4(0.))*w;W2+=w;}if(R.a>.001)c.rgb=mix(c.rgb,R.rgb/R.a,clamp(F*1.25,0.,.92)*R.a/W2);}
+ float wt=c.a>.49&&c.a<.985?(1.-c.a)*2.:0.;if(wt>.02&&D<260.){float ca=max(-v.y,0.),F=(.05+.95*pow(1.-ca,5.))*wt,ry=.0042+.011*(1.1-wt)+.020/(1.+D*D*.012),W2=0.;vec2 q=vec2(ry*.62*px.x/px.y,ry);vec4 R=vec4(0.);for(int i=0;i<20;i++){float f=sqrt((float(i)+.5)/20.),an=float(i)*2.4;vec4 s=textureLod(rf,u+vec2(cos(an),sin(an))*f*q,0.);if(s.a<-.02)continue;float w=1.2-f;R+=max(s,vec4(0.))*w;W2+=w;}if(R.a>.001)c.rgb=mix(c.rgb,R.rgb/R.a,clamp(F*1.25,0.,.92)*R.a/W2);}
  gl_FragColor=vec4(c.rgb*mix(vec3(1.),mix(vec3(A)"""),
  ("const comb = pass(PZ + OK + `uniform sampler2D a,o,wn;","""// Spiegelbild der nassen Straße in halber Auflösung: rgb mal Treffer, a = Treffer, -1 = keine Straße. Wellen statt Zufall, dadurch kein Rauschen
 const rfl = { value: null }; const refl = pass(PZ + OK + `uniform sampler2D a,wn;uniform float rain;void main(){gl_FragColor=vec4(0.,0.,0.,-1.);float d=textureLod(z,u,0.).r;vec3 P=wp(u,d),v=P-cp;float k=textureLod(a,u,0.).a,D=length(v);if(k<.5||k>.985||d>.99999||D>260.)return;v/=D;gl_FragColor=vec4(0.);
@@ -151,10 +151,10 @@ Q('sky.js',[
  ("const PU = { nt: { value: 0 }, rr: G.rn,","const PU = { nt: { value: 0 }, rr: G.rn, ab: G.ab, wi: { value: 0 }, sd0: G.sun,"),
  ("if(d.y<0.)c*=mix(1.,.35,min(1.,-d.y*3.));","if(d.y<0.)c*=mix(1.,wi>.5?.80:.35,min(1.,-d.y*3.));"),
  ("W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0))","W.sky0n != (W.night ? 1 : 0) + (W.rain ? 2 : 0) + (W.abend ? 4 : 0) + (W.snow ? 8 : 0))"),
- ("W.exposure.value = W.night ? ci ? 1.15 : 1.9 : W.rain ? ci ? 1.25 : 1.05 : c.ex; W.ray = W.night || W.rain ? 0 : c.ray; }","W.exposure.value = W.night ? (ci ? 1.15 : 1.9) * (W.snow ? .82 : 1) : W.rain ? ci ? 1.25 : 1.05 : W.abend ? ci ? 1.15 : .72 : W.snow ? ci ? 1.12 : .34 : c.ex; W.ray = W.night || W.rain || W.snow && ci ? 0 : W.abend ? c.ray * 1.6 : c.ray; { const a = W.abend && c.abend ? c.abend() : null; G.shT.value = a ? a[0] : c.sh; G.shO.value = a ? a[1] : c.shO || W.none; } }"),
+ ("W.exposure.value = W.night ? ci ? 1.15 : 1.9 : W.rain ? ci ? 1.25 : 1.05 : c.ex; W.ray = W.night || W.rain ? 0 : c.ray; }","W.exposure.value = W.night ? (ci ? 1.15 : 1.9) * (W.snow ? .82 : 1) : W.rain ? ci ? 1.25 : 1.05 : W.abend ? ci ? 1.15 : .84 : W.snow ? ci ? 1.12 : .34 : c.ex; W.ray = W.night || W.rain || W.snow && ci ? 0 : W.abend ? c.ray * 1.6 : c.ray; { const a = W.abend && c.abend ? c.abend() : null; G.shT.value = a ? a[0] : c.sh; G.shO.value = a ? a[1] : c.shO || W.none; } }"),
  ("const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2; G.ni.value = nt; G.rn.value = rr;","const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, ab = W.abend ? 1 : 0, sn = W.snow ? 1 : 0, kn = key + (nt ? '_n' : ''), ck = kn + (rr ? '_r' : '') + (ab ? '_a' : '') + (sn ? '_s' : ''); W.sky0 = [R, scene, key, dir, I, haze]; W.sky0n = nt + rr * 2 + ab * 4 + sn * 8; if (ab) dir = V(dir.x, key == 'city' ? .115 : .185, dir.z); G.ni.value = nt || (ab ? key == 'city' ? .42 : .12 : 0); G.rn.value = rr; G.ab.value = ab; G.sno.value = sn; PU.wi.value = sn ? key == 'city' ? 2 : 1 : 0;"),
- ("rr ? [.99, 1, 1.02] : key == 'city'","rr ? [.99, 1, 1.02] : ab ? [1.02, 1, .98] : sn ? [.98, 1, 1.035] : key == 'city'"),
- ("G.haze.value = haze * (nt ? .5 : .30); }","G.haze.value = haze * (nt ? .5 : .30); } if (ab) { G.sunC.value.set(.92, key == 'city' ? .53 : .42, key == 'city' ? .27 : .165).multiplyScalar(I * .34); G.haze.value = haze * .62; } if (sn && !nt) { G.sunC.value.multiplyScalar(key == 'city' ? .16 : .92); G.haze.value = haze * (key == 'city' ? .22 : .42); } if (sn && nt) G.haze.value = haze * .36;"),
+ ("rr ? [.99, 1, 1.02] : key == 'city'","rr ? [.99, 1, 1.02] : ab ? key == 'city' ? [1.02, 1, .98] : [.99, 1.015, .985] : sn ? [.98, 1, 1.035] : key == 'city'"),
+ ("G.haze.value = haze * (nt ? .5 : .30); }","G.haze.value = haze * (nt ? .5 : .30); } if (ab) { G.sunC.value.set(.92, key == 'city' ? .53 : .475, key == 'city' ? .27 : .215).multiplyScalar(I * .34); G.haze.value = haze * .62; } if (sn && !nt) { G.sunC.value.multiplyScalar(key == 'city' ? .16 : .92); G.haze.value = haze * (key == 'city' ? .22 : .42); } if (sn && nt) G.haze.value = haze * .36;"),
  ("const q = (nt ? .03 : 1) * (rr ? .16 : 1);","if (ab) W.sunL.color.setRGB(1, .46, .17); const q = (nt ? .03 : 1) * (rr ? .16 : 1) * (sn && !nt && key == 'city' ? .25 : 1);"),
 ])
 Q('world.js',[
@@ -206,7 +206,7 @@ Q('sky.js',[
  ("willReadFrequently: /^([tc]\\d|","willReadFrequently: /^([tci]\\d|"),
  ("...(map == 'city' ? ['nyc'] : ['g_h', 'o_h'])","...(map == 'city' ? ['nyc'] : map == 'isle' ? [] : ['g_h', 'o_h'])"),
  ("if ((o == 'city' || o == 'land') && o != map)","if ((o == 'city' || o == 'land' || o == 'isle') && o != map)"),
- ("key == 'city' ? .53 : .42, key == 'city' ? .27 : .165)","key == 'city' ? .53 : key == 'isle' ? .50 : .42, key == 'city' ? .27 : key == 'isle' ? .24 : .165)"),
+ ("key == 'city' ? .53 : .475, key == 'city' ? .27 : .215)","key == 'city' ? .53 : key == 'isle' ? .50 : .42, key == 'city' ? .27 : key == 'isle' ? .24 : .165)"),
  ("W.night ? (ci ? 1.15 : 1.9)","W.night ? (ci ? 1.15 : W.map == 'isle' ? 1.30 : 1.9)"),
  ("const PHO = {","const PHO = { isle: [.5952, .85, .10],"),
  ("city_n: [.05, .4, 1.32, 1.34],","city_n: [.05, .4, 1.32, 1.34], isle: [.20, .8, 1.33, 1.16], isle_n: [.10, .55, 1.26, 1.26],"),

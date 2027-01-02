@@ -1,0 +1,2 @@
+// Werbebanner als Bild: node banner.js → O/banner.png
+const L=require('./lib.js');L('/redline/index.html?q=1&ql=1',1024,1024,async p=>{await p.waitForFunction('window.RR&&RR.view=="home"');const d=await p.evaluate(async()=>{await RR.start('west','race',1,0);const m=RR.W.kitMat();return m.uniforms.ad.value.image.toDataURL()});require('fs').writeFileSync(process.env.O+'/banner.png',Buffer.from(d.split(',')[1],'base64'))});
