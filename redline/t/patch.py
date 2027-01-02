@@ -225,3 +225,31 @@ Q('world.js',[
  ("W.exposure.value = m.ex; W.ray = m.ray;","W.exposure.value = m.ex; W.ray = m.ray; W.sea.visible = name != 'isle';"),
  ("W.K = { T3, N, S, HG, noise, rng, track, half, shade, shadeG, trees };","W.K = { T3, N, S, HG, noise, rng, track, half, shade, shadeG, trees, carve, nz4 };"),
 ])
+
+# ---- Vierter Durchgang: Mittag in New York. Hohe Sonne scheint die Avenues entlang (vorher stand sie bei 13 Grad quer dazu, alle Straßen lagen im Schatten), eigener Himmel, eigene Schattenkarte ----
+Q('sky.js',[
+ ("sky_city sky_isle i0_c","sky_city sky_noon sky_isle i0_c"),
+ ("FILES.push('sky_isle.jpg',","FILES.push('sky_noon.jpg', 'sky_isle.jpg',"),
+ ("n_[abc]|sky_city)","n_[abc]|sky_city|sky_noon)"),
+ ("const PHO = {","const PHO = { noon: [.6005, .85, .08],"),
+ ("const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, ab = W.abend ? 1 : 0, sn = W.snow ? 1 : 0,","const nt = W.night ? 1 : 0, rr = W.rain ? 1 : 0, ab = W.abend ? 1 : 0, sn = W.snow ? 1 : 0, mi = W.cur?.mittag && !nt && !rr && !ab && !sn,"),
+ ("if (ab) dir = V(","if (mi) dir = W.cur.mittag[0]; if (ab) dir = V("),
+ ("pp = PHO[key],","pp = PHO[mi ? 'noon' : key],"),
+ ("W.tex('sky_' + key,","W.tex('sky_' + (mi ? 'noon' : key),"),
+ ("G.shT.value = a ? a[0] : c.sh;","G.shT.value = a ? a[0] : c.mittag && !W.night && !W.rain && !W.abend && !W.snow ? c.mittag[1] : c.sh;"),
+])
+Q('city.js',[
+ ("2000); a.dispose(); rt.dispose(); }","2000); mit = [V(-.27, .74, .62).normalize(), null]; mit[1] = shadeG(GL, rt.texture, HN, S, mit[0], SM || low ? 1024 : W.q > 1 ? 4096 : 2048, 700); a.dispose(); rt.dispose(); }"),
+ ("let sh, hm; const sun =","let sh, hm, mit = null; const sun ="),
+ ("sh, shO: null, hT: null, cp:","sh, shO: null, mittag: mit, hT: null, cp:"),
+ # mittags brennt nur in wenigen Zimmern Licht
+ ("float pr=C.w*mix(1.1,.7,smoothstep(20.,190.,w.y))","float pr=C.w*mix(1.1,.7,smoothstep(20.,190.,w.y))*mix(1.,.34,step(.5,sun.y))"),
+ # Erdgeschosse: Quader, Granit oder Gusseisen mit Pfeilern, Sockel und Gesims statt glattem Putz
+ ("vec3 pi=cx(p/5.,6.)*vec3(.55,.52,.5)*(L+up*1.4);","""float gt=fract(s*57.3),tl=.50+1.05*dot(cx(p/5.,6.),vec3(.33)),pj=1.-smoothstep(.03,.14,px);vec3 gc=gt<.24?vec3(.045,.047,.053):gt<.52?vec3(.40,.37,.315):gt<.66?vec3(.050,.105,.085):gt<.80?vec3(.20,.060,.040):gt<.90?vec3(.050,.075,.13):vec3(.27,.27,.28);gc*=tl;
+      {bool ei=gt>=.52&&gt<.90;vec2 jb=vec2(p.x/1.3+.5*mod(floor(p.y/.64),2.),p.y/.64),jf=.5-abs(fract(jb)-.5);float jo=max(1.-smoothstep(.006,.016+px*.6,jf.x),1.-smoothstep(.014,.034+px*1.2,jf.y))*pj;float xe=min(g.x,bw-g.x),pl=1.-smoothstep(.40,.44+px,xe),pk=pl*(1.-smoothstep(.0,.05+px,abs(xe-.40)));
+       if(ei){float fe=smoothstep(.02,.05+px,abs(xe-.20)-.10);gc*=mix(1.,mix(1.55,.80,fe),pl*pj);gc*=mix(.72,1.,pl);}else{gc*=1.-.50*jo;gc*=.88+.24*h1(floor(jb)+floor(s*91.));gc*=mix(.86,1.12,pl);}
+       gc*=1.-.55*pk*pj;float co=p.y-(base-.62);gc*=co>0.?mix(1.30,.72,step(.5,fract(co/.31+.1)))*(1.+.35*step(.50,co)):mix(.42,1.,smoothstep(0.,-.55,co));gc*=mix(.55,1.,smoothstep(.34,.40+px,p.y));}
+      vec3 pi=gc*(L*1.1+up*1.4);"""),
+])
+# trockener Asphalt mit einzelnen Pfützen, kräftigere Sonne
+Q('sky.js',[("G.sunC.value.set(...tr).multiplyScalar(I * .34);","G.sunC.value.set(...tr).multiplyScalar(I * (mi ? .42 : .34));")])

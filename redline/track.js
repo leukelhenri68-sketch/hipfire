@@ -123,7 +123,7 @@ const roadMat = (t, sg) => { const city = t.city, X = city ? W.cityLib : { LIB: 
      vec3 N=vec3(0.,1.,0.),B=vec3(-tg.z,0.,tg.x);vec2 nt=(texture2D(aN,u/2.3).xy*2.-1.)*exp(-D/45.);float wet=0.;
      #ifdef CITY
      // Nach dem Regen: Pfützen in den Senken, feuchter Film dazwischen
-     float pd=vn(vec2(d*.21,s*.055))*.6+vn(vec2(d*.62,s*.17)+5.)*.3+.16*smoothstep(hw-4.,hw-.6,a)+(g2-.5)*.25;wet=mix(mix(.30,1.,smoothstep(.50,.60,pd)),mix(.62,1.,smoothstep(.40,.54,pd)),rain);wet*=1.-.5*kb;c*=mix(1.,.50,wet);nt*=1.-.96*smoothstep(.45,.9,wet);
+     float pd=vn(vec2(d*.21,s*.055))*.6+vn(vec2(d*.62,s*.17)+5.)*.3+.16*smoothstep(hw-4.,hw-.6,a)+(g2-.5)*.25;wet=mix(mix(mix(.30,.06,step(.5,sun.y)),mix(1.,.88,step(.5,sun.y)),smoothstep(.50,.60,pd-.085*step(.5,sun.y))),mix(.62,1.,smoothstep(.40,.54,pd)),rain);wet*=1.-.5*kb;c*=mix(1.,.50,wet);nt*=1.-.96*smoothstep(.45,.9,wet);
      #else
      vec3 kg=texture2D(kT,u/2.4).rgb;kg*=kg;vec3 km=textureLod(kT,vec2(.5),10.).rgb;km*=km;float kl=dot(kg,vec3(1.))/dot(km,vec3(1.)),e=a+(vn(u*vec2(1.,.6))-.5)*.5+(kl-1.)*.12,gv=smoothstep(hw-.35,hw+.05,e);c=mix(c,vec3(.175,.163,.142)*mix(1.,kl,.9),gv);if(rain>.01){float pd=vn(vec2(d*.21,s*.055))*.6+vn(vec2(d*.62,s*.17)+5.)*.3+.14*smoothstep(hw-4.,hw-.6,a)+(g2-.5)*.25;wet=mix(.58,1.,smoothstep(.42,.56,pd))*(1.-.5*kb)*(1.-gv)*rain;c*=mix(1.,.50,max(wet,gv*.7));nt*=1.-.96*smoothstep(.45,.9,wet);}
      #endif

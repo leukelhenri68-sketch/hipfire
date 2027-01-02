@@ -4,7 +4,7 @@ Arcade racer that runs in the browser. Six leagues with 48 events, thirteen trac
 
 ## Run
 
-Serve the repository root with any web server and open `/redline/`. There is no build step. `sh redline/t/dist.sh <target folder> <file list>` collects everything the game needs into one folder that can be uploaded as it is.
+Serve the repository root with any web server and open `/redline/`. There is no build step. `sh redline/t/dist.sh <target folder> redline/t/files.txt` collects everything the game needs into one folder that can be uploaded as it is.
 
 ## Where things live
 
