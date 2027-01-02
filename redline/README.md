@@ -17,6 +17,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `galerie.js` | Avalanche galleries in the Alps: concrete roofs with light falling through the columns |
 | `insel.js` | The island: ring road, terrain, beach, lagoon and sea shader, bridges over the water |
 | `palmen.js` | Palms (three models, far ones as pictures from eight directions), jungle and bushes |
+| `wasserfall.js` | Six waterfalls in the island's hillside: rock wall shaped into the terrain, pool, spray with rainbow, boulders, sound |
 | `inseldeko.js` | What people built there: art deco hotels with neon, promenade, villas, cable bridge, water bungalows, lighthouse, boats, gulls |
 | `rand.js`, `leben.js`, `kram.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp; cones, boxes, hay bales and other things to smash |
 | `meer.js` | Life on the water: leaping dolphins, jet skis and a parasailing boat with wakes, a cruise ship, people on the beach, volleyball |
