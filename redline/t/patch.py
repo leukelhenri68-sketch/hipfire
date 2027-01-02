@@ -311,7 +311,7 @@ Q('city.js',[
 ])
 
 # ---- Offene Welt (wild.js): eigene Karte mit eigener Dateiliste; Stoffe der Hauswände und Laubbäume als eigene Bausteine (stoffe.js, erzeugt) ----
-WL="['w_h', 'f_h', 'tree_c', 'tree_n', 'tree_z', 'n_t', 'n_u', 'sky_noon', 'wolk', 'water', ...[0, 1, 2, 4, 5, 6, 7, 8].flatMap(i => [`t${i}_c`, `t${i}_n`]), ...[0, 2, 4].flatMap(i => [`i${i}_c`, `i${i}_n`]), ...[0, 1, 2, 3, 4, 5, 6].flatMap(i => [`c${i}_c`, `c${i}_n`])]"
+WL="['w_h', 'f_h', 'tree_c', 'tree_n', 'tree_z', 'n_t', 'n_u', 'sky_isle', 'wolk', 'water', ...[0, 1, 2, 4, 5, 6, 7, 8].flatMap(i => [`t${i}_c`, `t${i}_n`]), ...[0, 2, 4].flatMap(i => [`i${i}_c`, `i${i}_n`]), ...[0, 1, 2, 3, 4, 5, 6].flatMap(i => [`c${i}_c`, `c${i}_n`])]"
 Q('sky.js',[
  ("for (const n of ['g_h', 'o_h', 'nyc', 'w_h']) JOB[n]","for (const n of ['g_h', 'o_h', 'nyc', 'w_h', 'f_h']) JOB[n]"),
  ("W.set = map => ['w_h',","const WL = new Set("+WL+"); W.set = map => map == 'wild' ? [...WL, ...Object.keys(ext()).filter(n => !of(n) && n != 'n_a' && !WL.has(n))] : ['w_h',"),
@@ -320,9 +320,15 @@ Q('sky.js',[
  ("await W.hol(['g_h', 'o_h', 'nyc', ...Object.keys(ext())]","await W.hol(['g_h', 'o_h', 'nyc', 'f_h', ...Object.keys(ext())]"),
  ("q.drawImage(I2[`${pre}${l}_c`]","const nam = pre.map ? pre[l] : pre + l; q.drawImage(I2[nam + '_c']"),
  ("q.drawImage(I2[`${pre}${l}_n`]","q.drawImage(I2[nam + '_n']"),
- ("const PHO = { noon:","const PHO = { wild: [.6005, .85, .08], noon:"),
- ("TN = { land:","TN = { wild: [.24, .9, 1.34, 1.24], wild_n: [.12, .6, 1.26, 1.26], wild_a: [.40, 1.25, 1.30, 1.16], land:"),
- ("'sky_' + (mi ? 'noon' :","'sky_' + (mi || key == 'wild' ? 'noon' :"),
+ # Wolkenschatten ziehen über die offene Welt
+ ("float lit(vec3 p){vec2 t=","float lit0(vec3 p){vec2 t="),
+ ("// Schnee bleibt auf allem liegen","uniform float wok;float wos(vec3 p){if(wok<.01)return 1.;vec2 q=(p.xz-p.y*sun.xz/max(sun.y,.2))/540.+vec2(time*.011,time*.005);float c=vn(q)*.52+vn(q*2.3+7.)*.31+vn(q*5.3)*.17;return 1.-wok*smoothstep(.47,.66,c);}float lit(vec3 p){return lit0(p)*wos(p);}\n// Schnee bleibt auf allem liegen"),
+ ("W.uni = o => Object.assign({ sky: G.sky,","W.uni = o => Object.assign({ wok: G.wok, sky: G.sky,"),
+ ("const G = W.G = { hT:","const G = W.G = { wok: { value: 0 }, hT:"),
+ ("G.sno.value = sn; PU.wi","G.sno.value = sn; G.wok.value = key == 'wild' && !nt && !rr && !sn ? ab ? .45 : .66 : 0; PU.wi"),
+ ("const PHO = { noon:","const PHO = { wild: [.5952, .85, .10], noon:"),
+ ("TN = { land:","TN = { wild: [.30, 1.0, 1.30, 1.10], wild_n: [.12, .6, 1.26, 1.26], wild_a: [.40, 1.25, 1.30, 1.16], land:"),
+ ("'sky_' + (mi ? 'noon' :","'sky_' + (key == 'wild' ? 'isle' : mi ? 'noon' :"),
 ])
 Q('world.js',[
  ("name == 'isle' ? W.isle : land)","name == 'isle' ? W.isle : name == 'wild' ? W.wild : land)"),
