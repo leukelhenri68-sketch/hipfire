@@ -17,7 +17,7 @@ W.tape = (G, x) => {
   const cut = () => { const end = T[T.length - 1], f = G.me.fin || end, L = []; for (const m of [...K].sort((a, b) => b.w - a.w || a.t - b.t)) { if (L.length > 4) break; if (m.t > f - 7.5 || L.some(o => abs(o.m.t - m.t) < 5.2)) continue; L.push({ m, a: Math.max(.05, m.t - 2.1), b: m.t + 2.7 }); } L.sort((a, b) => a.a - b.a);
     if (L.length < 2) L.unshift({ m: { t: .6, k: 'The start', r: 0, n: '' }, a: .05, b: Math.min(5.2, f - 7) }); if (L[0].b - L[0].a < 1) L.shift(); L.push({ m: { t: f, k: 'The finish', r: 0, n: '' }, a: Math.max(0, f - 5), b: Math.min(end, f + 1.5) }); return L; };
   const start = (say, done) => {
-    const L = cut(), me = G.me, keep = R.map(r => ({ ...r, wp: undefined })), kq = TF.map(q => ({ ...q })), kt = G.t, kp = G.ph, ks = G.slow; let ci = 0, now = L[0].a, sp = 1, ei = 0, fresh = true, cam0 = 0, ct = 0, f0 = 50; const cp = V(0, 0, 0), cl = V(0, 0, 0), cx = V(0, 0, 0), off = V(0, 0, 0);
+    const L = cut(), me = G.me, keep = R.map(r => ({ ...r, wp: undefined })), kq = TF.map(q => ({ ...q })), kt = G.t, kp = G.ph, ks = G.slow; let ci = 0, now = L[0].a, sp = 1, ei = 0, fresh = true, cam0 = 0, ct = 0, f0 = 50; const cp = V(0, 0, 0), cl = V(0, 0, 0), cl2 = V(0, 0, 0), cx = V(0, 0, 0), off = V(0, 0, 0);
     const idx = a => { let l = 0, h = T.length - 2; while (l < h) { const m = (l + h + 1) >> 1; if (T[m] <= a) l = m; else h = m - 1; } return l; };
     const at = (i, o) => B[i / CH | 0][(i % CH) * M + o];
     const load = a => { const i = idx(a), k = clamp((a - T[i]) / Math.max(T[i + 1] - T[i], .001), 0, 1); let o = 0; const g = (q, far = 9) => { const A = at(i, o + q), Z = at(i + 1, o + q); return abs(Z - A) > far ? A : mix(A, Z, k); };
@@ -37,7 +37,7 @@ W.tape = (G, x) => {
         else if (v == 4) { t.at(me.s + 5.4 + ct * .25, clamp(me.d + sd * 1.7, .7 - hw, hw - .7), .72 + me.y * .7, cp); cx.copy(q); cx.y += .55; f = 50; k = 9; }
         else { t.at(me.s + 1.2 - ct * .4, clamp(me.d + sd * 4.6, .7 - hw, hw - .7), .85 + me.y * .6, cp); cx.copy(q); cx.y += .5; f = 54; k = 9; }
         if (fresh) { cl.copy(cx); f0 = f; fresh = false; } else { cl.lerp(cx, 1 - Math.exp(-Math.max(k, 20) * raw)); if (cl.distanceTo(cx) > 3) cl.copy(cx); f0 += (f - f0) * (1 - Math.exp(-8 * raw)); }
-        const j = v == 3 ? .012 * clamp(me.v / 60, 0, 1) : 0; cam.position.copy(cp); cam.position.y += (Math.random() - .5) * j; cam.up.set(0, 1, 0); cam.lookAt(cl); cam.fov = cam.aspect < 1 ? Math.min(100, f0 * 1.5) : f0; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); } };
+        const j = v == 3 ? .012 * clamp(me.v / 60, 0, 1) : 0; if (t.inGal?.(me.s, 16)) cp.y = Math.min(cp.y, t.at(me.s, 0, 5.4, cl2).y); cam.position.copy(cp); cam.position.y += (Math.random() - .5) * j; cam.up.set(0, 1, 0); cam.lookAt(cl); cam.fov = cam.aspect < 1 ? Math.min(100, f0 * 1.5) : f0; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); } };
     G.ph = 'rp'; enter(); return G.rp; };
   return { fx, mark, rec, start, get n() { return T.length; } };
 };
