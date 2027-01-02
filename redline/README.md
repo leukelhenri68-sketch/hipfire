@@ -1,6 +1,6 @@
 # Redline Riot
 
-Arcade racer that runs in the browser. Six leagues with 36 events, nine tracks in New York and the Alps, five modes, twelve cars, seven kinds of weather (day, night, rain, rainy night, sunset, snow, snowy night), a race of the day and replays with TV cameras.
+Arcade racer that runs in the browser. Six leagues with 48 events, thirteen tracks in New York, the Alps and on a tropical island, six modes, twelve cars, seven kinds of weather (day, night, rain, rainy night, sunset, snow, snowy night), a race of the day and replays with TV cameras.
 
 ## Run
 
@@ -15,6 +15,9 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 | `polizei.js` | Police chase: patrol cars with light bars that follow, ram and brake in front of you, roadblocks with one gap, the busted bar |
 | `laden.js` | Painted shop interiors (back wall and foreground as two layers, the facade shader turns them into real depth) and shop signs |
 | `galerie.js` | Avalanche galleries in the Alps: concrete roofs with light falling through the columns |
+| `insel.js` | The island: ring road, terrain, beach, lagoon and sea shader, bridges over the water |
+| `palmen.js` | Palms (three models, far ones as pictures from eight directions), jungle and bushes |
+| `inseldeko.js` | What people built there: art deco hotels with neon, promenade, villas, cable bridge, water bungalows, lighthouse, boats, gulls |
 | `rand.js`, `leben.js`, `kram.js` | Grass and flowers along the road; cows, balloons, TV helicopter, blimp; cones, boxes, hay bales and other things to smash |
 | `cars.js`, `heck.js`, `typen.js` | Car bodies, materials, front and rear details; driver, roadster, rally car, electric car, prototype |
 | `race.js`, `wdh.js` | Driving, rivals, traffic, modes, camera; recording and replay |
@@ -24,7 +27,7 @@ Serve the repository root with any web server and open `/redline/`. There is no 
 
 ## Tests
 
-They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `leben.js`, `sicht.js` and `front.js` take pictures of tracks and cars.
+They live in `t/` and run with Node and Playwright. `flow.js` clicks through the whole game, `sim.js` drives complete races without a picture, `block.js` looks for anything that sticks into the road, `perf.js` counts draw calls and triangles. `wdh.js` checks the replay, `erg.js` the result page on small screens, `tag.js` the race of the day, `enth.js` the reveal of a new car. `leben.js`, `sicht.js`, `flug.js` and `front.js` take pictures of tracks and cars.
 
 ## Licences that matter when the game earns money
 

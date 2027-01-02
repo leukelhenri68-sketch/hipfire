@@ -196,3 +196,22 @@ Q('city.js',[
  # Nachtlicht an den Fassaden: Bernstein, Rosa, kühles Blau, kein Oliv mehr
  ("(vec3(1.,.66,.40)+.22*cos(6.28*(vn(w.xz/34.)*2.+vec3(0.,.33,.67))))*.26","mix(mix(vec3(.58,.66,1.),vec3(1.,.67,.41),smoothstep(.20,.42,vn(w.xz/34.))),vec3(1.,.48,.62),smoothstep(.60,.85,vn(w.xz/34.)))*.26"),
 ])
+
+# ---- Dritter Durchgang: Tropeninsel (insel.js) als dritte Karte "isle" ----
+Q('sky.js',[
+ ("FILES.push('wolk.webp',","for (let i = 0; i < 5; i++) FILES.push(`i${i}_c.jpg`, `i${i}_n.jpg`); FILES.push('sky_isle.jpg', 'wolk.webp',"),
+ ("RAW = /^([tc]\\d_|","RAW = /^([tci]\\d_|"),
+ (": /^(t\\d|g_|o_|tree|sky_land)/.test(n) ? 'land'",": /^(i\\d_|sky_isle)/.test(n) ? 'isle' : /^(t\\d|g_|o_|tree|sky_land)/.test(n) ? 'land'"),
+ ("willReadFrequently: /^([tc]\\d|","willReadFrequently: /^([tci]\\d|"),
+ ("...(map == 'city' ? ['nyc'] : ['g_h', 'o_h'])","...(map == 'city' ? ['nyc'] : map == 'isle' ? [] : ['g_h', 'o_h'])"),
+ ("if ((o == 'city' || o == 'land') && o != map)","if ((o == 'city' || o == 'land' || o == 'isle') && o != map)"),
+ ("key == 'city' ? .53 : .42, key == 'city' ? .27 : .165)","key == 'city' ? .53 : key == 'isle' ? .50 : .42, key == 'city' ? .27 : key == 'isle' ? .24 : .165)"),
+ ("W.night ? (ci ? 1.15 : 1.9)","W.night ? (ci ? 1.15 : W.map == 'isle' ? 1.30 : 1.9)"),
+ ("const PHO = {","const PHO = { isle: [.5952, .85, .10],"),
+ ("city_n: [.05, .4, 1.32, 1.34],","city_n: [.05, .4, 1.32, 1.34], isle: [.20, .8, 1.33, 1.16], isle_n: [.10, .55, 1.26, 1.26],"),
+])
+Q('world.js',[
+ ("(name == 'city' ? W.city : land)(R)","(name == 'city' ? W.city : name == 'isle' ? W.isle : land)(R)"),
+ ("W.exposure.value = m.ex; W.ray = m.ray;","W.exposure.value = m.ex; W.ray = m.ray; W.sea.visible = name != 'isle';"),
+ ("W.K = { T3, N, S, HG, noise, rng, track, half, shade, shadeG, trees };","W.K = { T3, N, S, HG, noise, rng, track, half, shade, shadeG, trees, carve, nz4 };"),
+])
